@@ -10,6 +10,6 @@ permissions:
 jobs:
   title:
     name: PR title
-    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@ff08e6840456d0564b66a1b2e7a9e686111b84db # main
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@8d4ca87ab13ec04ca3b77a806fcf619803dd94c2 # main
     with:
       runner: ubuntu-latest

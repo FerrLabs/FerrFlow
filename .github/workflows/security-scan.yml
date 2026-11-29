@@ -22,5 +22,5 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@ff08e6840456d0564b66a1b2e7a9e686111b84db # main
+    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@8d4ca87ab13ec04ca3b77a806fcf619803dd94c2 # main
     secrets: inherit
