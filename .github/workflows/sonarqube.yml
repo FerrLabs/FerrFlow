@@ -114,7 +114,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@8d4ca87ab13ec04ca3b77a806fcf619803dd94c2 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@9b4901ded7cdeed5fb4da1d7c05c61b6b8be7eda # main
     with:
       runner: ubuntu-latest
       project-key: ferrflow

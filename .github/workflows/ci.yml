@@ -71,7 +71,7 @@ jobs:
   kani:
     name: Kani
     needs: changes
-    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@8d4ca87ab13ec04ca3b77a806fcf619803dd94c2 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@9b4901ded7cdeed5fb4da1d7c05c61b6b8be7eda # main
     if: needs.changes.outputs.cli == 'true' && (github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore(release):'))
 
   msrv:
