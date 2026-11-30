@@ -1,0 +1,22 @@
+name: Security scheduled
+
+on:
+  schedule:
+    - cron: '49 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deny:
+    permissions:
+      contents: read
+      issues: write
+    uses: FerrLabs/.github/.github/workflows/reusable-cargo-deny-scheduled.yml@9b4901ded7cdeed5fb4da1d7c05c61b6b8be7eda # main
+    with:
+      directories: .
