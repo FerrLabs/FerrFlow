@@ -3,6 +3,8 @@ title: Commandes CLI
 description: Référence complète de toutes les commandes et options du CLI FerrFlow.
 ---
 
+# Commandes CLI
+
 ## `ferrflow release`
 
 Lance le pipeline complet de release : bump des versions, mise à jour des changelogs, commit, tag, push et création de la release.

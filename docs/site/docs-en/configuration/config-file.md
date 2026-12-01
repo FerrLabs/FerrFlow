@@ -3,6 +3,8 @@ title: Configuration
 description: Complete reference for the FerrFlow configuration file.
 ---
 
+# Configuration
+
 FerrFlow supports six config file formats, searched in this order:
 
 1. `ferrflow.json`
@@ -156,7 +158,7 @@ Function hooks receive a context object with these fields:
 | `commits`      | array          | `{ hash, message, type?, scope?, breaking }` per commit in the bump           |
 | `bumpedFiles`  | array          | `{ path, format }` for each file the release modified                         |
 | `allPackages`  | array          | `{ name, version, bump }` for every package released in this batch            |
-| `releaseUrl`   | string or null | URL of the created forge release — `postPublish` hooks only, `null` otherwise |
+| `releaseUrl`   | string or null | URL of the created forge release (`postPublish` hooks only, `null` otherwise) |
 
 `commits`, `bumpedFiles` and `allPackages` arrive as real arrays (parsed from JSON), so you can iterate them directly:
 
@@ -189,8 +191,8 @@ Global settings that apply to all packages.
 | `preMajor` | object | unset | Remaps the bump of a `semver` project while its major is 0, see [Pre-1.0 bump rules](#pre-10-bump-rules) |
 | `releaseCommitMode`     | string  | `"commit"`                                                                  | How to handle the release commit: `"commit"`, `"pr"`, or `"none"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `releaseCommitScope`    | string  | `"grouped"`                                                                 | In a monorepo where several packages are bumped at once, whether to create a single `"grouped"` commit or one commit `"per-package"`. Only matters when multiple packages bump.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `releaseCommitBody`     | string  | `"none"`                                                                    | What goes in the body of the release commit, below the subject. `"none"` keeps the single-line subject. `"summary"` lists one line per released package with its commit count. `"full"` embeds the changelog section written for each package — under `"grouped"` scope each section is headed `## <package> <version>`.                                                                                                                                                                                                                                                                                                                                                                                         |
-| `forge`                 | string  | `"auto"`                                                                    | Git forge override: `"auto"` detects from the remote URL, and for an unrecognised host it probes the API over HTTPS to auto-detect a self-hosted **GitLab**, **GitHub Enterprise**, or **Gitea / Forgejo** instance (cached, ~2s, best-effort). GitHub Enterprise is only recognised by the `X-GitHub-Enterprise-Version` header its API sends, so a host that merely answers `/api/v3` is not taken for GitHub, and an instance in private mode is still detected. The same answer picks the credential git pushes with, so a self-hosted GitLab pushes with `GITLAB_TOKEN` whatever its host name. Each forge pushes with its own variable, and `GITHUB_TOKEN` only goes to a remote recognised as GitHub: an unrecognised host gets `FERRFLOW_TOKEN` or nothing, with a warning saying why. Until the next major, Gitea / Forgejo still falls back to `GITHUB_TOKEN` (the name Gitea and Forgejo Actions give their job token) when neither `GITEA_TOKEN` nor `FORGEJO_TOKEN` is set, and warns. Set `"github"`, `"gitlab"`, `"gitea"` (Gitea / Forgejo / Codeberg), or `"bitbucket"` (Bitbucket Cloud) to force a forge — needed only when the host isn't reachable over HTTPS or you want to skip probing. Gitea auth uses `GITEA_TOKEN` / `FORGEJO_TOKEN`; Bitbucket uses `BITBUCKET_TOKEN`. All cover release creation — on Bitbucket, which has no release object, the release is the annotated tag FerrFlow pushes. PR mode is GitHub/GitLab only.          |
+| `releaseCommitBody`     | string  | `"none"`                                                                    | What goes in the body of the release commit, below the subject. `"none"` keeps the single-line subject. `"summary"` lists one line per released package with its commit count. `"full"` embeds the changelog section written for each package. Under `"grouped"` scope each section is headed `## <package> <version>`.                                                                                                                                                                                                                                                                                                                                                                                         |
+| `forge`                 | string  | `"auto"`                                                                    | Git forge override: `"auto"` detects from the remote URL, and for an unrecognised host it probes the API over HTTPS to auto-detect a self-hosted **GitLab**, **GitHub Enterprise**, or **Gitea / Forgejo** instance (cached, ~2s, best-effort). GitHub Enterprise is only recognised by the `X-GitHub-Enterprise-Version` header its API sends, so a host that merely answers `/api/v3` is not taken for GitHub, and an instance in private mode is still detected. The same answer picks the credential git pushes with, so a self-hosted GitLab pushes with `GITLAB_TOKEN` whatever its host name. Each forge pushes with its own variable, and `GITHUB_TOKEN` only goes to a remote recognised as GitHub: an unrecognised host gets `FERRFLOW_TOKEN` or nothing, with a warning saying why. Until the next major, Gitea / Forgejo still falls back to `GITHUB_TOKEN` (the name Gitea and Forgejo Actions give their job token) when neither `GITEA_TOKEN` nor `FORGEJO_TOKEN` is set, and warns. Set `"github"`, `"gitlab"`, `"gitea"` (Gitea / Forgejo / Codeberg), or `"bitbucket"` (Bitbucket Cloud) to force a forge. This is needed only when the host isn't reachable over HTTPS or you want to skip probing. Gitea auth uses `GITEA_TOKEN` / `FORGEJO_TOKEN`; Bitbucket uses `BITBUCKET_TOKEN`. All cover release creation. On Bitbucket, which has no release object, the release is the annotated tag FerrFlow pushes. PR mode is GitHub/GitLab only.          |
 | `skipCi`                | boolean | depends on mode                                                             | Add `[skip ci]` to release commits. Defaults to `true` when mode is `"commit"`, `false` otherwise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `commitSkipMarkers`     | array   | `["[skip ci]", "[ci skip]", "[no ci]", "[skip actions]", "[actions skip]"]` | Markers that cause FerrFlow to skip a commit when computing the next version. Matched case-insensitively, subject line only.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `commitFormats`         | object  | permissive conventional                                                     | Which commit subjects map to which bump level. Each of `major` / `minor` / `patch` takes a pattern string, a list of patterns, or `"all"` as a catch-all; `*` matches any run of characters (including `/`) and `?` exactly one. Resolution is major → minor → patch, first match wins. `caseSensitive` (default `true`) lowercases both sides when false. Defaults also accept capitalised and slash-separated variants (`Feat:`, `feat/`, `feature:`, `Fix/`, `Perf:`, `Refactor/`, and so on), listed in full under [permissive defaults](/docs/reference/conventional-commits). Breaking markers (`feat!:`, `fix(api)!:`, a `BREAKING CHANGE:` footer) are always detected regardless of what is configured. |
@@ -198,7 +200,7 @@ Global settings that apply to all packages.
 | `recoverMissedReleases` | boolean | `false`                                                                     | Compare versioned files against the last tag instead of just the last commit, recovering releases missed earlier in a monorepo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `versionSource`         | string  | `"highest"`                                                                 | Which source wins when a package has both a git tag and a version in a versioned file. `"highest"` takes whichever is higher, so a mistake in either source ratchets the version upward and is never walked back. `"tag"` treats the tags as the record of what shipped and ignores the file. `"file"` treats the file as the source and ignores the tag, which is what a package migrated between repos usually needs. No effect when only one source is present.                                                                                                                                                                                                                                               |
 | `updateLockfiles`       | boolean | `false`                                                                     | After a bump, refresh the sibling lockfile (`Cargo.lock`, `package-lock.json` / `pnpm-lock.yaml` / `yarn.lock`, `poetry.lock` / `uv.lock`, `Gemfile.lock`, `mix.lock`) via the package manager's offline / lockfile-only mode and stage it in the same release commit. A missing package manager or an unresolvable offline update is warned about, never fatal. Set per-package `updateLockfiles: false` to opt a single package out.                                                                                                                                                                                                                                                                           |
-| `updateDependents`      | boolean | `false`                                                                     | After a bump, rewrite the version constraint every dependent declares for the bumped package and stage the manifest in the same release commit. Only `json` (`dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies`) and `toml` (`dependencies`, `dev-dependencies`, `build-dependencies`) manifests are rewritten, and only plain operator + version constraints — the operator is preserved (`^1.2.3` → `^2.0.0`). A `workspace:*`, `file:`/`git:` spec, `1.x` or a multi-part range is left untouched.                                                                                                                                                                                 |
+| `updateDependents`      | boolean | `false`                                                                     | After a bump, rewrite the version constraint every dependent declares for the bumped package and stage the manifest in the same release commit. Only `json` (`dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies`) and `toml` (`dependencies`, `dev-dependencies`, `build-dependencies`) manifests are rewritten, and only plain operator + version constraints, and the operator is preserved (`^1.2.3` → `^2.0.0`). A `workspace:*`, `file:`/`git:` spec, `1.x` or a multi-part range is left untouched.                                                                                                                                                                                 |
 | `nestedPackages`        | string  | `"shared"`                                                                  | When one package's path contains another's, which packages a file under the inner path counts for. `shared` counts it for both; `exclusive` gives it to the package with the longest matching path. See [Nested packages](/docs/configuration/monorepo#nested-packages).                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `floatingTags`          | array   | `[]`                                                                        | Floating tag levels to create on each release: `"major"`, `"minor"`. For example, `["major"]` creates a `v1` tag that always points to the latest `v1.x.y` release.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `latestTag`             | string  | none                                                                        | Template for a floating alias tag that always points at the package's newest non-prerelease release, e.g. `"latest"` or `"{name}@latest"`. Absent by default. Deliberately **not** derived from `tagTemplate`: the alias is a name, not a version, so a `tagTemplate` of `v{version}` yields `latest`, never `vlatest`. In a monorepo the template must contain `{name}`, otherwise every package overwrites the same ref and the last one released wins; the one package that may leave it out is the one that owns the repo-wide alias, and it is also the only one whose GitHub release can be marked Latest (see [Latest release on GitHub](/docs/configuration/monorepo#latest-release-on-github)). Prereleases never move it, and neither does a hotfix on an older line: releasing 1.2.4 after 2.0.0 leaves it on 2.0.0 unless you pass `--force`.                                                                                                       |
@@ -206,7 +208,7 @@ Global settings that apply to all packages.
 | `branches`              | array   | `[]`                                                                        | Map branches to pre-release channels (see [Pre-release channels](#pre-release-channels)).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `linked`                | array   | `[]`                                                                        | Groups of packages that share a version line when co-released. When any member has a releasable commit, all members bump to the same (highest) version (see [Linked and fixed version groups](/docs/configuration/monorepo#linked-and-fixed-version-groups)).                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `fixed`                 | array   | `[]`                                                                        | Groups of packages locked to an identical version forever. Behaves like `linked`; `ferrflow validate` warns when a fixed group's versions have drifted apart.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `anonymous_telemetry`   | boolean | `true`                                                                      | Deprecated and ignored — telemetry was removed in v5.33 ([details](/v5/docs/legal/telemetry)). The key (and its `telemetry` alias) stays accepted so existing configs remain valid.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `anonymous_telemetry`   | boolean | `true`                                                                      | Deprecated and ignored: telemetry was removed in v5.33 ([details](/v5/docs/legal/telemetry)). The key (and its `telemetry` alias) stays accepted so existing configs remain valid.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### Tag template
 
@@ -323,7 +325,7 @@ orphaned_tag_strategy = &quot;treeHash&quot;
 </div></div>
 </div>
 
-`"treeHash"` is the safest recovery option — it matches commits that have identical file contents, which is typical after a rebase that doesn't modify files. Use `"message"` when rebases also change the tree (e.g. squashing commits) but preserve the original message.
+`"treeHash"` is the safest recovery option: it matches commits that have identical file contents, which is typical after a rebase that doesn't modify files. Use `"message"` when rebases also change the tree (e.g. squashing commits) but preserve the original message.
 
 If recovery fails (no matching commit found within the last 1000 commits), FerrFlow falls back to warning and skipping the tag. In that case, re-tag manually:
 
@@ -365,11 +367,11 @@ auto_merge_releases = true
 </div></div>
 </div>
 
-In `"pr"` mode FerrFlow keeps **one long-lived release PR per target branch**. It maintains a single release branch — `ferrflow/release-<target-branch>` — and on every new commit it recomputes the version and changelog and force-pushes that same branch, so the open PR updates in place instead of a new PR opening per version.
+In `"pr"` mode FerrFlow keeps **one long-lived release PR per target branch**. It maintains a single release branch, `ferrflow/release-<target-branch>`, and on every new commit it recomputes the version and changelog and force-pushes that same branch, so the open PR updates in place instead of a new PR opening per version.
 
 `autoMergeReleases` (default `true`) enables auto-merge on that PR; it re-applies on each update and is a no-op when disabled (the PR just waits for a human). PR mode is supported on GitHub and GitLab.
 
-FerrFlow won't clobber work you push onto the release branch: if the branch carries a commit it didn't author — anything that isn't a `chore(release):` commit, such as a review fix you pushed — it warns and leaves the branch and PR untouched for that run.
+FerrFlow won't clobber work you push onto the release branch: if the branch carries a commit it didn't author (anything that isn't a `chore(release):` commit, such as a review fix you pushed), it warns and leaves the branch and PR untouched for that run.
 
 ### Versioning strategies
 
@@ -440,7 +442,7 @@ From `0.5.0`: `feat!` gives `0.6.0`, `feat` and `fix` give `0.5.1`. This is rele
 
 ### Pre-release channels
 
-The `branches` array maps branch names (or glob patterns) to pre-release channels. When FerrFlow runs on a branch matching an entry, it releases on that channel — e.g. `1.4.0-beta.1` instead of `1.4.0`. The same mapping is what `--channel` on `ferrflow check` and `ferrflow release` overrides ad-hoc.
+The `branches` array maps branch names (or glob patterns) to pre-release channels. When FerrFlow runs on a branch matching an entry, it releases on that channel, e.g. `1.4.0-beta.1` instead of `1.4.0`. The same mapping is what `--channel` on `ferrflow check` and `ferrflow release` overrides ad-hoc.
 
 Each entry has:
 
@@ -606,11 +608,11 @@ Defines a package to version. You can have one or many.
 
 | Field           | Required | Default                  | Description                                                                                                                                                                                                                                                                   |
 | --------------- | -------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`          | yes      | —                        | Package identifier, used in git tag prefix                                                                                                                                                                                                                                    |
-| `path`          | yes      | —                        | Relative path to the package directory                                                                                                                                                                                                                                        |
+| `name`          | yes      | none                        | Package identifier, used in git tag prefix                                                                                                                                                                                                                                    |
+| `path`          | yes      | none                        | Relative path to the package directory                                                                                                                                                                                                                                        |
 | `changelog`     | no       | `{path}/CHANGELOG.md`    | Path to the changelog file                                                                                                                                                                                                                                                    |
 | `sharedPaths`   | no       | `[]`                     | Paths that trigger this package when changed                                                                                                                                                                                                                                  |
-| `dependsOn`     | no       | `[]`                     | Packages this package depends on. When a dependency is bumped, this package is bumped too — with the same bump type by default. Each entry is a package name, or `{ "name": "core", "propagate": "patch" }` to choose the policy (`same`, `major-on-major`, `patch`, `none`). |
+| `dependsOn`     | no       | `[]`                     | Packages this package depends on. When a dependency is bumped, this package is bumped too, with the same bump type by default. Each entry is a package name, or `{ "name": "core", "propagate": "patch" }` to choose the policy (`same`, `major-on-major`, `patch`, `none`). |
 | `versioning`    | no       | inherited from workspace | Override versioning strategy for this package                                                                                                                                                                                                                                 |
 | `preMajor` | no | inherited from workspace | Override the pre-1.0 bump rules for this package |
 | `tagTemplate`   | no       | inherited from workspace | Override tag template for this package                                                                                                                                                                                                                                        |
@@ -676,12 +678,12 @@ format = &quot;json&quot;
 | `xml`    | `pom.xml`                          | First `<version>` element                         |
 | `gradle` | `build.gradle`, `build.gradle.kts` | `version = "..."`                                 |
 | `helm`   | `Chart.yaml`                       | `version` and `appVersion` (when present)         |
-| `gomod`  | `go.mod`                           | No file update — version comes from git tags only |
+| `gomod`  | `go.mod`                           | No file update: version comes from git tags only |
 | `txt`    | `VERSION`, `VERSION.txt`           | Entire file content replaced                      |
 
 ### Tag-only packages
 
-`versionedFiles` is optional. Omit it (or set it to `[]`) for packages whose version is communicated entirely through git tags and GitHub Releases — Go modules, Docker images, GitHub Actions, infrastructure repos.
+`versionedFiles` is optional. Omit it (or set it to `[]`) for packages whose version is communicated entirely through git tags and GitHub Releases (Go modules, Docker images, GitHub Actions, infrastructure repos).
 
 <div class="ferr-tabs">
   <div class="ferr-tab" data-label="JSON"><p class="ferr-tab__label">JSON</p><div class="ferr-tab__body"><pre><code class="language-json">{
@@ -714,7 +716,7 @@ versioned_files = []
 </div></div>
 </div>
 
-FerrFlow reads the current version from the latest matching git tag, computes the next bump from conventional commits, then creates the tag, the GitHub Release, the changelog and any floating tags — without touching any source file. Hooks still run normally, so you can `docker build`, `docker push`, or `gh release upload` from `postPublish` against `FERRFLOW_NEW_VERSION`.
+FerrFlow reads the current version from the latest matching git tag, computes the next bump from conventional commits, then creates the tag, the GitHub Release, the changelog and any floating tags, without touching any source file. Hooks still run normally, so you can `docker build`, `docker push`, or `gh release upload` from `postPublish` against `FERRFLOW_NEW_VERSION`.
 
 <aside class="ferr-aside ferr-aside--note"><div class="ferr-aside__body"><p>Before v5.1, packages without <code>versionedFiles</code> were silently skipped. If you depended on that behavior to exclude a package from a release, remove it from the config instead.</p>
 </div></aside>
@@ -824,18 +826,18 @@ on_failure   = &quot;abort&quot;
 
 | Field         | Type   | Default   | Description                                                                             |
 | ------------- | ------ | --------- | --------------------------------------------------------------------------------------- |
-| `preBump`     | string | —         | Run after bump calculation, before writing version files                                |
-| `postBump`    | string | —         | Run after version files are written                                                     |
-| `preCommit`   | string | —         | Run after changelog, before git commit                                                  |
-| `postCommit`  | string | —         | Run after the release commit, before tagging                                            |
-| `preTag`      | string | —         | Run after the commit, immediately before `git tag`                                      |
-| `postTag`     | string | —         | Run after tags are created, before push                                                 |
-| `prePublish`  | string | —         | Run after commit+tag, before push                                                       |
-| `postPublish` | string | —         | Run after push and release creation                                                     |
-| `preRelease`  | string | —         | PR mode only: after the release PR opens, before merge (once per run)                   |
-| `onSuccess`   | string | —         | Run once after the whole release completes cleanly                                      |
-| `onError`     | string | —         | Run once when the release fails; sets `FERRFLOW_ERROR_CODE` (once per run)              |
-| `onFailure`   | string | `"abort"` | Strategy — `"abort"` cancels the release on hook failure, `"continue"` prints a warning |
+| `preBump`     | string | none         | Run after bump calculation, before writing version files                                |
+| `postBump`    | string | none         | Run after version files are written                                                     |
+| `preCommit`   | string | none         | Run after changelog, before git commit                                                  |
+| `postCommit`  | string | none         | Run after the release commit, before tagging                                            |
+| `preTag`      | string | none         | Run after the commit, immediately before `git tag`                                      |
+| `postTag`     | string | none         | Run after tags are created, before push                                                 |
+| `prePublish`  | string | none         | Run after commit+tag, before push                                                       |
+| `postPublish` | string | none         | Run after push and release creation                                                     |
+| `preRelease`  | string | none         | PR mode only: after the release PR opens, before merge (once per run)                   |
+| `onSuccess`   | string | none         | Run once after the whole release completes cleanly                                      |
+| `onError`     | string | none         | Run once when the release fails; sets `FERRFLOW_ERROR_CODE` (once per run)              |
+| `onFailure`   | string | `"abort"` | Strategy: `"abort"` cancels the release on hook failure, `"continue"` prints a warning |
 | `timeout`     | number | `900`     | Seconds a hook may run before it is killed and `onFailure` applies                      |
 
 ### Environment variables
@@ -860,7 +862,7 @@ Every hook receives these variables:
 | `FERRFLOW_RELEASE_URL`       | URL of the created forge release (`postPublish` only)       | `https://github.com/acme/api/releases/tag/v1.3.0`                      |
 | `FERRFLOW_ERROR_CODE`        | Error code, set only for `onError`                          | `E2005`                                                                |
 
-`FERRFLOW_COMMITS_JSON`, `FERRFLOW_BUMPED_FILES_JSON` and `FERRFLOW_ALL_PACKAGES_JSON` are JSON strings — pipe them through `jq` from shell hooks.
+`FERRFLOW_COMMITS_JSON`, `FERRFLOW_BUMPED_FILES_JSON` and `FERRFLOW_ALL_PACKAGES_JSON` are JSON strings: pipe them through `jq` from shell hooks.
 
 For the once-per-run hooks (`preRelease`, `onSuccess`, `onError`) the per-package variables are empty and `FERRFLOW_TAG` holds every released tag joined by commas.
 
@@ -947,7 +949,7 @@ Six built-in kinds cover the common publishing targets:
 | `docker`               | `docker buildx build --push` with multi-arch + optional Sigstore                           | `docker manifest inspect` on each requested tag         |
 | `helm`                 | `helm package` + `helm push` to an OCI registry                                            | `helm show chart` on the new version                    |
 | `github-release-asset` | `gh release upload --clobber` of a sidecar file                                            | always re-uploads (clobber semantics)                   |
-| `webhook`              | Generic `POST` notifier with `{name}` / `{version}` / `{tag}` / `{env:NAME}` interpolation | none — webhooks are fire-and-forget                     |
+| `webhook`              | Generic `POST` notifier with `{name}` / `{version}` / `{tag}` / `{env:NAME}` interpolation | none (webhooks are fire-and-forget)                     |
 
 All kinds honor `--dry-run` (print the plan, do nothing) and the crash-resume checkpoint (a re-run after a partial failure picks up where it left off).
 
@@ -984,11 +986,11 @@ token_env = &quot;NODE_AUTH_TOKEN&quot;
 </div></div>
 </div>
 
-The token value itself never lives in the config file — only the env-var name does. This keeps `ferrflow.json` checked-in safely.
+The token value itself never lives in the config file, only the env-var name does. This keeps `ferrflow.json` checked-in safely.
 
 ### Multiple registries per package
 
-`publishers` is a list and every entry runs on its own, so to publish one package to several registries you add one entry per target — each with its own `registry` (and therefore its own credentials), each idempotency-checked against that registry.
+`publishers` is a list and every entry runs on its own, so to publish one package to several registries you add one entry per target, each with its own `registry` (and therefore its own credentials), each idempotency-checked against that registry.
 
 ```json title="ferrflow.json"
 {
@@ -1003,7 +1005,7 @@ The token value itself never lives in the config file — only the env-var name 
 }
 ```
 
-This publishes `mylib` to crates.io (public, default token) **and** the private `kellnr` registry (its own `tokenEnv`). The same fan-out works for every kind — `npm` to npmjs + GitHub Packages, `helm` to two OCI registries, `docker` to two `image` targets (one `docker login` per host).
+This publishes `mylib` to crates.io (public, default token) **and** the private `kellnr` registry (its own `tokenEnv`). The same fan-out works for every kind: `npm` to npmjs + GitHub Packages, `helm` to two OCI registries, `docker` to two `image` targets (one `docker login` per host).
 
 ### Cargo publisher
 
@@ -1020,7 +1022,7 @@ This publishes `mylib` to crates.io (public, default token) **and** the private 
 }
 ```
 
-Omit `registry` to publish to crates.io. `allowDirty: true` adds `--allow-dirty` (mirrors `cargo publish`'s own flag). `noVerify: true` adds `--no-verify` — set it for multi-crate batch releases so inter-dependent crates don't fail on registry-index propagation timing.
+Omit `registry` to publish to crates.io. `allowDirty: true` adds `--allow-dirty` (mirrors `cargo publish`'s own flag). `noVerify: true` adds `--no-verify`: set it for multi-crate batch releases so inter-dependent crates don't fail on registry-index propagation timing.
 
 ### npm publisher
 
@@ -1038,7 +1040,7 @@ Omit `registry` to publish to crates.io. `allowDirty: true` adds `--allow-dirty`
 }
 ```
 
-Omit `registry` to publish to npmjs.org. `tag` defaults to `"latest"`. A scoped `.npmrc` is written into the package dir for the duration of the publish and removed on exit — your project's `.npmrc` is never modified.
+Omit `registry` to publish to npmjs.org. `tag` defaults to `"latest"`. A scoped `.npmrc` is written into the package dir for the duration of the publish and removed on exit, so your project's `.npmrc` is never modified.
 
 ### Docker publisher
 
@@ -1158,7 +1160,7 @@ Re-uploads use `--clobber` so a retry replaces the previous file rather than fai
 
 ### Extra flags (`args`)
 
-Every command-based publisher — `cargo`, `npm`, `docker`, `helm`, `github-release-asset` — accepts an `args` array. The strings are appended verbatim to the underlying tool invocation, so you can pass options FerrFlow doesn't model natively without waiting for a new field.
+Every command-based publisher (`cargo`, `npm`, `docker`, `helm`, `github-release-asset`) accepts an `args` array. The strings are appended verbatim to the underlying tool invocation, so you can pass options FerrFlow doesn't model natively without waiting for a new field.
 
 ```json title="ferrflow.json"
 {
@@ -1174,11 +1176,11 @@ Every command-based publisher — `cargo`, `npm`, `docker`, `helm`, `github-rele
 }
 ```
 
-For the docker publisher, `args` are inserted before the build-context positional (buildx rejects flags that follow the context argument). The `webhook` publisher has no `args` — it isn't a shelled-out command.
+For the docker publisher, `args` are inserted before the build-context positional (buildx rejects flags that follow the context argument). The `webhook` publisher has no `args`, since it isn't a shelled-out command.
 
 ### Deferring publishing to a separate job (`deferPublish`)
 
-By default publishers run inline at the end of `ferrflow release`. That's fine when the release job already has what the publishers need — but `docker`, `helm`, and `npm` publishers need a build toolchain (buildx, helm, a built `dist/`) that a minimal release job often doesn't carry.
+By default publishers run inline at the end of `ferrflow release`. That's fine when the release job already has what the publishers need, but `docker`, `helm`, and `npm` publishers need a build toolchain (buildx, helm, a built `dist/`) that a minimal release job often doesn't carry.
 
 Set `workspace.deferPublish: true` and `ferrflow release` will **skip** the publishers; a separate [`ferrflow publish`](/docs/reference/cli/#ferrflow-publish) run executes them. You keep **one** config file:
 
@@ -1203,13 +1205,13 @@ Set `workspace.deferPublish: true` and `ferrflow release` will **skip** the publ
 
 ### Migrating from postPublish hooks
 
-The publishers block is additive — your existing `postPublish` hooks keep working. Recommended order:
+The publishers block is additive: your existing `postPublish` hooks keep working. Recommended order:
 
 1. Add a `publishers` block alongside your hook with `--dry-run` enabled in CI to preview what would be published.
 2. Once the dry-run output matches what your hook does, switch CI to a real `ferrflow release` and verify the live publish.
 3. Delete the `postPublish` hook.
 
-The crash-resume checkpoint (see [pipeline triggers](/docs/ci/pipeline-triggers#crash-resume)) means a partially-failed publish is safely re-runnable — the publishers that already succeeded skip themselves on the second pass.
+The crash-resume checkpoint (see [pipeline triggers](/docs/ci/pipeline-triggers#crash-resume)) means a partially-failed publish is safely re-runnable: the publishers that already succeeded skip themselves on the second pass.
 
 ## Complete examples
 

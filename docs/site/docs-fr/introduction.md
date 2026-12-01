@@ -9,17 +9,6 @@ FerrFlow est un binaire unique qui automatise le versionnage sémantique pour n'
 
 Il analyse votre historique de commits, détermine le bon incrément de version, met à jour vos fichiers de version, rédige un changelog, crée un tag git et publie une release. Zéro dépendance runtime.
 
-<div class="ferr-card-group" data-cols="2">
-  <div class="ferr-card"><p class="ferr-card__title">CLI d'abord</p><div class="ferr-card__body"><p>Tout se passe depuis votre terminal ou votre CI. Aucune UI à cliquer, aucun serveur de configuration à surveiller.</p>
-</div></div>
-  <div class="ferr-card"><p class="ferr-card__title">Multi-forge</p><div class="ferr-card__body"><p>GitHub, GitLab, auto-hébergé : FerrFlow s&#39;adapte à votre forge. Un seul outil, toutes les plateformes.</p>
-</div></div>
-  <div class="ferr-card"><p class="ferr-card__title">Commits conventionnels</p><div class="ferr-card__body"><p>Analyse l&#39;historique des commits pour déterminer les incréments de version automatiquement. Aucune maintenance manuelle du changelog.</p>
-</div></div>
-  <div class="ferr-card"><p class="ferr-card__title">Zéro infra</p><div class="ferr-card__body"><p>Un seul binaire, sans daemon, sans serveur, sans base de données. Tourne là où votre CI tourne.</p>
-</div></div>
-</div>
-
 ## Pourquoi pas semantic-release ou changesets ?
 
 La plupart des outils de versionnage sont liés à un écosystème spécifique ou nécessitent Node.js dans votre CI.
