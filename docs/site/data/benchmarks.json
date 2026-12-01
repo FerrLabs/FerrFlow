@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-11-25T20:33:50Z",
-  "ferrflow_version": "ferrflow 7.37.5",
+  "timestamp": "2026-12-01T22:36:04Z",
+  "ferrflow_version": "ferrflow 7.37.6",
   "ferrflow_binary_size_mb": "9.3",
   "ferrflow_npm_size_mb": "9.0",
   "runner_cores": 4,
@@ -8,1048 +8,1048 @@
   "runs": 30,
   "benchmarks": {
     "complex-changesets-npm-release-dry-run": {
-      "median_ms": 450.6,
-      "stddev_ms": 12.3,
-      "memory_mb": "107.3",
-      "startup_ms": 404.7,
-      "work_ms": 45.900000000000034
+      "median_ms": 351.9,
+      "stddev_ms": 23.1,
+      "memory_mb": "104.6",
+      "startup_ms": 314.5,
+      "work_ms": 37.39999999999998
     },
     "complex-commit-and-tag-version-npm-release-dry-run": {
-      "median_ms": 402.2,
-      "stddev_ms": 5.8,
-      "memory_mb": "93.5",
-      "startup_ms": 386.7,
-      "work_ms": 15.5
+      "median_ms": 302.7,
+      "stddev_ms": 2,
+      "memory_mb": "91.4",
+      "startup_ms": 304.3,
+      "work_ms": 0
     },
     "complex-ferrflow-binary-check": {
-      "median_ms": 12.3,
-      "stddev_ms": 1.9,
-      "memory_mb": "16.7",
-      "startup_ms": 3.6,
-      "work_ms": 8.700000000000001
+      "median_ms": 10.5,
+      "stddev_ms": 1.1,
+      "memory_mb": "17.3",
+      "startup_ms": 3.2,
+      "work_ms": 7.3
     },
     "complex-ferrflow-binary-release-dry-run": {
-      "median_ms": 11.1,
-      "stddev_ms": 1.8,
+      "median_ms": 11.6,
+      "stddev_ms": 1.1,
       "memory_mb": "22.9",
-      "startup_ms": 3.2,
-      "work_ms": 7.8999999999999995
+      "startup_ms": 2.8,
+      "work_ms": 8.8
     },
     "complex-ferrflow-binary-tag": {
-      "median_ms": 4,
-      "stddev_ms": 0.6,
-      "memory_mb": "17.5",
-      "startup_ms": 2.9,
-      "work_ms": 1.1
+      "median_ms": 3.7,
+      "stddev_ms": 0.5,
+      "memory_mb": "17.2",
+      "startup_ms": 2.7,
+      "work_ms": 1
     },
     "complex-ferrflow-binary-validate": {
-      "median_ms": 3.2,
+      "median_ms": 2.9,
       "stddev_ms": 0.3,
-      "memory_mb": "15.0",
-      "startup_ms": 2.7,
+      "memory_mb": "14.7",
+      "startup_ms": 2.4,
       "work_ms": 0.5
     },
     "complex-ferrflow-binary-version": {
-      "median_ms": 3.3,
+      "median_ms": 3.1,
       "stddev_ms": 0.3,
-      "memory_mb": "17.2",
-      "startup_ms": 2.7,
-      "work_ms": 0.5999999999999996
+      "memory_mb": "17.1",
+      "startup_ms": 2.5,
+      "work_ms": 0.6000000000000001
     },
     "complex-ferrflow-docker-check": {
-      "median_ms": 265.6,
-      "stddev_ms": 203.1,
-      "memory_mb": "26.4",
-      "startup_ms": 211,
-      "work_ms": 54.60000000000002
+      "median_ms": 193.2,
+      "stddev_ms": 10,
+      "memory_mb": "26.6",
+      "startup_ms": 174.1,
+      "work_ms": 19.099999999999994
     },
     "complex-ferrflow-docker-release-dry-run": {
-      "median_ms": 370.3,
-      "stddev_ms": 227,
-      "memory_mb": "26.4",
-      "startup_ms": 214.1,
-      "work_ms": 156.20000000000002
+      "median_ms": 192.8,
+      "stddev_ms": 8.8,
+      "memory_mb": "26.6",
+      "startup_ms": 179.6,
+      "work_ms": 13.200000000000017
     },
     "complex-ferrflow-docker-tag": {
-      "median_ms": 320.5,
-      "stddev_ms": 241.7,
-      "memory_mb": "26.6",
-      "startup_ms": 295.4,
-      "work_ms": 25.100000000000023
+      "median_ms": 174.9,
+      "stddev_ms": 9.9,
+      "memory_mb": "26.1",
+      "startup_ms": 171.6,
+      "work_ms": 3.3000000000000114
     },
     "complex-ferrflow-docker-validate": {
-      "median_ms": 344.4,
-      "stddev_ms": 215.6,
-      "memory_mb": "26.1",
-      "startup_ms": 228.3,
-      "work_ms": 116.09999999999997
+      "median_ms": 169.8,
+      "stddev_ms": 8.7,
+      "memory_mb": "26.2",
+      "startup_ms": 167.4,
+      "work_ms": 2.4000000000000057
     },
     "complex-ferrflow-docker-version": {
-      "median_ms": 345.8,
-      "stddev_ms": 235.2,
-      "memory_mb": "26.9",
-      "startup_ms": 287.2,
-      "work_ms": 58.60000000000002
+      "median_ms": 175.3,
+      "stddev_ms": 11.2,
+      "memory_mb": "26.3",
+      "startup_ms": 172.7,
+      "work_ms": 2.6000000000000227
     },
     "complex-ferrflow-npm-check": {
-      "median_ms": 229.7,
-      "stddev_ms": 3.2,
-      "memory_mb": "94.2",
-      "startup_ms": 222.1,
-      "work_ms": 7.599999999999994
+      "median_ms": 173.8,
+      "stddev_ms": 2.9,
+      "memory_mb": "91.7",
+      "startup_ms": 168.9,
+      "work_ms": 4.900000000000006
     },
     "complex-ferrflow-npm-release-dry-run": {
-      "median_ms": 230.1,
-      "stddev_ms": 6.3,
-      "memory_mb": "93.9",
-      "startup_ms": 221.2,
-      "work_ms": 8.900000000000006
+      "median_ms": 175.4,
+      "stddev_ms": 2.7,
+      "memory_mb": "90.5",
+      "startup_ms": 169.5,
+      "work_ms": 5.900000000000006
     },
     "complex-ferrflow-npm-tag": {
-      "median_ms": 222,
-      "stddev_ms": 2.6,
-      "memory_mb": "93.7",
-      "startup_ms": 220.5,
-      "work_ms": 1.5
+      "median_ms": 167.6,
+      "stddev_ms": 3,
+      "memory_mb": "91.4",
+      "startup_ms": 168.4,
+      "work_ms": 0
     },
     "complex-ferrflow-npm-validate": {
-      "median_ms": 221.2,
-      "stddev_ms": 6.2,
-      "memory_mb": "93.7",
-      "startup_ms": 217.3,
-      "work_ms": 3.8999999999999773
+      "median_ms": 167.3,
+      "stddev_ms": 2.5,
+      "memory_mb": "91.6",
+      "startup_ms": 168.3,
+      "work_ms": 0
     },
     "complex-ferrflow-npm-version": {
-      "median_ms": 220.4,
-      "stddev_ms": 2.6,
-      "memory_mb": "94.0",
-      "startup_ms": 221.7,
+      "median_ms": 166.7,
+      "stddev_ms": 2.2,
+      "memory_mb": "91.6",
+      "startup_ms": 168.8,
       "work_ms": 0
     },
     "complex-semantic-release-npm-release-dry-run": {
-      "median_ms": 1072.8,
-      "stddev_ms": 36,
-      "memory_mb": "142.7",
-      "startup_ms": 871.8,
-      "work_ms": 201
+      "median_ms": 762.9,
+      "stddev_ms": 17.6,
+      "memory_mb": "140.5",
+      "startup_ms": 649,
+      "work_ms": 113.89999999999998
     },
     "complex-standard-version-npm-release-dry-run": {
-      "median_ms": 431.4,
-      "stddev_ms": 5.8,
-      "memory_mb": "94.3",
-      "startup_ms": 381.1,
-      "work_ms": 50.299999999999955
+      "median_ms": 318.8,
+      "stddev_ms": 3.3,
+      "memory_mb": "93.8",
+      "startup_ms": 302.1,
+      "work_ms": 16.69999999999999
     },
     "mono-100-1k-changesets-npm-release-dry-run": {
-      "median_ms": 426.2,
-      "stddev_ms": 27.2,
-      "memory_mb": "109.9",
-      "startup_ms": 349.2,
-      "work_ms": 77
+      "median_ms": 598.4,
+      "stddev_ms": 9.9,
+      "memory_mb": "107.2",
+      "startup_ms": 496.8,
+      "work_ms": 101.59999999999997
     },
     "mono-100-1k-commit-and-tag-version-npm-release-dry-run": {
-      "median_ms": 385.6,
-      "stddev_ms": 17.3,
-      "memory_mb": "94.9",
-      "startup_ms": 352,
-      "work_ms": 33.60000000000002
+      "median_ms": 595.2,
+      "stddev_ms": 17.1,
+      "memory_mb": "91.8",
+      "startup_ms": 498.6,
+      "work_ms": 96.60000000000002
     },
     "mono-100-1k-ferrflow-binary-check": {
-      "median_ms": 25.7,
-      "stddev_ms": 0.6,
-      "memory_mb": "17.5",
-      "startup_ms": 4.2,
-      "work_ms": 21.5
+      "median_ms": 39.8,
+      "stddev_ms": 2.9,
+      "memory_mb": "17.0",
+      "startup_ms": 4.8,
+      "work_ms": 35
     },
     "mono-100-1k-ferrflow-binary-release-dry-run": {
-      "median_ms": 24.3,
-      "stddev_ms": 1.7,
+      "median_ms": 39.9,
+      "stddev_ms": 3.9,
       "memory_mb": "28.7",
-      "startup_ms": 3.8,
-      "work_ms": 20.5
+      "startup_ms": 4.5,
+      "work_ms": 35.4
     },
     "mono-100-1k-ferrflow-binary-tag": {
-      "median_ms": 4.7,
-      "stddev_ms": 0.3,
-      "memory_mb": "17.4",
-      "startup_ms": 3.6,
-      "work_ms": 1.1
+      "median_ms": 6.2,
+      "stddev_ms": 0.5,
+      "memory_mb": "17.2",
+      "startup_ms": 4.1,
+      "work_ms": 2.1000000000000005
     },
     "mono-100-1k-ferrflow-binary-validate": {
-      "median_ms": 4.3,
-      "stddev_ms": 0.3,
-      "memory_mb": "16.8",
-      "startup_ms": 2.7,
-      "work_ms": 1.5999999999999996
+      "median_ms": 5.4,
+      "stddev_ms": 0.7,
+      "memory_mb": "16.6",
+      "startup_ms": 4,
+      "work_ms": 1.4000000000000004
     },
     "mono-100-1k-ferrflow-binary-version": {
-      "median_ms": 4.2,
-      "stddev_ms": 0.2,
-      "memory_mb": "17.1",
-      "startup_ms": 3.1,
+      "median_ms": 5,
+      "stddev_ms": 0.7,
+      "memory_mb": "17.0",
+      "startup_ms": 3.9,
       "work_ms": 1.1
     },
     "mono-100-1k-ferrflow-docker-check": {
-      "median_ms": 216.3,
-      "stddev_ms": 18,
-      "memory_mb": "25.2",
-      "startup_ms": 198,
-      "work_ms": 18.30000000000001
+      "median_ms": 285,
+      "stddev_ms": 7.6,
+      "memory_mb": "26.8",
+      "startup_ms": 253.4,
+      "work_ms": 31.599999999999994
     },
     "mono-100-1k-ferrflow-docker-release-dry-run": {
-      "median_ms": 213.5,
-      "stddev_ms": 14,
-      "memory_mb": "26.0",
-      "startup_ms": 192.4,
-      "work_ms": 21.099999999999994
+      "median_ms": 280.9,
+      "stddev_ms": 4.6,
+      "memory_mb": "26.6",
+      "startup_ms": 252.2,
+      "work_ms": 28.69999999999999
     },
     "mono-100-1k-ferrflow-docker-tag": {
-      "median_ms": 194.2,
-      "stddev_ms": 6.5,
-      "memory_mb": "26.4",
-      "startup_ms": 193.7,
-      "work_ms": 0.5
+      "median_ms": 250.9,
+      "stddev_ms": 4.1,
+      "memory_mb": "26.3",
+      "startup_ms": 246.4,
+      "work_ms": 4.5
     },
     "mono-100-1k-ferrflow-docker-validate": {
-      "median_ms": 191.7,
-      "stddev_ms": 10.9,
-      "memory_mb": "27.0",
-      "startup_ms": 191.9,
-      "work_ms": 0
+      "median_ms": 247.1,
+      "stddev_ms": 5.9,
+      "memory_mb": "26.6",
+      "startup_ms": 244.7,
+      "work_ms": 2.4000000000000057
     },
     "mono-100-1k-ferrflow-docker-version": {
-      "median_ms": 189.9,
-      "stddev_ms": 20.4,
-      "memory_mb": "26.3",
-      "startup_ms": 194.2,
-      "work_ms": 0
-    },
-    "mono-100-1k-ferrflow-npm-check": {
-      "median_ms": 211.9,
-      "stddev_ms": 8,
-      "memory_mb": "93.7",
-      "startup_ms": 194.7,
-      "work_ms": 17.200000000000017
-    },
-    "mono-100-1k-ferrflow-npm-release-dry-run": {
-      "median_ms": 212.4,
-      "stddev_ms": 3.9,
-      "memory_mb": "93.7",
-      "startup_ms": 198.9,
-      "work_ms": 13.5
-    },
-    "mono-100-1k-ferrflow-npm-tag": {
-      "median_ms": 191.1,
-      "stddev_ms": 8.1,
-      "memory_mb": "93.3",
-      "startup_ms": 189.7,
+      "median_ms": 251.8,
+      "stddev_ms": 4.6,
+      "memory_mb": "26.9",
+      "startup_ms": 250.4,
       "work_ms": 1.4000000000000057
     },
+    "mono-100-1k-ferrflow-npm-check": {
+      "median_ms": 333,
+      "stddev_ms": 4.1,
+      "memory_mb": "91.3",
+      "startup_ms": 296.6,
+      "work_ms": 36.39999999999998
+    },
+    "mono-100-1k-ferrflow-npm-release-dry-run": {
+      "median_ms": 330.2,
+      "stddev_ms": 4,
+      "memory_mb": "92.0",
+      "startup_ms": 296.1,
+      "work_ms": 34.099999999999966
+    },
+    "mono-100-1k-ferrflow-npm-tag": {
+      "median_ms": 301.6,
+      "stddev_ms": 4.4,
+      "memory_mb": "91.6",
+      "startup_ms": 297.2,
+      "work_ms": 4.400000000000034
+    },
     "mono-100-1k-ferrflow-npm-validate": {
-      "median_ms": 202.5,
-      "stddev_ms": 9.7,
-      "memory_mb": "93.7",
-      "startup_ms": 199.9,
-      "work_ms": 2.5999999999999943
+      "median_ms": 300.7,
+      "stddev_ms": 4.1,
+      "memory_mb": "91.1",
+      "startup_ms": 297.4,
+      "work_ms": 3.3000000000000114
     },
     "mono-100-1k-ferrflow-npm-version": {
-      "median_ms": 193,
-      "stddev_ms": 7.5,
-      "memory_mb": "93.8",
-      "startup_ms": 193.6,
-      "work_ms": 0
+      "median_ms": 298.4,
+      "stddev_ms": 7.4,
+      "memory_mb": "91.1",
+      "startup_ms": 298.3,
+      "work_ms": 0.0999999999999659
     },
     "mono-100-1k-semantic-release-npm-release-dry-run": {
-      "median_ms": 1038,
-      "stddev_ms": 33.6,
-      "memory_mb": "162.5",
-      "startup_ms": 790,
-      "work_ms": 248
+      "median_ms": 1566.4,
+      "stddev_ms": 17.6,
+      "memory_mb": "158.6",
+      "startup_ms": 1171.2,
+      "work_ms": 395.20000000000005
     },
     "mono-100-1k-standard-version-npm-release-dry-run": {
-      "median_ms": 446.8,
-      "stddev_ms": 7.9,
-      "memory_mb": "96.5",
-      "startup_ms": 360.6,
-      "work_ms": 86.19999999999999
+      "median_ms": 673,
+      "stddev_ms": 11,
+      "memory_mb": "98.3",
+      "startup_ms": 516.4,
+      "work_ms": 156.60000000000002
     },
     "mono-50-5k-changesets-npm-release-dry-run": {
-      "median_ms": 453.6,
-      "stddev_ms": 6.5,
-      "memory_mb": "107.3",
-      "startup_ms": 410.1,
-      "work_ms": 43.5
+      "median_ms": 420.3,
+      "stddev_ms": 12.7,
+      "memory_mb": "104.7",
+      "startup_ms": 388,
+      "work_ms": 32.30000000000001
     },
     "mono-50-5k-commit-and-tag-version-npm-release-dry-run": {
-      "median_ms": 610.6,
-      "stddev_ms": 10.3,
-      "memory_mb": "114.5",
-      "startup_ms": 386.8,
-      "work_ms": 223.8
+      "median_ms": 494,
+      "stddev_ms": 18.4,
+      "memory_mb": "113.6",
+      "startup_ms": 314,
+      "work_ms": 180
     },
     "mono-50-5k-ferrflow-binary-check": {
-      "median_ms": 79.5,
-      "stddev_ms": 2.3,
-      "memory_mb": "17.6",
-      "startup_ms": 3.6,
-      "work_ms": 75.9
+      "median_ms": 67.2,
+      "stddev_ms": 1.9,
+      "memory_mb": "17.5",
+      "startup_ms": 3.2,
+      "work_ms": 64
     },
     "mono-50-5k-ferrflow-binary-release-dry-run": {
-      "median_ms": 79.2,
-      "stddev_ms": 1.8,
-      "memory_mb": "38.2",
-      "startup_ms": 3.2,
-      "work_ms": 76
+      "median_ms": 66.4,
+      "stddev_ms": 2,
+      "memory_mb": "38.3",
+      "startup_ms": 3.1,
+      "work_ms": 63.300000000000004
     },
     "mono-50-5k-ferrflow-binary-tag": {
-      "median_ms": 5.2,
-      "stddev_ms": 0.4,
-      "memory_mb": "19.9",
-      "startup_ms": 2.8,
-      "work_ms": 2.4000000000000004
+      "median_ms": 4.7,
+      "stddev_ms": 0.3,
+      "memory_mb": "19.6",
+      "startup_ms": 2.9,
+      "work_ms": 1.8000000000000003
     },
     "mono-50-5k-ferrflow-binary-validate": {
-      "median_ms": 3.2,
-      "stddev_ms": 0.4,
-      "memory_mb": "14.5",
-      "startup_ms": 2.5,
-      "work_ms": 0.7000000000000002
-    },
-    "mono-50-5k-ferrflow-binary-version": {
-      "median_ms": 3.5,
-      "stddev_ms": 0.3,
-      "memory_mb": "17.1",
-      "startup_ms": 2.7,
-      "work_ms": 0.7999999999999998
-    },
-    "mono-50-5k-ferrflow-docker-check": {
-      "median_ms": 275,
-      "stddev_ms": 6.1,
-      "memory_mb": "26.6",
-      "startup_ms": 201.1,
-      "work_ms": 73.9
-    },
-    "mono-50-5k-ferrflow-docker-release-dry-run": {
-      "median_ms": 276.8,
-      "stddev_ms": 26.4,
-      "memory_mb": "26.1",
-      "startup_ms": 205,
-      "work_ms": 71.80000000000001
-    },
-    "mono-50-5k-ferrflow-docker-tag": {
-      "median_ms": 196.5,
-      "stddev_ms": 4.8,
-      "memory_mb": "25.1",
-      "startup_ms": 195,
-      "work_ms": 1.5
-    },
-    "mono-50-5k-ferrflow-docker-validate": {
-      "median_ms": 198.3,
-      "stddev_ms": 29,
-      "memory_mb": "26.7",
-      "startup_ms": 196.7,
-      "work_ms": 1.6000000000000227
-    },
-    "mono-50-5k-ferrflow-docker-version": {
-      "median_ms": 197.5,
-      "stddev_ms": 11.9,
-      "memory_mb": "26.6",
-      "startup_ms": 202.5,
-      "work_ms": 0
-    },
-    "mono-50-5k-ferrflow-npm-check": {
-      "median_ms": 297.9,
-      "stddev_ms": 4.6,
-      "memory_mb": "93.7",
-      "startup_ms": 219.4,
-      "work_ms": 78.49999999999997
-    },
-    "mono-50-5k-ferrflow-npm-release-dry-run": {
-      "median_ms": 297.8,
-      "stddev_ms": 5.8,
-      "memory_mb": "93.4",
-      "startup_ms": 218.7,
-      "work_ms": 79.10000000000002
-    },
-    "mono-50-5k-ferrflow-npm-tag": {
-      "median_ms": 220.8,
-      "stddev_ms": 2.7,
-      "memory_mb": "93.5",
-      "startup_ms": 218.6,
-      "work_ms": 2.200000000000017
-    },
-    "mono-50-5k-ferrflow-npm-validate": {
-      "median_ms": 216.5,
-      "stddev_ms": 2.7,
-      "memory_mb": "93.7",
-      "startup_ms": 216.9,
-      "work_ms": 0
-    },
-    "mono-50-5k-ferrflow-npm-version": {
-      "median_ms": 219,
-      "stddev_ms": 2.3,
-      "memory_mb": "93.4",
-      "startup_ms": 219.4,
-      "work_ms": 0
-    },
-    "mono-50-5k-semantic-release-npm-release-dry-run": {
-      "median_ms": 1649.8,
-      "stddev_ms": 15.6,
-      "memory_mb": "222.3",
-      "startup_ms": 886.9,
-      "work_ms": 762.9
-    },
-    "mono-50-5k-standard-version-npm-release-dry-run": {
-      "median_ms": 824.1,
-      "stddev_ms": 6,
-      "memory_mb": "126.6",
-      "startup_ms": 380.1,
-      "work_ms": 444
-    },
-    "mono-large-changesets-npm-release-dry-run": {
-      "median_ms": 707.4,
-      "stddev_ms": 15.5,
-      "memory_mb": "114.8",
-      "startup_ms": 517.8,
-      "work_ms": 189.60000000000002
-    },
-    "mono-large-commit-and-tag-version-npm-release-dry-run": {
-      "median_ms": 1140,
-      "stddev_ms": 40.4,
-      "memory_mb": "134.8",
-      "startup_ms": 511.7,
-      "work_ms": 628.3
-    },
-    "mono-large-ferrflow-binary-check": {
-      "median_ms": 394.1,
-      "stddev_ms": 2.6,
-      "memory_mb": "20.0",
-      "startup_ms": 4.5,
-      "work_ms": 389.6
-    },
-    "mono-large-ferrflow-binary-release-dry-run": {
-      "median_ms": 389,
-      "stddev_ms": 3.6,
-      "memory_mb": "80.4",
-      "startup_ms": 4.2,
-      "work_ms": 384.8
-    },
-    "mono-large-ferrflow-binary-tag": {
-      "median_ms": 9.9,
-      "stddev_ms": 0.6,
-      "memory_mb": "24.3",
-      "startup_ms": 3.6,
-      "work_ms": 6.300000000000001
-    },
-    "mono-large-ferrflow-binary-validate": {
-      "median_ms": 6,
-      "stddev_ms": 0.5,
-      "memory_mb": "18.6",
-      "startup_ms": 3.7,
-      "work_ms": 2.3
-    },
-    "mono-large-ferrflow-binary-version": {
-      "median_ms": 5.8,
-      "stddev_ms": 0.4,
-      "memory_mb": "19.1",
-      "startup_ms": 3.3,
-      "work_ms": 2.5
-    },
-    "mono-large-ferrflow-docker-check": {
-      "median_ms": 687.3,
-      "stddev_ms": 10.5,
-      "memory_mb": "27.4",
-      "startup_ms": 242.5,
-      "work_ms": 444.79999999999995
-    },
-    "mono-large-ferrflow-docker-release-dry-run": {
-      "median_ms": 686.2,
-      "stddev_ms": 19.7,
-      "memory_mb": "26.1",
-      "startup_ms": 237.7,
-      "work_ms": 448.50000000000006
-    },
-    "mono-large-ferrflow-docker-tag": {
-      "median_ms": 247,
-      "stddev_ms": 6.2,
-      "memory_mb": "26.0",
-      "startup_ms": 234.9,
-      "work_ms": 12.099999999999994
-    },
-    "mono-large-ferrflow-docker-validate": {
-      "median_ms": 238.8,
-      "stddev_ms": 5.7,
-      "memory_mb": "26.6",
-      "startup_ms": 238.1,
-      "work_ms": 0.700000000000017
-    },
-    "mono-large-ferrflow-docker-version": {
-      "median_ms": 239.3,
-      "stddev_ms": 5.2,
-      "memory_mb": "26.6",
-      "startup_ms": 235.3,
-      "work_ms": 4
-    },
-    "mono-large-ferrflow-npm-check": {
-      "median_ms": 729.9,
-      "stddev_ms": 6.7,
-      "memory_mb": "94.1",
-      "startup_ms": 280.2,
-      "work_ms": 449.7
-    },
-    "mono-large-ferrflow-npm-release-dry-run": {
-      "median_ms": 722.9,
-      "stddev_ms": 6.4,
-      "memory_mb": "93.4",
-      "startup_ms": 281.7,
-      "work_ms": 441.2
-    },
-    "mono-large-ferrflow-npm-tag": {
-      "median_ms": 284.5,
-      "stddev_ms": 3.4,
-      "memory_mb": "93.4",
-      "startup_ms": 281.7,
-      "work_ms": 2.8000000000000114
-    },
-    "mono-large-ferrflow-npm-validate": {
-      "median_ms": 281.9,
-      "stddev_ms": 3,
-      "memory_mb": "93.5",
-      "startup_ms": 279.8,
-      "work_ms": 2.099999999999966
-    },
-    "mono-large-ferrflow-npm-version": {
-      "median_ms": 282.9,
-      "stddev_ms": 3.3,
-      "memory_mb": "93.5",
-      "startup_ms": 279.7,
-      "work_ms": 3.1999999999999886
-    },
-    "mono-large-semantic-release-npm-release-dry-run": {
-      "median_ms": 3027.5,
-      "stddev_ms": 42.4,
-      "memory_mb": "303.0",
-      "startup_ms": 1145.4,
-      "work_ms": 1882.1
-    },
-    "mono-large-standard-version-npm-release-dry-run": {
-      "median_ms": 1716.6,
-      "stddev_ms": 32.1,
-      "memory_mb": "168.5",
-      "startup_ms": 490.6,
-      "work_ms": 1226
-    },
-    "mono-medium-changesets-npm-release-dry-run": {
-      "median_ms": 471.1,
-      "stddev_ms": 25.3,
-      "memory_mb": "106.8",
-      "startup_ms": 416.5,
-      "work_ms": 54.60000000000002
-    },
-    "mono-medium-commit-and-tag-version-npm-release-dry-run": {
-      "median_ms": 412.5,
-      "stddev_ms": 3.2,
-      "memory_mb": "93.7",
-      "startup_ms": 382,
-      "work_ms": 30.5
-    },
-    "mono-medium-ferrflow-binary-check": {
-      "median_ms": 12.7,
-      "stddev_ms": 1.5,
-      "memory_mb": "17.5",
-      "startup_ms": 3.5,
-      "work_ms": 9.2
-    },
-    "mono-medium-ferrflow-binary-release-dry-run": {
-      "median_ms": 12,
-      "stddev_ms": 1.3,
-      "memory_mb": "21.1",
-      "startup_ms": 3.1,
-      "work_ms": 8.9
-    },
-    "mono-medium-ferrflow-binary-tag": {
-      "median_ms": 3.9,
-      "stddev_ms": 0.1,
-      "memory_mb": "17.3",
-      "startup_ms": 2.8,
-      "work_ms": 1.1
-    },
-    "mono-medium-ferrflow-binary-validate": {
       "median_ms": 3.3,
-      "stddev_ms": 0.4,
-      "memory_mb": "14.7",
-      "startup_ms": 2.7,
-      "work_ms": 0.5999999999999996
-    },
-    "mono-medium-ferrflow-binary-version": {
-      "median_ms": 3.4,
-      "stddev_ms": 0.4,
-      "memory_mb": "17.1",
-      "startup_ms": 2.7,
+      "stddev_ms": 0.3,
+      "memory_mb": "14.5",
+      "startup_ms": 2.6,
       "work_ms": 0.6999999999999997
     },
-    "mono-medium-ferrflow-docker-check": {
-      "median_ms": 202.2,
-      "stddev_ms": 6.4,
+    "mono-50-5k-ferrflow-binary-version": {
+      "median_ms": 3.2,
+      "stddev_ms": 0.3,
+      "memory_mb": "16.8",
+      "startup_ms": 2.9,
+      "work_ms": 0.30000000000000027
+    },
+    "mono-50-5k-ferrflow-docker-check": {
+      "median_ms": 250.9,
+      "stddev_ms": 7.4,
       "memory_mb": "26.5",
-      "startup_ms": 245.4,
+      "startup_ms": 178.5,
+      "work_ms": 72.4
+    },
+    "mono-50-5k-ferrflow-docker-release-dry-run": {
+      "median_ms": 248.1,
+      "stddev_ms": 12.1,
+      "memory_mb": "26.6",
+      "startup_ms": 180.1,
+      "work_ms": 68
+    },
+    "mono-50-5k-ferrflow-docker-tag": {
+      "median_ms": 179.4,
+      "stddev_ms": 10,
+      "memory_mb": "25.8",
+      "startup_ms": 179.3,
+      "work_ms": 0.09999999999999432
+    },
+    "mono-50-5k-ferrflow-docker-validate": {
+      "median_ms": 176,
+      "stddev_ms": 5.1,
+      "memory_mb": "26.5",
+      "startup_ms": 186.6,
       "work_ms": 0
+    },
+    "mono-50-5k-ferrflow-docker-version": {
+      "median_ms": 180.2,
+      "stddev_ms": 6.5,
+      "memory_mb": "25.4",
+      "startup_ms": 178.5,
+      "work_ms": 1.6999999999999886
+    },
+    "mono-50-5k-ferrflow-npm-check": {
+      "median_ms": 253.2,
+      "stddev_ms": 7.1,
+      "memory_mb": "91.5",
+      "startup_ms": 179.1,
+      "work_ms": 74.1
+    },
+    "mono-50-5k-ferrflow-npm-release-dry-run": {
+      "median_ms": 266.1,
+      "stddev_ms": 9.7,
+      "memory_mb": "91.9",
+      "startup_ms": 175.5,
+      "work_ms": 90.60000000000002
+    },
+    "mono-50-5k-ferrflow-npm-tag": {
+      "median_ms": 196.8,
+      "stddev_ms": 2.9,
+      "memory_mb": "91.8",
+      "startup_ms": 174,
+      "work_ms": 22.80000000000001
+    },
+    "mono-50-5k-ferrflow-npm-validate": {
+      "median_ms": 196.2,
+      "stddev_ms": 6.5,
+      "memory_mb": "92.0",
+      "startup_ms": 181,
+      "work_ms": 15.199999999999989
+    },
+    "mono-50-5k-ferrflow-npm-version": {
+      "median_ms": 195.2,
+      "stddev_ms": 3,
+      "memory_mb": "91.4",
+      "startup_ms": 179.5,
+      "work_ms": 15.699999999999989
+    },
+    "mono-50-5k-semantic-release-npm-release-dry-run": {
+      "median_ms": 1429.2,
+      "stddev_ms": 33.3,
+      "memory_mb": "224.1",
+      "startup_ms": 761.8,
+      "work_ms": 667.4000000000001
+    },
+    "mono-50-5k-standard-version-npm-release-dry-run": {
+      "median_ms": 686.3,
+      "stddev_ms": 11.8,
+      "memory_mb": "126.8",
+      "startup_ms": 331.6,
+      "work_ms": 354.69999999999993
+    },
+    "mono-large-changesets-npm-release-dry-run": {
+      "median_ms": 438.2,
+      "stddev_ms": 23.2,
+      "memory_mb": "113.5",
+      "startup_ms": 345.8,
+      "work_ms": 92.39999999999998
+    },
+    "mono-large-commit-and-tag-version-npm-release-dry-run": {
+      "median_ms": 663.9,
+      "stddev_ms": 12.3,
+      "memory_mb": "132.5",
+      "startup_ms": 314,
+      "work_ms": 349.9
+    },
+    "mono-large-ferrflow-binary-check": {
+      "median_ms": 266.8,
+      "stddev_ms": 7.3,
+      "memory_mb": "19.5",
+      "startup_ms": 3.5,
+      "work_ms": 263.3
+    },
+    "mono-large-ferrflow-binary-release-dry-run": {
+      "median_ms": 260.7,
+      "stddev_ms": 7.4,
+      "memory_mb": "80.4",
+      "startup_ms": 3.3,
+      "work_ms": 257.4
+    },
+    "mono-large-ferrflow-binary-tag": {
+      "median_ms": 7.3,
+      "stddev_ms": 0.9,
+      "memory_mb": "24.1",
+      "startup_ms": 2.9,
+      "work_ms": 4.4
+    },
+    "mono-large-ferrflow-binary-validate": {
+      "median_ms": 4.9,
+      "stddev_ms": 0.4,
+      "memory_mb": "18.5",
+      "startup_ms": 2.6,
+      "work_ms": 2.3000000000000003
+    },
+    "mono-large-ferrflow-binary-version": {
+      "median_ms": 4.9,
+      "stddev_ms": 0.5,
+      "memory_mb": "18.9",
+      "startup_ms": 2.8,
+      "work_ms": 2.1000000000000005
+    },
+    "mono-large-ferrflow-docker-check": {
+      "median_ms": 474.3,
+      "stddev_ms": 8.4,
+      "memory_mb": "26.3",
+      "startup_ms": 179.8,
+      "work_ms": 294.5
+    },
+    "mono-large-ferrflow-docker-release-dry-run": {
+      "median_ms": 471.7,
+      "stddev_ms": 8,
+      "memory_mb": "26.6",
+      "startup_ms": 179.6,
+      "work_ms": 292.1
+    },
+    "mono-large-ferrflow-docker-tag": {
+      "median_ms": 182.5,
+      "stddev_ms": 8.6,
+      "memory_mb": "27.0",
+      "startup_ms": 175.8,
+      "work_ms": 6.699999999999989
+    },
+    "mono-large-ferrflow-docker-validate": {
+      "median_ms": 179.9,
+      "stddev_ms": 9,
+      "memory_mb": "26.9",
+      "startup_ms": 175.6,
+      "work_ms": 4.300000000000011
+    },
+    "mono-large-ferrflow-docker-version": {
+      "median_ms": 181,
+      "stddev_ms": 9.5,
+      "memory_mb": "26.5",
+      "startup_ms": 178.7,
+      "work_ms": 2.3000000000000114
+    },
+    "mono-large-ferrflow-npm-check": {
+      "median_ms": 465.6,
+      "stddev_ms": 12.4,
+      "memory_mb": "91.6",
+      "startup_ms": 179.9,
+      "work_ms": 285.70000000000005
+    },
+    "mono-large-ferrflow-npm-release-dry-run": {
+      "median_ms": 459.3,
+      "stddev_ms": 12,
+      "memory_mb": "91.4",
+      "startup_ms": 178.6,
+      "work_ms": 280.70000000000005
+    },
+    "mono-large-ferrflow-npm-tag": {
+      "median_ms": 180.4,
+      "stddev_ms": 4.2,
+      "memory_mb": "91.2",
+      "startup_ms": 180.6,
+      "work_ms": 0
+    },
+    "mono-large-ferrflow-npm-validate": {
+      "median_ms": 181.3,
+      "stddev_ms": 6.4,
+      "memory_mb": "91.3",
+      "startup_ms": 180,
+      "work_ms": 1.3000000000000114
+    },
+    "mono-large-ferrflow-npm-version": {
+      "median_ms": 181,
+      "stddev_ms": 8.2,
+      "memory_mb": "91.4",
+      "startup_ms": 178.8,
+      "work_ms": 2.1999999999999886
+    },
+    "mono-large-semantic-release-npm-release-dry-run": {
+      "median_ms": 1752.2,
+      "stddev_ms": 36,
+      "memory_mb": "316.9",
+      "startup_ms": 690.4,
+      "work_ms": 1061.8000000000002
+    },
+    "mono-large-standard-version-npm-release-dry-run": {
+      "median_ms": 975.1,
+      "stddev_ms": 30.8,
+      "memory_mb": "166.8",
+      "startup_ms": 304.5,
+      "work_ms": 670.6
+    },
+    "mono-medium-changesets-npm-release-dry-run": {
+      "median_ms": 602.4,
+      "stddev_ms": 26.3,
+      "memory_mb": "104.7",
+      "startup_ms": 532,
+      "work_ms": 70.39999999999998
+    },
+    "mono-medium-commit-and-tag-version-npm-release-dry-run": {
+      "median_ms": 578.2,
+      "stddev_ms": 4.6,
+      "memory_mb": "91.7",
+      "startup_ms": 532.8,
+      "work_ms": 45.40000000000009
+    },
+    "mono-medium-ferrflow-binary-check": {
+      "median_ms": 17.5,
+      "stddev_ms": 2.5,
+      "memory_mb": "17.2",
+      "startup_ms": 4.9,
+      "work_ms": 12.6
+    },
+    "mono-medium-ferrflow-binary-release-dry-run": {
+      "median_ms": 15.7,
+      "stddev_ms": 2.3,
+      "memory_mb": "21.0",
+      "startup_ms": 4.5,
+      "work_ms": 11.2
+    },
+    "mono-medium-ferrflow-binary-tag": {
+      "median_ms": 5.2,
+      "stddev_ms": 0.3,
+      "memory_mb": "17.3",
+      "startup_ms": 3.8,
+      "work_ms": 1.4000000000000004
+    },
+    "mono-medium-ferrflow-binary-validate": {
+      "median_ms": 4.4,
+      "stddev_ms": 0.3,
+      "memory_mb": "14.4",
+      "startup_ms": 3.5,
+      "work_ms": 0.9000000000000004
+    },
+    "mono-medium-ferrflow-binary-version": {
+      "median_ms": 4.6,
+      "stddev_ms": 0.5,
+      "memory_mb": "16.9",
+      "startup_ms": 4,
+      "work_ms": 0.5999999999999996
+    },
+    "mono-medium-ferrflow-docker-check": {
+      "median_ms": 259,
+      "stddev_ms": 7.3,
+      "memory_mb": "26.2",
+      "startup_ms": 250.7,
+      "work_ms": 8.300000000000011
     },
     "mono-medium-ferrflow-docker-release-dry-run": {
-      "median_ms": 204.5,
-      "stddev_ms": 16.2,
-      "memory_mb": "26.6",
-      "startup_ms": 252,
-      "work_ms": 0
+      "median_ms": 262.6,
+      "stddev_ms": 7.9,
+      "memory_mb": "26.1",
+      "startup_ms": 247.8,
+      "work_ms": 14.800000000000011
     },
     "mono-medium-ferrflow-docker-tag": {
-      "median_ms": 195.4,
-      "stddev_ms": 40.7,
-      "memory_mb": "24.5",
-      "startup_ms": 203,
+      "median_ms": 240.3,
+      "stddev_ms": 5.7,
+      "memory_mb": "26.3",
+      "startup_ms": 247.2,
       "work_ms": 0
     },
     "mono-medium-ferrflow-docker-validate": {
-      "median_ms": 193.9,
-      "stddev_ms": 14.9,
-      "memory_mb": "26.5",
-      "startup_ms": 193.2,
-      "work_ms": 0.700000000000017
+      "median_ms": 245.3,
+      "stddev_ms": 9.8,
+      "memory_mb": "26.3",
+      "startup_ms": 242.8,
+      "work_ms": 2.5
     },
     "mono-medium-ferrflow-docker-version": {
-      "median_ms": 195,
-      "stddev_ms": 25.9,
-      "memory_mb": "25.3",
-      "startup_ms": 218.7,
+      "median_ms": 247.8,
+      "stddev_ms": 6.8,
+      "memory_mb": "26.8",
+      "startup_ms": 248.3,
       "work_ms": 0
     },
     "mono-medium-ferrflow-npm-check": {
-      "median_ms": 226.3,
-      "stddev_ms": 3.3,
-      "memory_mb": "93.8",
-      "startup_ms": 219.5,
-      "work_ms": 6.800000000000011
+      "median_ms": 314,
+      "stddev_ms": 5.3,
+      "memory_mb": "92.1",
+      "startup_ms": 296.7,
+      "work_ms": 17.30000000000001
     },
     "mono-medium-ferrflow-npm-release-dry-run": {
-      "median_ms": 227.1,
-      "stddev_ms": 2.4,
-      "memory_mb": "94.2",
-      "startup_ms": 217,
-      "work_ms": 10.099999999999994
+      "median_ms": 312.8,
+      "stddev_ms": 3.8,
+      "memory_mb": "91.7",
+      "startup_ms": 295.6,
+      "work_ms": 17.19999999999999
     },
     "mono-medium-ferrflow-npm-tag": {
-      "median_ms": 217.6,
-      "stddev_ms": 3,
-      "memory_mb": "93.7",
-      "startup_ms": 217.2,
-      "work_ms": 0.4000000000000057
+      "median_ms": 296.5,
+      "stddev_ms": 4.3,
+      "memory_mb": "91.9",
+      "startup_ms": 298.3,
+      "work_ms": 0
     },
     "mono-medium-ferrflow-npm-validate": {
-      "median_ms": 217.8,
-      "stddev_ms": 4.8,
-      "memory_mb": "93.9",
-      "startup_ms": 216,
-      "work_ms": 1.8000000000000114
+      "median_ms": 295,
+      "stddev_ms": 4.3,
+      "memory_mb": "91.8",
+      "startup_ms": 300.2,
+      "work_ms": 0
     },
     "mono-medium-ferrflow-npm-version": {
-      "median_ms": 216.4,
-      "stddev_ms": 2.5,
-      "memory_mb": "93.4",
-      "startup_ms": 215.7,
-      "work_ms": 0.700000000000017
+      "median_ms": 295.2,
+      "stddev_ms": 4.5,
+      "memory_mb": "91.8",
+      "startup_ms": 296.3,
+      "work_ms": 0
     },
     "mono-medium-semantic-release-npm-release-dry-run": {
-      "median_ms": 1121.8,
-      "stddev_ms": 11.8,
-      "memory_mb": "140.4",
-      "startup_ms": 906.9,
-      "work_ms": 214.89999999999998
+      "median_ms": 1531,
+      "stddev_ms": 22.6,
+      "memory_mb": "139.7",
+      "startup_ms": 1226.7,
+      "work_ms": 304.29999999999995
     },
     "mono-medium-standard-version-npm-release-dry-run": {
-      "median_ms": 465.4,
-      "stddev_ms": 5.2,
-      "memory_mb": "93.4",
-      "startup_ms": 388.7,
-      "work_ms": 76.69999999999999
+      "median_ms": 628.6,
+      "stddev_ms": 11.3,
+      "memory_mb": "94.0",
+      "startup_ms": 520.9,
+      "work_ms": 107.70000000000005
     },
     "mono-small-changesets-npm-release-dry-run": {
-      "median_ms": 563.5,
-      "stddev_ms": 94.4,
-      "memory_mb": "107.1",
-      "startup_ms": 526.3,
-      "work_ms": 37.200000000000045
+      "median_ms": 477.3,
+      "stddev_ms": 23,
+      "memory_mb": "104.3",
+      "startup_ms": 480,
+      "work_ms": 0
     },
     "mono-small-commit-and-tag-version-npm-release-dry-run": {
-      "median_ms": 534.1,
-      "stddev_ms": 16.4,
-      "memory_mb": "94.0",
-      "startup_ms": 530.1,
-      "work_ms": 4
+      "median_ms": 496,
+      "stddev_ms": 6.5,
+      "memory_mb": "91.6",
+      "startup_ms": 473.6,
+      "work_ms": 22.399999999999977
     },
     "mono-small-ferrflow-binary-check": {
-      "median_ms": 7.4,
-      "stddev_ms": 1.2,
+      "median_ms": 6.6,
+      "stddev_ms": 0.4,
       "memory_mb": "15.2",
-      "startup_ms": 4.8,
-      "work_ms": 2.6000000000000005
+      "startup_ms": 4.7,
+      "work_ms": 1.8999999999999995
     },
     "mono-small-ferrflow-binary-release-dry-run": {
-      "median_ms": 5.9,
-      "stddev_ms": 0.5,
-      "memory_mb": "17.6",
-      "startup_ms": 4.3,
-      "work_ms": 1.6000000000000005
+      "median_ms": 6.1,
+      "stddev_ms": 0.6,
+      "memory_mb": "17.5",
+      "startup_ms": 4.5,
+      "work_ms": 1.5999999999999996
     },
     "mono-small-ferrflow-binary-tag": {
-      "median_ms": 4.1,
+      "median_ms": 4,
       "stddev_ms": 0.5,
-      "memory_mb": "15.3",
+      "memory_mb": "15.2",
+      "startup_ms": 4.1,
+      "work_ms": 0
+    },
+    "mono-small-ferrflow-binary-validate": {
+      "median_ms": 3.7,
+      "stddev_ms": 0.5,
+      "memory_mb": "14.6",
+      "startup_ms": 3.8,
+      "work_ms": 0
+    },
+    "mono-small-ferrflow-binary-version": {
+      "median_ms": 4.1,
+      "stddev_ms": 0.8,
+      "memory_mb": "14.8",
       "startup_ms": 3.7,
       "work_ms": 0.39999999999999947
     },
-    "mono-small-ferrflow-binary-validate": {
-      "median_ms": 3.9,
-      "stddev_ms": 0.6,
-      "memory_mb": "14.7",
-      "startup_ms": 3.3,
-      "work_ms": 0.6000000000000001
-    },
-    "mono-small-ferrflow-binary-version": {
-      "median_ms": 3.6,
-      "stddev_ms": 0.4,
-      "memory_mb": "15.0",
-      "startup_ms": 3.6,
-      "work_ms": 0
-    },
     "mono-small-ferrflow-docker-check": {
-      "median_ms": 252.4,
-      "stddev_ms": 11.6,
-      "memory_mb": "27.0",
-      "startup_ms": 254.6,
-      "work_ms": 0
-    },
-    "mono-small-ferrflow-docker-release-dry-run": {
-      "median_ms": 251.8,
-      "stddev_ms": 4.7,
-      "memory_mb": "26.7",
-      "startup_ms": 251.5,
-      "work_ms": 0.30000000000001137
-    },
-    "mono-small-ferrflow-docker-tag": {
-      "median_ms": 245.8,
-      "stddev_ms": 6.9,
-      "memory_mb": "26.9",
-      "startup_ms": 250.5,
-      "work_ms": 0
-    },
-    "mono-small-ferrflow-docker-validate": {
-      "median_ms": 250.6,
-      "stddev_ms": 4.3,
-      "memory_mb": "26.4",
-      "startup_ms": 249.1,
-      "work_ms": 1.5
-    },
-    "mono-small-ferrflow-docker-version": {
-      "median_ms": 248.4,
-      "stddev_ms": 6.1,
-      "memory_mb": "26.7",
+      "median_ms": 252.6,
+      "stddev_ms": 76.8,
+      "memory_mb": "26.8",
       "startup_ms": 255.6,
       "work_ms": 0
     },
-    "mono-small-ferrflow-npm-check": {
-      "median_ms": 298.3,
-      "stddev_ms": 5.3,
-      "memory_mb": "94.0",
-      "startup_ms": 299.1,
+    "mono-small-ferrflow-docker-release-dry-run": {
+      "median_ms": 233,
+      "stddev_ms": 139.8,
+      "memory_mb": "26.1",
+      "startup_ms": 249.2,
       "work_ms": 0
+    },
+    "mono-small-ferrflow-docker-tag": {
+      "median_ms": 233.9,
+      "stddev_ms": 68.6,
+      "memory_mb": "26.9",
+      "startup_ms": 226.6,
+      "work_ms": 7.300000000000011
+    },
+    "mono-small-ferrflow-docker-validate": {
+      "median_ms": 255.2,
+      "stddev_ms": 95.4,
+      "memory_mb": "26.6",
+      "startup_ms": 248,
+      "work_ms": 7.199999999999989
+    },
+    "mono-small-ferrflow-docker-version": {
+      "median_ms": 237.4,
+      "stddev_ms": 45.7,
+      "memory_mb": "26.4",
+      "startup_ms": 228.9,
+      "work_ms": 8.5
+    },
+    "mono-small-ferrflow-npm-check": {
+      "median_ms": 277.4,
+      "stddev_ms": 4.6,
+      "memory_mb": "91.5",
+      "startup_ms": 264.2,
+      "work_ms": 13.199999999999989
     },
     "mono-small-ferrflow-npm-release-dry-run": {
-      "median_ms": 300.8,
-      "stddev_ms": 4.9,
-      "memory_mb": "93.6",
-      "startup_ms": 292.6,
-      "work_ms": 8.199999999999989
+      "median_ms": 277.5,
+      "stddev_ms": 4.4,
+      "memory_mb": "91.6",
+      "startup_ms": 258.7,
+      "work_ms": 18.80000000000001
     },
     "mono-small-ferrflow-npm-tag": {
-      "median_ms": 292.6,
-      "stddev_ms": 4.4,
-      "memory_mb": "93.4",
-      "startup_ms": 293.1,
-      "work_ms": 0
+      "median_ms": 276.9,
+      "stddev_ms": 4.9,
+      "memory_mb": "91.5",
+      "startup_ms": 270.3,
+      "work_ms": 6.599999999999966
     },
     "mono-small-ferrflow-npm-validate": {
-      "median_ms": 294,
-      "stddev_ms": 3.9,
-      "memory_mb": "93.5",
-      "startup_ms": 291.3,
-      "work_ms": 2.6999999999999886
+      "median_ms": 277.1,
+      "stddev_ms": 8.6,
+      "memory_mb": "91.7",
+      "startup_ms": 269.7,
+      "work_ms": 7.400000000000034
     },
     "mono-small-ferrflow-npm-version": {
-      "median_ms": 292.8,
-      "stddev_ms": 8.2,
-      "memory_mb": "93.4",
-      "startup_ms": 291.5,
-      "work_ms": 1.3000000000000114
+      "median_ms": 273.8,
+      "stddev_ms": 6.6,
+      "memory_mb": "91.6",
+      "startup_ms": 259.8,
+      "work_ms": 14
     },
     "mono-small-semantic-release-npm-release-dry-run": {
-      "median_ms": 1412,
-      "stddev_ms": 23,
-      "memory_mb": "136.1",
-      "startup_ms": 1218.2,
-      "work_ms": 193.79999999999995
+      "median_ms": 1235.5,
+      "stddev_ms": 29.7,
+      "memory_mb": "137.0",
+      "startup_ms": 1054.7,
+      "work_ms": 180.79999999999995
     },
     "mono-small-standard-version-npm-release-dry-run": {
-      "median_ms": 556.9,
-      "stddev_ms": 4.6,
+      "median_ms": 488.6,
+      "stddev_ms": 8.9,
       "memory_mb": "94.1",
-      "startup_ms": 516.7,
-      "work_ms": 40.19999999999993
+      "startup_ms": 456.3,
+      "work_ms": 32.30000000000001
     },
     "single-changesets-npm-release-dry-run": {
-      "median_ms": 509.6,
-      "stddev_ms": 9.9,
-      "memory_mb": "104.9",
-      "startup_ms": 519.6,
+      "median_ms": 353.5,
+      "stddev_ms": 10.2,
+      "memory_mb": "102.6",
+      "startup_ms": 364.1,
       "work_ms": 0
     },
     "single-commit-and-tag-version-npm-release-dry-run": {
-      "median_ms": 513.6,
-      "stddev_ms": 9.1,
-      "memory_mb": "94.1",
-      "startup_ms": 506.1,
-      "work_ms": 7.5
+      "median_ms": 314.7,
+      "stddev_ms": 3.6,
+      "memory_mb": "91.9",
+      "startup_ms": 309.3,
+      "work_ms": 5.399999999999977
     },
     "single-ferrflow-binary-check": {
-      "median_ms": 5.9,
-      "stddev_ms": 0.8,
-      "memory_mb": "15.3",
-      "startup_ms": 4.3,
-      "work_ms": 1.6000000000000005
-    },
-    "single-ferrflow-binary-release-dry-run": {
-      "median_ms": 5.5,
-      "stddev_ms": 0.7,
-      "memory_mb": "15.5",
-      "startup_ms": 3.9,
-      "work_ms": 1.6
-    },
-    "single-ferrflow-binary-tag": {
-      "median_ms": 3.3,
-      "stddev_ms": 0.5,
-      "memory_mb": "15.2",
-      "startup_ms": 3.9,
-      "work_ms": 0
-    },
-    "single-ferrflow-binary-validate": {
-      "median_ms": 3,
-      "stddev_ms": 0.4,
-      "memory_mb": "14.7",
-      "startup_ms": 3.1,
-      "work_ms": 0
-    },
-    "single-ferrflow-binary-version": {
-      "median_ms": 3.2,
+      "median_ms": 4.4,
       "stddev_ms": 0.5,
       "memory_mb": "15.0",
       "startup_ms": 3.2,
+      "work_ms": 1.2000000000000002
+    },
+    "single-ferrflow-binary-release-dry-run": {
+      "median_ms": 3.9,
+      "stddev_ms": 0.4,
+      "memory_mb": "15.4",
+      "startup_ms": 3,
+      "work_ms": 0.8999999999999999
+    },
+    "single-ferrflow-binary-tag": {
+      "median_ms": 4,
+      "stddev_ms": 0.4,
+      "memory_mb": "14.9",
+      "startup_ms": 2.7,
+      "work_ms": 1.2999999999999998
+    },
+    "single-ferrflow-binary-validate": {
+      "median_ms": 3.5,
+      "stddev_ms": 0.5,
+      "memory_mb": "13.7",
+      "startup_ms": 2.5,
+      "work_ms": 1
+    },
+    "single-ferrflow-binary-version": {
+      "median_ms": 2.6,
+      "stddev_ms": 0.3,
+      "memory_mb": "14.9",
+      "startup_ms": 2.6,
       "work_ms": 0
     },
     "single-ferrflow-docker-check": {
-      "median_ms": 239.7,
-      "stddev_ms": 9.6,
-      "memory_mb": "25.6",
-      "startup_ms": 244.4,
-      "work_ms": 0
+      "median_ms": 205.9,
+      "stddev_ms": 13,
+      "memory_mb": "26.5",
+      "startup_ms": 192.5,
+      "work_ms": 13.400000000000006
     },
     "single-ferrflow-docker-release-dry-run": {
-      "median_ms": 238.8,
-      "stddev_ms": 6.6,
-      "memory_mb": "26.5",
-      "startup_ms": 245.6,
-      "work_ms": 0
+      "median_ms": 243.8,
+      "stddev_ms": 27.4,
+      "memory_mb": "26.1",
+      "startup_ms": 192.5,
+      "work_ms": 51.30000000000001
     },
     "single-ferrflow-docker-tag": {
-      "median_ms": 242.2,
-      "stddev_ms": 6.4,
-      "memory_mb": "26.7",
-      "startup_ms": 239.4,
-      "work_ms": 2.799999999999983
-    },
-    "single-ferrflow-docker-validate": {
-      "median_ms": 246.4,
-      "stddev_ms": 10.6,
-      "memory_mb": "26.7",
-      "startup_ms": 240.8,
-      "work_ms": 5.599999999999994
-    },
-    "single-ferrflow-docker-version": {
-      "median_ms": 241.2,
-      "stddev_ms": 6.7,
-      "memory_mb": "25.0",
-      "startup_ms": 243.5,
-      "work_ms": 0
-    },
-    "single-ferrflow-npm-check": {
-      "median_ms": 294.4,
-      "stddev_ms": 7.7,
-      "memory_mb": "93.7",
-      "startup_ms": 287.9,
-      "work_ms": 6.5
-    },
-    "single-ferrflow-npm-release-dry-run": {
-      "median_ms": 292.2,
-      "stddev_ms": 4,
-      "memory_mb": "93.9",
-      "startup_ms": 283.9,
+      "median_ms": 204.3,
+      "stddev_ms": 6.8,
+      "memory_mb": "27.1",
+      "startup_ms": 196,
       "work_ms": 8.300000000000011
     },
+    "single-ferrflow-docker-validate": {
+      "median_ms": 201.9,
+      "stddev_ms": 8.5,
+      "memory_mb": "26.6",
+      "startup_ms": 192.4,
+      "work_ms": 9.5
+    },
+    "single-ferrflow-docker-version": {
+      "median_ms": 211.1,
+      "stddev_ms": 19.4,
+      "memory_mb": "26.5",
+      "startup_ms": 191.7,
+      "work_ms": 19.400000000000006
+    },
+    "single-ferrflow-npm-check": {
+      "median_ms": 197.2,
+      "stddev_ms": 13.1,
+      "memory_mb": "91.6",
+      "startup_ms": 185.3,
+      "work_ms": 11.899999999999977
+    },
+    "single-ferrflow-npm-release-dry-run": {
+      "median_ms": 202.3,
+      "stddev_ms": 4.5,
+      "memory_mb": "91.5",
+      "startup_ms": 187.7,
+      "work_ms": 14.600000000000023
+    },
     "single-ferrflow-npm-tag": {
-      "median_ms": 291.3,
-      "stddev_ms": 5,
-      "memory_mb": "93.8",
-      "startup_ms": 289.3,
-      "work_ms": 2
+      "median_ms": 196.4,
+      "stddev_ms": 4.6,
+      "memory_mb": "91.9",
+      "startup_ms": 189.9,
+      "work_ms": 6.5
     },
     "single-ferrflow-npm-validate": {
-      "median_ms": 290.8,
-      "stddev_ms": 3.5,
-      "memory_mb": "93.5",
-      "startup_ms": 288.6,
-      "work_ms": 2.1999999999999886
-    },
-    "single-ferrflow-npm-version": {
-      "median_ms": 287.6,
-      "stddev_ms": 4.9,
-      "memory_mb": "93.2",
-      "startup_ms": 288.8,
+      "median_ms": 195.7,
+      "stddev_ms": 4.3,
+      "memory_mb": "92.1",
+      "startup_ms": 196.4,
       "work_ms": 0
     },
+    "single-ferrflow-npm-version": {
+      "median_ms": 199.3,
+      "stddev_ms": 5.2,
+      "memory_mb": "91.5",
+      "startup_ms": 184,
+      "work_ms": 15.300000000000011
+    },
     "single-semantic-release-npm-release-dry-run": {
-      "median_ms": 1397.3,
-      "stddev_ms": 22.2,
-      "memory_mb": "136.8",
-      "startup_ms": 1202.4,
-      "work_ms": 194.89999999999986
+      "median_ms": 878.1,
+      "stddev_ms": 31.2,
+      "memory_mb": "135.7",
+      "startup_ms": 729.1,
+      "work_ms": 149
     },
     "single-standard-version-npm-release-dry-run": {
-      "median_ms": 544,
-      "stddev_ms": 15,
-      "memory_mb": "93.5",
-      "startup_ms": 505.4,
-      "work_ms": 38.60000000000002
+      "median_ms": 356.6,
+      "stddev_ms": 11.3,
+      "memory_mb": "91.2",
+      "startup_ms": 333.2,
+      "work_ms": 23.400000000000034
     }
   },
   "ferrflow_parallel": {
     "complex-check": {
-      "median_ms": 15.2,
-      "stddev_ms": 2.1
+      "median_ms": 11.5,
+      "stddev_ms": 1.3
     },
     "complex-release-dry-run": {
-      "median_ms": 12.5,
-      "stddev_ms": 1.8
+      "median_ms": 10.3,
+      "stddev_ms": 1.1
     },
     "complex-tag": {
-      "median_ms": 4.1,
-      "stddev_ms": 0.4
+      "median_ms": 3.8,
+      "stddev_ms": 0.7
     },
     "complex-validate": {
-      "median_ms": 3.1,
+      "median_ms": 2.9,
       "stddev_ms": 0.3
     },
     "complex-version": {
-      "median_ms": 3.4,
-      "stddev_ms": 0.3
+      "median_ms": 3.3,
+      "stddev_ms": 0.4
     },
     "mono-100-1k-check": {
-      "median_ms": 19.1,
-      "stddev_ms": 1.3
+      "median_ms": 30.5,
+      "stddev_ms": 1.1
     },
     "mono-100-1k-release-dry-run": {
-      "median_ms": 17.1,
-      "stddev_ms": 0.8
+      "median_ms": 28.2,
+      "stddev_ms": 1.3
     },
     "mono-100-1k-tag": {
-      "median_ms": 4.9,
-      "stddev_ms": 0.3
+      "median_ms": 6.4,
+      "stddev_ms": 0.8
     },
     "mono-100-1k-validate": {
-      "median_ms": 4.2,
-      "stddev_ms": 0.2
+      "median_ms": 5.3,
+      "stddev_ms": 0.7
     },
     "mono-100-1k-version": {
-      "median_ms": 4.3,
-      "stddev_ms": 0.2
+      "median_ms": 5.2,
+      "stddev_ms": 0.7
     },
     "mono-50-5k-check": {
-      "median_ms": 42.6,
-      "stddev_ms": 0.6
+      "median_ms": 37.2,
+      "stddev_ms": 1.2
     },
     "mono-50-5k-release-dry-run": {
-      "median_ms": 42.4,
-      "stddev_ms": 0.9
+      "median_ms": 37.7,
+      "stddev_ms": 1.8
     },
     "mono-50-5k-tag": {
-      "median_ms": 5.4,
-      "stddev_ms": 0.3
+      "median_ms": 4.9,
+      "stddev_ms": 0.7
     },
     "mono-50-5k-validate": {
       "median_ms": 3,
       "stddev_ms": 0.3
     },
     "mono-50-5k-version": {
-      "median_ms": 3.4,
+      "median_ms": 3.2,
       "stddev_ms": 0.3
     },
     "mono-large-check": {
-      "median_ms": 174.4,
-      "stddev_ms": 2.6
+      "median_ms": 107.9,
+      "stddev_ms": 2.3
     },
     "mono-large-release-dry-run": {
-      "median_ms": 172.5,
-      "stddev_ms": 1.5
-    },
-    "mono-large-tag": {
-      "median_ms": 10,
-      "stddev_ms": 0.9
-    },
-    "mono-large-validate": {
-      "median_ms": 6.1,
-      "stddev_ms": 0.6
-    },
-    "mono-large-version": {
-      "median_ms": 5.6,
-      "stddev_ms": 0.5
-    },
-    "mono-medium-check": {
-      "median_ms": 12.7,
-      "stddev_ms": 1.1
-    },
-    "mono-medium-release-dry-run": {
-      "median_ms": 12.4,
+      "median_ms": 105,
       "stddev_ms": 2
     },
-    "mono-medium-tag": {
-      "median_ms": 3.8,
+    "mono-large-tag": {
+      "median_ms": 7.4,
+      "stddev_ms": 0.6
+    },
+    "mono-large-validate": {
+      "median_ms": 4.8,
       "stddev_ms": 0.3
+    },
+    "mono-large-version": {
+      "median_ms": 4.6,
+      "stddev_ms": 0.4
+    },
+    "mono-medium-check": {
+      "median_ms": 17,
+      "stddev_ms": 2.6
+    },
+    "mono-medium-release-dry-run": {
+      "median_ms": 16.6,
+      "stddev_ms": 2.5
+    },
+    "mono-medium-tag": {
+      "median_ms": 5.1,
+      "stddev_ms": 0.5
     },
     "mono-medium-validate": {
-      "median_ms": 3.1,
-      "stddev_ms": 0.3
+      "median_ms": 4.5,
+      "stddev_ms": 0.5
     },
     "mono-medium-version": {
-      "median_ms": 3.5,
-      "stddev_ms": 0.3
+      "median_ms": 4.4,
+      "stddev_ms": 0.4
     },
     "mono-small-check": {
-      "median_ms": 6.4,
-      "stddev_ms": 0.5
+      "median_ms": 6.5,
+      "stddev_ms": 0.8
     },
     "mono-small-release-dry-run": {
       "median_ms": 6.1,
-      "stddev_ms": 0.4
+      "stddev_ms": 0.6
     },
     "mono-small-tag": {
-      "median_ms": 4.3,
+      "median_ms": 4.2,
       "stddev_ms": 0.5
     },
     "mono-small-validate": {
@@ -1057,58 +1057,58 @@
       "stddev_ms": 0.5
     },
     "mono-small-version": {
+      "median_ms": 3.9,
+      "stddev_ms": 0.4
+    },
+    "single-check": {
+      "median_ms": 4.4,
+      "stddev_ms": 0.3
+    },
+    "single-release-dry-run": {
+      "median_ms": 3.9,
+      "stddev_ms": 0.4
+    },
+    "single-tag": {
       "median_ms": 3.8,
       "stddev_ms": 0.3
     },
-    "single-check": {
-      "median_ms": 6,
-      "stddev_ms": 0.6
-    },
-    "single-release-dry-run": {
-      "median_ms": 5.4,
-      "stddev_ms": 0.5
-    },
-    "single-tag": {
-      "median_ms": 3.3,
-      "stddev_ms": 0.6
-    },
     "single-validate": {
-      "median_ms": 3.2,
-      "stddev_ms": 0.5
+      "median_ms": 3.7,
+      "stddev_ms": 3.7
     },
     "single-version": {
-      "median_ms": 3.2,
-      "stddev_ms": 0.6
+      "median_ms": 3.8,
+      "stddev_ms": 0.7
     }
   },
   "ferrflow_cached": {
     "complex-check": {
-      "median_ms": 4.1,
+      "median_ms": 3.8,
       "stddev_ms": 0.4
     },
     "mono-100-1k-check": {
-      "median_ms": 5.4,
-      "stddev_ms": 0.4
+      "median_ms": 6.3,
+      "stddev_ms": 0.7
     },
     "mono-50-5k-check": {
-      "median_ms": 3.7,
+      "median_ms": 3.8,
       "stddev_ms": 0.4
     },
     "mono-large-check": {
-      "median_ms": 7.7,
-      "stddev_ms": 0.6
+      "median_ms": 6.2,
+      "stddev_ms": 0.5
     },
     "mono-medium-check": {
-      "median_ms": 3.9,
-      "stddev_ms": 0.5
+      "median_ms": 5.8,
+      "stddev_ms": 0.8
     },
     "mono-small-check": {
-      "median_ms": 4.3,
-      "stddev_ms": 0.4
+      "median_ms": 4.5,
+      "stddev_ms": 0.5
     },
     "single-check": {
-      "median_ms": 3.7,
-      "stddev_ms": 0.5
+      "median_ms": 2.6,
+      "stddev_ms": 0.3
     }
   },
   "install_sizes": {

@@ -4,6 +4,12 @@ All notable changes to `ferrflow` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [7.37.6] - 2026-12-01
+
+### Bug Fixes
+
+- fix(deps): update rust crate windows-sys to 0.101 (#1550)
+
 ## [7.37.5] - 2026-11-25
 
 ### Bug Fixes
