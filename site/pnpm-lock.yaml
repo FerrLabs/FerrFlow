@@ -224,8 +224,8 @@ importers:
         specifier: ^5.16.0
         version: 5.16.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^1.73.1
-        version: 1.73.1(f55f5aee0b4e504ab2f4c25432fc42d9)
+        specifier: ^1.73.2
+        version: 1.73.2(f55f5aee0b4e504ab2f4c25432fc42d9)
       chart.js:
         specifier: ^4.5.1
         version: 4.6.2
@@ -846,8 +846,8 @@ packages:
     peerDependencies:
       tailwindcss: ^4.0.0
 
-  '@ferrlabs/ui-ng@1.73.1':
-    resolution: {integrity: sha512-mdqu8Ji/DqXu/fT50d5a+Yt3h7PJPNOEVV9WO2Hu85lbQTEaPYdHFohS0njh6puAzvvIMJZUQz43W2tvHiEfeQ==}
+  '@ferrlabs/ui-ng@1.73.2':
+    resolution: {integrity: sha512-Z8muxTKQ6uD1amSzaXOcFDah+6THr21eCKSn6kim6pI8/6DSXVSvzwA8GE8WGS8p8iB7rJFynzaUqyZKQM/tJg==}
     peerDependencies:
       '@angular/cdk': ^22.0.0
       '@angular/common': ^22.0.0
@@ -4995,7 +4995,7 @@ snapshots:
       '@fontsource/geist-sans': 5.3.0
       tailwindcss: 4.3.5
 
-  '@ferrlabs/ui-ng@1.73.1(f55f5aee0b4e504ab2f4c25432fc42d9)':
+  '@ferrlabs/ui-ng@1.73.2(f55f5aee0b4e504ab2f4c25432fc42d9)':
     dependencies:
       '@angular/cdk': 22.2.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/forms@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)
