@@ -21,8 +21,6 @@
   --color-primary-900: #6b270e;
   --color-primary-950: #2d1b0e;
 
-  --color-ferrflow-orange: #e8733a;
-
   --color-paper: #faf8f4;
   --color-paper-2: #f3efe7;
   --color-ink: #1e293b;
@@ -35,19 +33,19 @@
 }
 
 :root {
-  --accent: #e8733a;
-  --accent-strong: #c85a2c;
+  --accent: var(--color-primary-600);
+  --accent-strong: var(--color-primary-700);
   --accent-soft: #fff1e6;
 
-  --paper: #faf8f4;
-  --paper-2: #f3efe7;
-  --paper-ink: #1e293b;
-  --paper-ink-2: #475569;
-  --paper-ink-3: #64748b;
-  --paper-rule: rgba(30, 41, 59, 0.14);
-  --paper-rule-strong: rgba(30, 41, 59, 0.28);
-  --paper-card: #ffffff;
-  --paper-card-rule: rgba(30, 41, 59, 0.1);
+  --paper: var(--color-paper);
+  --paper-2: var(--color-paper-2);
+  --paper-ink: var(--color-ink);
+  --paper-ink-2: var(--color-ink-2);
+  --paper-ink-3: var(--color-ink-3);
+  --paper-rule: var(--color-rule);
+  --paper-rule-strong: var(--color-rule-strong);
+  --paper-card: var(--color-card);
+  --paper-card-rule: var(--color-card-rule);
 
   color-scheme: light;
 }
@@ -197,17 +195,17 @@ h3 {
 .legal-prose code {
   font-family: var(--font-mono);
   font-size: 0.92em;
-  background: rgba(15, 23, 42, 0.05);
+  background: var(--paper-2);
   padding: 1px 6px;
   border-radius: 4px;
 }
 .legal-prose .placeholder {
-  background: #f7e0d3;
-  border-bottom: 1px dashed rgba(200, 90, 44, 0.6);
+  background: var(--accent-soft);
+  border-bottom: 1px dashed var(--accent-strong);
   padding: 0 4px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #6b270e;
+  color: var(--color-primary-900);
   border-radius: 2px;
 }
 .legal-prose table {
@@ -225,7 +223,7 @@ h3 {
   color: var(--paper-ink-3);
   text-transform: uppercase;
   border-bottom: 1px solid var(--paper-rule);
-  background: rgba(15, 23, 42, 0.03);
+  background: var(--paper-2);
 }
 .legal-prose td {
   padding: 10px 12px;

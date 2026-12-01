@@ -51,7 +51,7 @@ export default class WhyPage {
   protected readonly partialLabel = $localize`:@@why.cell.partial:Partial`;
 
   protected readonly columns: ComparisonColumn[] = [
-    { name: 'FerrFlow', ours: true, accent: 'var(--color-primary-600, #e8733a)' },
+    { name: 'FerrFlow', ours: true, accent: 'var(--accent)' },
     { name: 'semantic-release' },
     { name: 'release-please' },
     { name: 'Changesets' },

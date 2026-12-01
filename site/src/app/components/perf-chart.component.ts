@@ -2,13 +2,16 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   ElementRef,
   inject,
   input,
   PLATFORM_ID,
+  signal,
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { SegmentedComponent } from '@ferrlabs/ui-ng';
 import { Chart, registerables, type ChartDataset, type Plugin } from 'chart.js';
 import { formatMs } from './perf-series';
 
@@ -20,159 +23,59 @@ export interface PerfChartConfig {
   readonly tools: readonly string[];
   readonly fixtureShort: Record<string, string>;
   readonly commandLabels: Record<string, string>;
-  readonly toolColors: Record<string, string>;
   readonly defaultCmd: string;
   readonly runs: number;
 }
 
-const FF_ACCENT = '#e8733a';
-const STARTUP_FILL = '#e2e8f0';
+const OURS = 'ferrflow';
 
 @Component({
   selector: 'flr-perf-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @if (config().commands.length > 1) {
-      <div class="perf-pills">
-        @for (c of config().commands; track c) {
-          <button
-            type="button"
-            class="perf-pill"
-            [class.is-active]="c === activeCmd"
-            (click)="selectCmd(c)"
-          >
-            {{ config().commandLabels[c] ?? c }}
-          </button>
-        }
-      </div>
-    }
-    <div class="perf-legend">
-      @for (tool of config().tools; track tool) {
-        <span class="perf-leg">
-          <span class="perf-leg-dot" [style.background]="colorFor(tool)"></span>{{ tool }}
-        </span>
-      }
-    </div>
-    <div class="perf-canvas-wrap">
-      <canvas
-        #canvas
-        role="img"
-        i18n-aria-label="@@perf.chart.ariaLabel"
-        aria-label="Grouped bar chart of median latency per fixture per tool, linear scale"
-      ></canvas>
-    </div>
-    @if (isSplit()) {
-      <p class="perf-chart-note" i18n="@@perf.chart.noteSplit">
-        Median of {{ config().runs }} hyperfine runs, linear scale, cold cache, FerrFlow pinned to
-        <code>--jobs 1</code>, lower is better. The pale segment at the foot of each bar is that
-        tool's startup (process spawn, runtime boot, module loading) measured against a one-package
-        one-commit floor fixture; the coloured segment above it is the work. The total is what you
-        wait for; the split is where it goes.
-      </p>
-    } @else {
-      <p class="perf-chart-note" i18n="@@perf.chart.note">
-        Median of {{ config().runs }} hyperfine runs, linear scale, cold cache, FerrFlow pinned to
-        <code>--jobs 1</code>, lower is better
-      </p>
-    }
-  `,
-  styles: `
-    :host {
-      display: block;
-      margin-bottom: 56px;
-    }
-    .perf-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .perf-pill {
-      font-family: inherit;
-      font-size: 14px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid #e2e8f0;
-      background: #fff;
-      color: #475569;
-      cursor: pointer;
-      transition:
-        border-color 0.12s,
-        background 0.12s,
-        color 0.12s;
-    }
-    .perf-pill:hover {
-      border-color: #cbd5e1;
-    }
-    .perf-pill.is-active {
-      border-color: #e8733a;
-      background: rgba(232, 115, 58, 0.1);
-      color: #e8733a;
-      font-weight: 500;
-    }
-    .perf-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 14px;
-      font-size: 12px;
-      color: #64748b;
-    }
-    .perf-leg {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .perf-leg-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      display: inline-block;
-    }
-    .perf-canvas-wrap {
-      position: relative;
-      width: 100%;
-      height: 380px;
-    }
-    .perf-chart-note {
-      font-size: 12px;
-      color: #94a3b8;
-      margin: 16px 0 0;
-    }
-    .perf-chart-note code {
-      font-family: var(--font-mono, ui-monospace, monospace);
-      font-size: 12px;
-      background: #f1f5f9;
-      padding: 1px 5px;
-      border-radius: 3px;
-      color: #1e293b;
-    }
-  `,
+  imports: [SegmentedComponent],
+  templateUrl: './perf-chart.component.html',
+  styleUrl: './perf-chart.component.css',
 })
 export class PerfChartComponent {
   readonly config = input.required<PerfChartConfig>();
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
 
-  protected activeCmd = '';
-  private chart: Chart | null = null;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly platformId = inject(PLATFORM_ID);
+  private chart: Chart | null = null;
+
+  protected readonly activeCmd = signal('');
+  protected readonly commandOptions = computed(() =>
+    this.config().commands.map((value) => ({
+      value,
+      label: this.config().commandLabels[value] ?? value,
+    })),
+  );
 
   constructor() {
     afterNextRender(() => {
       if (!isPlatformBrowser(this.platformId)) return;
       Chart.register(...registerables);
-      this.activeCmd = this.config().defaultCmd;
+      this.activeCmd.set(this.config().defaultCmd);
       this.build();
     });
   }
 
-  protected colorFor(tool: string): string {
-    return this.config().toolColors[tool] || '#cbd5e1';
+  protected colorVar(tool: string): string {
+    return `var(--perf-tool-${tool}, var(--perf-tool-other))`;
+  }
+
+  private token(name: string): string {
+    return getComputedStyle(this.host.nativeElement).getPropertyValue(name).trim();
+  }
+
+  private colorFor(tool: string): string {
+    return this.token(`--perf-tool-${tool}`) || this.token('--perf-tool-other');
   }
 
   protected selectCmd(cmd: string): void {
-    this.activeCmd = cmd;
+    this.activeCmd.set(cmd);
     if (this.chart) {
       this.chart.data.datasets = this.datasets();
       this.chart.update();
@@ -186,11 +89,11 @@ export class PerfChartComponent {
   }
 
   private total(fixture: string, tool: string): number | null {
-    return this.config().data[fixture]?.[this.activeCmd]?.[tool] ?? null;
+    return this.config().data[fixture]?.[this.activeCmd()]?.[tool] ?? null;
   }
 
   private startupOf(fixture: string, tool: string): number | null {
-    return this.config().startup[fixture]?.[this.activeCmd]?.[tool] ?? null;
+    return this.config().startup[fixture]?.[this.activeCmd()]?.[tool] ?? null;
   }
 
   private datasets(): ChartDataset<'bar', (number | null)[]>[] {
@@ -209,7 +112,7 @@ export class PerfChartComponent {
       {
         label: `${tool}, startup`,
         data: cfg.fixtures.map((f) => this.startupOf(f, tool)),
-        backgroundColor: STARTUP_FILL,
+        backgroundColor: this.token('--perf-startup'),
         stack: tool,
       },
       {
@@ -229,20 +132,23 @@ export class PerfChartComponent {
 
   private build(): void {
     const cfg = this.config();
+    const labelColor = this.token('--perf-label');
+    const axisColor = this.token('--perf-axis');
+    const gridColor = this.token('--perf-grid');
 
     // The label above ferrflow's bar reads the total, not the top segment: once
     // the bar is split, dataset 'ferrflow' carries work only.
-    const totals = () => cfg.fixtures.map((f) => this.total(f, 'ferrflow'));
+    const totals = () => cfg.fixtures.map((f) => this.total(f, OURS));
     const ffLabels: Plugin<'bar'> = {
       id: 'ffLabels',
       afterDatasetsDraw(chart) {
-        const di = chart.data.datasets.findIndex((d) => d.label === 'ferrflow');
+        const di = chart.data.datasets.findIndex((d) => d.label === OURS);
         if (di < 0) return;
         const meta = chart.getDatasetMeta(di);
         const values = totals();
         const c = chart.ctx;
         c.save();
-        c.fillStyle = FF_ACCENT;
+        c.fillStyle = labelColor;
         c.font = `500 11px ${getComputedStyle(document.body).fontFamily}`;
         c.textAlign = 'center';
         meta.data.forEach((bar, i) => {
@@ -274,9 +180,16 @@ export class PerfChartComponent {
             type: 'linear',
             beginAtZero: true,
             stacked: this.isSplit(),
-            ticks: { callback: (v) => formatMs(Number(v)) },
+            ticks: { color: axisColor, callback: (v) => formatMs(Number(v)) },
+            grid: { color: gridColor },
+            border: { color: gridColor },
           },
-          x: { grid: { display: false }, stacked: this.isSplit() },
+          x: {
+            ticks: { color: axisColor },
+            grid: { display: false },
+            border: { color: gridColor },
+            stacked: this.isSplit(),
+          },
         },
       },
       plugins: [ffLabels],

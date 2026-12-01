@@ -1,0 +1,241 @@
+<main class="perf-main">
+  <header class="perf-header">
+    <h1 i18n="@@perf.h1">How fast is <em>FerrFlow</em>?</h1>
+    <p class="lead" i18n="@@perf.lead">
+      Side-by-side comparison against the JavaScript ecosystem release tools, measured with
+      <a href="https://github.com/sharkdp/hyperfine">hyperfine</a> on the same hardware, the same
+      commits, and the same fixtures. Numbers refresh on every FerrFlow release.
+    </p>
+    <p class="updated" i18n="@@perf.updated">
+      Last update: <strong>{{ updated }}</strong>, ferrflow <code>{{ versionLabel }}</code>, binary
+      size <code>{{ binarySize }} MB</code>
+    </p>
+  </header>
+
+  @if (!hasCompetitors()) {
+    <flr-banner class="perf-note" variant="warning" i18n="@@perf.note">
+      <strong>Heads up.</strong> The snapshot below was captured before competitor benchmarks landed
+      in CI. Only FerrFlow rows are shown for now. The next release after
+      <a href="https://github.com/FerrLabs/FerrFlow/pull/451">FerrFlow#451</a> will populate the
+      comparison rows automatically.
+    </flr-banner>
+  }
+
+  @if (hasChart()) {
+    <section class="perf-chart" aria-label="Latency comparison by command">
+      <flr-perf-chart [config]="chartConfig()" />
+      <table class="sr-only">
+        <caption i18n="@@perf.srCaption">
+          Median latency,
+          {{
+            defaultCmdLabel()
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            @for (f of grid().fixtures; track f) {
+              <th>{{ fixtureShort(f) }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of srTableRows(); track row.tool) {
+            <tr>
+              <th>{{ row.tool }}</th>
+              @for (cell of row.cells; track $index) {
+                <td>{{ cell }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+
+  <section class="perf-method">
+    <h2 i18n="@@perf.method.title">How we measure</h2>
+    <ul>
+      <li i18n="@@perf.method.hyperfine">
+        <strong>Hyperfine</strong> with {{ warmup() }} warmup runs and {{ runs() }} timed runs per
+        (fixture × tool × command) cell. Median latency reported.
+      </li>
+      <li i18n="@@perf.method.coldCache">
+        <strong>Cold cache.</strong> FerrFlow memoises its analysis under
+        <code>.git/ferrflow-cache</code>. That cache is dropped before every timed run, so the
+        comparison measures the work itself. None of the other tools has an equivalent to hide
+        behind. The warm numbers are reported separately below.
+      </li>
+      <li i18n="@@perf.method.rss">
+        <strong>Peak RSS</strong> via <code>/usr/bin/time -v</code> on a single subsequent run.
+      </li>
+      <li i18n="@@perf.method.fixtures">
+        <strong>Fixtures</strong> are generated from
+        <a href="https://github.com/FerrLabs/Fixtures">FerrLabs/Fixtures</a> with deterministic
+        conventional-commit history (no flaky inputs). The commit count in each fixture label is the
+        number of commits <em>since the last release tag</em>: the exact window FerrFlow walks to
+        compute a bump, not the repository's total history.
+      </li>
+      <li i18n="@@perf.method.commands">
+        <strong>All commands</strong> are dry-run release planning. Every tool computes the next
+        version and release notes without writing anything: <code>ferrflow release --dry-run</code>,
+        <code>semantic-release --dry-run --no-ci</code>, <code>standard-version --dry-run</code>,
+        <code>commit-and-tag-version --dry-run</code>, etc. The same operation for every tool, so
+        we're comparing the planning cost, not the IO cost of actually mutating files.
+      </li>
+      <li i18n="@@perf.method.singleThread">
+        <strong>Single-threaded comparison.</strong> FerrFlow runs with <code>--jobs 1</code> in the
+        chart above, so it's measured like the single-threaded JS tools. Its real-world parallel
+        numbers are reported separately.
+      </li>
+      <li i18n="@@perf.method.notLikeForLike">
+        <strong>One row isn't like-for-like, and we'd rather say so than quietly win.</strong>
+        changesets plans releases from <code>.changeset/*.md</code> files you write by hand, and
+        never from commits. Six of our seven fixtures give it none, so it reports
+        <em>no packages to be bumped</em> and stops. Its time tracks package count, not history: it
+        barely moves across a 100× range of commits, because it isn't reading them. So where we come
+        out ahead, most of the gap is <code>npx</code> and Node startup rather than release
+        planning. Strip the startup out, as the split in the chart above does, and on the largest
+        fixture changesets spends less time working than we do, because it is doing less. Read that
+        row as a difference in job, not a verdict. The <code>50 × 300, graph</code> fixture is the
+        opposite case: there we resolve a 50-package dependency cascade and recover missed releases
+        across the history, while the others emit one bump and have no notion of a dependency graph.
+      </li>
+      <li i18n="@@perf.method.reproducible">
+        <strong>Reproducible</strong>: the full pipeline is in
+        <a href="https://github.com/FerrLabs/Benchmarks">FerrLabs/Benchmarks</a>; results land as
+        artifacts on every <code>main</code> push and in each release notes.
+      </li>
+    </ul>
+  </section>
+
+  @if (hasParallel()) {
+    <section class="perf-section">
+      <h2 i18n="@@perf.parallel.title">Parallel mode</h2>
+      <p class="lead" i18n="@@perf.parallel.lead">
+        The comparison pins FerrFlow to a single thread (<code>--jobs 1</code>) so it's
+        apples-to-apples with the single-threaded JS tools. In real CI it is free to use every core,
+        so this table reports what that actually buys. Here's the same
+        <code>release --dry-run</code> on all {{ runnerCores() }} cores of the benchmark runner.
+      </p>
+      <div class="perf-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th i18n="@@perf.parallel.thFixture">Fixture</th>
+              <th i18n="@@perf.parallel.thSingle">1 thread</th>
+              <th class="is-ours" i18n="@@perf.parallel.thCores">{{ runnerCores() }} cores</th>
+              <th i18n="@@perf.parallel.thSpeedup">Speedup</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of parallelRows(); track row.fixture) {
+              <tr>
+                <td>{{ fixtureLabel(row.fixture) }}</td>
+                <td>{{ fmt(row.single) }}</td>
+                <td class="is-ours">{{ fmt(row.parallel) }}</td>
+                <td>{{ speedup(row.single, row.parallel) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  @if (hasCached()) {
+    <section class="perf-section">
+      <h2 i18n="@@perf.cache.title">Warm cache</h2>
+      <p class="lead" i18n="@@perf.cache.lead">
+        Every number above is measured cold. In practice a repository rarely moves between two
+        <code>ferrflow check</code> calls, so FerrFlow keeps the result of its last analysis in
+        <code>.git/ferrflow-cache</code> and reuses it while <code>HEAD</code>, the tags and the
+        config are unchanged. This is what a second call costs on an unchanged repo. It's a real
+        property of the tool, but it isn't a like-for-like comparison, so it stays out of the chart.
+      </p>
+      <div class="perf-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th i18n="@@perf.cache.thFixture">Fixture</th>
+              <th i18n="@@perf.cache.thCold">Cold</th>
+              <th class="is-ours" i18n="@@perf.cache.thWarm">Cached</th>
+              <th i18n="@@perf.cache.thSpeedup">Speedup</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of cachedRows(); track row.fixture) {
+              <tr>
+                <td>{{ fixtureLabel(row.fixture) }}</td>
+                <td>{{ fmt(row.cold) }}</td>
+                <td class="is-ours">{{ fmt(row.warm) }}</td>
+                <td>{{ speedup(row.cold, row.warm) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  @if (hasInstallSizes()) {
+    <section class="perf-section">
+      <h2 i18n="@@perf.install.title">Install footprint</h2>
+      <p class="perf-footprint-lead" i18n="@@perf.install.lead">
+        Disk size after install. <code>release-please</code> appears here only: its runtime can't be
+        benched offline (it needs the GitHub API to resolve the latest release), so footprint is the
+        fair comparison we can publish.
+      </p>
+      <div class="perf-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th i18n="@@perf.install.thTool">Tool</th>
+              <th i18n="@@perf.install.thNpm">npm install</th>
+              <th i18n="@@perf.install.thBinary">Native binary</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of installRows(); track row.tool) {
+              <tr>
+                <th class="fix-label">{{ row.tool }}</th>
+                <td [class.is-ours]="row.isOurs">
+                  <span class="lat">{{ row.npm }}</span>
+                </td>
+                <td [class.is-ours]="row.isOurs">
+                  <span class="lat">{{ row.binary }}</span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <section class="perf-footnote">
+    <h2 i18n="@@perf.footnote.title">Why FerrFlow ships smaller numbers</h2>
+    <ul>
+      <li i18n="@@perf.footnote.nativeBinary">
+        <strong>Native binary.</strong> No Node.js boot, no npm install, no plugin discovery. A
+        <code>ferrflow check</code> on a 50-package monorepo finishes before
+        <code>node --version</code> would have warmed up.
+      </li>
+      <li i18n="@@perf.footnote.gitoxide">
+        <strong>gitoxide in-process.</strong> Tag enumeration and commit walking happen via gitoxide
+        in the same process. Competitors shell out to <code>git</code> per call; process-spawn
+        overhead dominates on dense histories.
+      </li>
+      <li i18n="@@perf.footnote.singleTool">
+        <strong>Single tool, not a plugin tree.</strong> semantic-release pulls a chain of
+        analyzers, notes generators, npm publishers and changelog writers, each with its own
+        require() cost. FerrFlow's pipeline is one Rust crate.
+      </li>
+    </ul>
+    <p class="cta" i18n="@@perf.cta">
+      Numbers updating every release. See the
+      <a href="https://github.com/FerrLabs/FerrFlow/releases/latest">latest release notes</a>
+      for the full table including baseline delta.
+    </p>
+  </section>
+</main>
