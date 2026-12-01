@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.2] - 2026-12-01
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^1.70.0 (#1533)
+
 ## [2026.11.46] - 2026-11-30
 
 ### Bug Fixes
