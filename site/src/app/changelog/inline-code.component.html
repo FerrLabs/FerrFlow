@@ -1,0 +1,7 @@
+@for (segment of segments(); track $index) {
+  @if (segment.code) {
+    <code>{{ segment.text }}</code>
+  } @else {
+    <span>{{ segment.text }}</span>
+  }
+}

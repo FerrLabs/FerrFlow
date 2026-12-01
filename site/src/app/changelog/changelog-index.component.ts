@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, LOCALE_ID } from 
 import { injectContentFiles } from '@analogjs/content';
 import { SiteShellComponent, resolveLocale, withLocaleBase } from '@ferrlabs/ui-ng';
 import { ChangelogAttributes, CHANGELOG_PRODUCT, TYPE_LABEL_SHORT } from './changelog.types';
+import { InlineCodeComponent } from './inline-code.component';
 
 interface Entry {
   readonly slug: string;
@@ -18,7 +19,7 @@ interface MonthGroup {
 @Component({
   selector: 'flr-changelog-index',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SiteShellComponent],
+  imports: [SiteShellComponent, InlineCodeComponent],
   template: `
     <flr-site-shell [title]="metaTitle" [description]="metaDesc">
       <section class="cl-hero">
@@ -55,8 +56,12 @@ interface MonthGroup {
                     </span>
                   </div>
                   <div class="cl-entry-body">
-                    <h2 class="cl-entry-title">{{ entry.attributes.title }}</h2>
-                    <p class="cl-entry-summary">{{ entry.attributes.summary }}</p>
+                    <h2 class="cl-entry-title">
+                      <flr-inline-code [text]="entry.attributes.title" />
+                    </h2>
+                    <p class="cl-entry-summary">
+                      <flr-inline-code [text]="entry.attributes.summary" />
+                    </p>
                   </div>
                   <span class="cl-entry-arrow" aria-hidden="true">→</span>
                 </a>
