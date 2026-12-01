@@ -20,15 +20,6 @@
           >npm, Docker, GitHub Actions</a
         >
       </div>
-
-      <dl class="hero-stats">
-        @for (s of heroStats; track s.k) {
-          <div>
-            <dt class="mono hero-stat-key">{{ s.k }}</dt>
-            <dd class="mono hero-stat-val">{{ s.v }}</dd>
-          </div>
-        }
-      </dl>
     </div>
 
     @if (speed; as s) {
@@ -44,7 +35,7 @@
       @for (f of facts; track f.label) {
         <li class="fact">
           <span class="fact-value">{{ f.value }}</span>
-          <span class="mono fact-label">{{ f.label }}</span>
+          <span class="fact-label">{{ f.label }}</span>
           <span class="fact-detail">{{ f.detail }}</span>
         </li>
       }
@@ -70,19 +61,14 @@
     </div>
 
     <ul class="features-grid">
-      @for (cell of features; track cell.key) {
+      @for (cell of features; track cell.title) {
         <li class="feature-cell">
-          <span class="mono feature-key" aria-hidden="true">{{ cell.key }}</span>
           <h3 class="feature-title">{{ cell.title }}</h3>
           @if (cell.body) {
             <p class="feature-body">{{ cell.body }}</p>
           }
           @if (cell.formats) {
-            <ul class="formats-chips">
-              @for (f of cell.formats; track f) {
-                <li class="mono formats-chip">{{ f }}</li>
-              }
-            </ul>
+            <p class="mono feature-formats">{{ cell.formats }}</p>
           }
         </li>
       }
