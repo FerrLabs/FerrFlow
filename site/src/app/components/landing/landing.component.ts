@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, LOCALE_ID } from '@angular/core';
-import { resolveLocale, withLocaleBase } from '@ferrlabs/ui-ng';
+import { ButtonComponent, resolveLocale, withLocaleBase } from '@ferrlabs/ui-ng';
 import { benchmarks } from '../../data/benchmarks';
 import { CopyCommandComponent } from './copy-command.component';
 import { HeroTerminalComponent } from './hero-terminal.component';
@@ -45,7 +45,7 @@ const DEFAULT_RUNS = 30;
 @Component({
   selector: 'flr-landing',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CopyCommandComponent, HeroTerminalComponent, InstallSwitcherComponent],
+  imports: [ButtonComponent, CopyCommandComponent, HeroTerminalComponent, InstallSwitcherComponent],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css',
 })
