@@ -13,7 +13,7 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
           The route you tried doesn't exist on ferrflow.com.
         </p>
         <ul class="links">
-          <li><a href="/" i18n="@@notfound.back">← Back to ferrflow.com</a></li>
+          <li><a href="/" i18n="@@notfound.back">Back to ferrflow.com</a></li>
           <li><a href="/docs/introduction/" i18n="@@notfound.docs">Read the docs</a></li>
           <li>
             <a href="https://github.com/FerrLabs/FerrFlow/releases" i18n="@@notfound.releases"

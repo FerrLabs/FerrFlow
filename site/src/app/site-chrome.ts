@@ -29,7 +29,7 @@ export function ferrflowChrome(): SiteChromeConfig {
     cta: { label: $localize`:@@nav.cta:Get FerrFlow`, href: '/docs/introduction/' },
     footer: {
       tagline: $localize`:@@footer.tagline:Conventional commits in, semantic versions out. One Rust binary, every monorepo.`,
-      backLabel: $localize`:@@footer.back:← Back to ferrlabs.com`,
+      backLabel: $localize`:@@footer.back:Back to ferrlabs.com`,
       backHref: 'https://ferrlabs.com',
       columns: [
         {
