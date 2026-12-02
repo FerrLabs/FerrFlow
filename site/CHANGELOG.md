@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.9] - 2026-12-02
+
+### Bug Fixes
+
+- fix(site): stop horizontal overflow at 390 px on performance and docs pages (#1557)
+- fix(site): remove em dashes and arrow glyphs from interface copy (#1555)
+- fix(site): use the shared ghost button and drop the unused fade-up keyframe (#1554)
+- fix(site): remove numbered kickers, hero stamp and format chips from the landing page (#1553)
+- fix(site): sentence case and quiet chrome on changelog pages (#1552)
+- fix(site): style changelog post bodies and render inline code in summaries (#1551)
+
+### Refactoring
+
+- refactor(site): map performance page colors to tokens and split its template (#1556)
+
 ## [2026.12.8] - 2026-12-01
 
 ## [2026.12.7] - 2026-12-01
