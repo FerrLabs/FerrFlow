@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { keysWithDashes } from './i18n-dashes.mjs';
 import { extractUsedIds, sortedDifference } from './i18n-ids.mjs';
 
 const SCRIPT_DIR = fileURLToPath(new URL('.', import.meta.url));
@@ -33,8 +34,16 @@ if (unused.length) {
   );
 }
 
+const dashed = keysWithDashes(fr);
+if (dashed.length) {
+  hadError = true;
+  console.error(
+    `  x ${dashed.length} fr.json value(s) contain an em dash or an en dash, use a colon, a comma or two sentences: ${dashed.join(', ')}`,
+  );
+}
+
 if (hadError) {
-  console.error('\n[i18n] FAIL - add the missing translations to src/i18n/fr.json before merging.');
+  console.error('\n[i18n] FAIL - fix src/i18n/fr.json before merging.');
   process.exit(1);
 }
 console.log('\n[i18n] OK');

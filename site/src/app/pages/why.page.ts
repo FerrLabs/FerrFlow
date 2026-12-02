@@ -80,7 +80,7 @@ export default class WhyPage {
       rows: [
         {
           feature: $localize`:@@why.flow.f.formats:14+ manifest formats`,
-          hint: $localize`:@@why.flow.f.formats.hint:Cargo, npm, pyproject, Chart.yaml, mix, gemspec, pubspec…`,
+          hint: $localize`:@@why.flow.f.formats.hint:Cargo, npm, pyproject, Chart.yaml, mix, gemspec, pubspec and more`,
           cells: [true, 'partial', true, false],
         },
         {
