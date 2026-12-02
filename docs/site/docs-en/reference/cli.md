@@ -3,6 +3,8 @@ title: CLI commands
 description: Full reference for all FerrFlow CLI commands and flags.
 ---
 
+# CLI commands
+
 ## `ferrflow release`
 
 Run the full release pipeline: bump versions, update changelogs, commit, tag, push, and create a release.
@@ -17,7 +19,7 @@ ferrflow release [OPTIONS]
 | `--force-version <VERSION>` | Force a specific version, skipping commit analysis. Format: `VERSION` (single repo) or `NAME@VERSION` (monorepo)                                                                        |
 | `--channel <NAME>`          | Pre-release channel override (e.g. `beta`, `rc`, `dev`)                                                                                                                                 |
 | `--draft`                   | Create releases as drafts (GitHub only). A later `ferrflow release` without `--draft` detects and publishes existing drafts automatically                                               |
-| `--force-unlock`            | Break an existing `.git/ferrflow.lock` before acquiring it. Use only when no other `ferrflow release` is running — e.g. after a crash left the lockfile behind                          |
+| `--force-unlock`            | Break an existing `.git/ferrflow.lock` before acquiring it. Use only when no other `ferrflow release` is running, e.g. after a crash left the lockfile behind                          |
 | `--output-format <FORMAT>`  | After the run, write whether a release happened and which packages were tagged: `github` (appends to `$GITHUB_OUTPUT`), `dotenv` (`FERRFLOW_RELEASED` / `FERRFLOW_RELEASES`), or `json` |
 | `--output-file <PATH>`      | Destination for `--output-format`. Required for `dotenv` and `json`; `github` defaults to `$GITHUB_OUTPUT`                                                                              |
 
@@ -37,7 +39,7 @@ Starting with FerrFlow **v3**, the baseline for every bump is **the highest semv
 
 The versioned file stays the canonical write target so downstream consumers (`cargo publish`, Docker builds, etc.) always see a coherent version, but it is no longer the source of truth for the bump computation. This prevents two classes of silent failure:
 
-- **Parallel release workflows**: two pull requests merging back-to-back used to spawn two release jobs that both read the pre-release version from the file. Both computed the same next version — the second push either collided or was silently skipped. Today the second workflow sees the first workflow's freshly-pushed tag and computes the correct next version on top of it.
+- **Parallel release workflows**: two pull requests merging back-to-back used to spawn two release jobs that both read the pre-release version from the file. Both computed the same next version, so the second push either collided or was silently skipped. Today the second workflow sees the first workflow's freshly-pushed tag and computes the correct next version on top of it.
 - **File/tag drift**: a revert, a merge from an old branch, or a manual edit could leave the file behind the tags. Bumping from a stale file produced tags that collided with history and the release got silently skipped with `tag X already exists, skipping`. The tag now wins; the file only wins when it is genuinely ahead (human pre-bump).
 
 Resolution order, per package:
@@ -58,9 +60,9 @@ When no tag exists yet _and_ the format has no version to read (notably `go.mod`
 | `semver`, `zerover`      | `0.0.0`                                  |
 | `sequential`             | `0`                                      |
 | `calver-seq`             | `0.0`                                    |
-| `calver`, `calver-short` | ignored — bump derives from today's date |
+| `calver`, `calver-short` | ignored: bump derives from today's date |
 
-From there the first `feat:` commit bumps to `0.1.0` / `1` / today's date / … and the release flow creates the tag itself — no `git tag foo@v0.0.0` ceremony required before the first run.
+From there the first `feat:` commit bumps to `0.1.0` / `1` / today's date / … and the release flow creates the tag itself, with no `git tag foo@v0.0.0` ceremony required before the first run.
 
 ---
 
@@ -145,7 +147,7 @@ ferrflow check [OPTIONS]
 
 ## `ferrflow publish`
 
-Run the configured [publishers](/docs/configuration/config-file/#publishers) for the currently-released version of each package — without bumping, committing, or tagging. `ferrflow release` already runs your publishers at the end of a release; `ferrflow publish` is for when you'd rather run them in a **separate CI job** that has the build toolchain and registry auth the publishers need (docker buildx, helm, a built `dist/`, …) which your release job may not.
+Run the configured [publishers](/docs/configuration/config-file/#publishers) for the currently-released version of each package, without bumping, committing, or tagging. `ferrflow release` already runs your publishers at the end of a release; `ferrflow publish` is for when you'd rather run them in a **separate CI job** that has the build toolchain and registry auth the publishers need (docker buildx, helm, a built `dist/`, …) which your release job may not.
 
 ```bash
 ferrflow publish [PACKAGES...]
@@ -158,9 +160,9 @@ ferrflow publish [PACKAGES...]
 
 It reads each package's current version from its `versionedFiles` (or the latest matching tag for tag-only packages), so run it **after** `ferrflow release` has cut the version. Publishers are idempotent: anything already on the registry is skipped, so a re-run is safe. Use the global `--dry-run` to preview without publishing.
 
-**Scope resolution.** With no arguments, if the run was triggered by a package tag (e.g. `api@v2.2.1`), only that package is published — so a single tag-triggered workflow publishes each package on its own tag, with no per-package wiring. Without a matching tag (for example the release job's own branch ref), every package is published, as before. Pass package names to target a subset explicitly, or `--all` to force every package even under a tag.
+**Scope resolution.** With no arguments, if the run was triggered by a package tag (e.g. `api@v2.2.1`), only that package is published, so a single tag-triggered workflow publishes each package on its own tag, with no per-package wiring. Without a matching tag (for example the release job's own branch ref), every package is published, as before. Pass package names to target a subset explicitly, or `--all` to force every package even under a tag.
 
-The GitHub Action exposes this as `mode: publish` — it installs the binary and runs `ferrflow publish` for you, scoping to the triggering tag automatically (or pass the `package` input to override). A tag-triggered job only has to set up the toolchain its publishers need:
+The GitHub Action exposes this as `mode: publish`: it installs the binary and runs `ferrflow publish` for you, scoping to the triggering tag automatically (or pass the `package` input to override). A tag-triggered job only has to set up the toolchain its publishers need:
 
 ```yaml title=".github/workflows/publish.yml"
 on:
@@ -242,14 +244,14 @@ semantic-release plugin mapping:
 | semantic-release                      | FerrFlow                                                                                                                                                  |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tagFormat: "v${version}"`            | `tagTemplate: "v{version}"`                                                                                                                               |
-| `branches`                            | `branches` — `main`/`master` become the stable line, a `prerelease: true` (or named) branch becomes a channel                                             |
+| `branches`                            | `branches`: `main`/`master` become the stable line, a `prerelease: true` (or named) branch becomes a channel                                             |
 | `@semantic-release/changelog`         | the package's `changelog` path                                                                                                                            |
 | `@semantic-release/exec`              | `hooks` (`prepareCmd` → `preBump`, `publishCmd` → `postPublish`, `successCmd` → `onSuccess`, `failCmd` → `onError`, `verifyConditionsCmd` → `preRelease`) |
 | `@semantic-release/github` / `gitlab` | `forge`                                                                                                                                                   |
 
-Anything without a FerrFlow equivalent is **surfaced, never guessed**. Each run prints what it mapped, what it ignored, and what needs manual review — for example `@semantic-release/npm` (configure `publishers` by hand), custom `commit-analyzer` release rules (FerrFlow's bump rules are fixed), and `repositoryUrl` (FerrFlow derives the remote from git). It won't overwrite an existing FerrFlow config.
+Anything without a FerrFlow equivalent is **surfaced, never guessed**. Each run prints what it mapped, what it ignored, and what needs manual review. Examples: `@semantic-release/npm` (configure `publishers` by hand), custom `commit-analyzer` release rules (FerrFlow's bump rules are fixed), and `repositoryUrl` (FerrFlow derives the remote from git). It won't overwrite an existing FerrFlow config.
 
-<aside class="ferr-aside ferr-aside--note"><div class="ferr-aside__body"><p><strong>changesets.</strong> changesets versions from hand-written <code>.changeset/*.md</code> files, while FerrFlow versions from conventional commits — after migrating you adopt Conventional Commits, and your existing changeset files aren't read. FerrFlow reads your workspace declaration (<code>workspaces</code> in <code>package.json</code>, or <code>pnpm-workspace.yaml</code>) and scaffolds one <code>package</code> entry per discovered package, so <code>linked</code>/<code>fixed</code> groups already reference real packages and the migrated config validates as-is. A repo with no workspace declaration gets a single root package.</p>
+<aside class="ferr-aside ferr-aside--note"><div class="ferr-aside__body"><p><strong>changesets.</strong> changesets versions from hand-written <code>.changeset/*.md</code> files, while FerrFlow versions from conventional commits, so after migrating you adopt Conventional Commits and your existing changeset files aren't read. FerrFlow reads your workspace declaration (<code>workspaces</code> in <code>package.json</code>, or <code>pnpm-workspace.yaml</code>) and scaffolds one <code>package</code> entry per discovered package, so <code>linked</code>/<code>fixed</code> groups already reference real packages and the migrated config validates as-is. A repo with no workspace declaration gets a single root package.</p>
 </div></aside>
 
 ```bash
@@ -292,7 +294,7 @@ ferrflow why [PACKAGE] [OPTIONS]
 
 | Argument / flag       | Description                                                                              |
 | --------------------- | ---------------------------------------------------------------------------------------- |
-| `[PACKAGE]`           | Package name — required in a monorepo, optional (and inferred) in a single-package repo. |
+| `[PACKAGE]`           | Package name: required in a monorepo, optional (and inferred) in a single-package repo. |
 | `--channel <CHANNEL>` | Explain the decision for a prerelease channel (`beta`, `rc`, …) instead of a stable run. |
 | `--json`              | Emit the explanation as a structured JSON object instead of the human view.              |
 
@@ -317,11 +319,11 @@ Decision: patch bump from the dependency cascade — 1.0.0 → 1.0.1, tag web@v1
 The report reads top to bottom as the decision is made:
 
 - **Version** names where the current version was read from: a tag, the package's versioned file, or both when they disagreed, in which case it says which one won. A package whose tag was never pushed reads its version from the file and looks perfectly normal without this line.
-- **Last tag** — the tag the range starts from, when it was cut, and whether its commit is still reachable from `HEAD`. A tag that is _not_ reachable (rebased away, force pushed) is why a package can look released and still replay its whole history.
-- **Touch check** — the file set that decided whether the package is in scope, with the `path` or `sharedPaths` prefix each file matched. The set is `HEAD`'s changed files, or everything since the last tag when [`recoverMissedReleases`](/docs/configuration/config-file/) pulled the package back in.
-- **Commits considered** — every commit back to the package's last tag with its individual bump. Bump classification is _not_ path-scoped, so a `feat!:` on a sibling package still counts here; this section is usually where an unexpected major comes from.
-- **Dependencies** — each `dependsOn` entry, whether that upstream is moving this run, its `propagate` policy, and what the policy resolves to.
-- **Decision** — the bump, the version range, the tag, and whether it came from the package's own commits or from the dependency cascade.
+- **Last tag**: the tag the range starts from, when it was cut, and whether its commit is still reachable from `HEAD`. A tag that is _not_ reachable (rebased away, force pushed) is why a package can look released and still replay its whole history.
+- **Touch check**: the file set that decided whether the package is in scope, with the `path` or `sharedPaths` prefix each file matched. The set is `HEAD`'s changed files, or everything since the last tag when [`recoverMissedReleases`](/docs/configuration/config-file/) pulled the package back in.
+- **Commits considered**: every commit back to the package's last tag with its individual bump. Bump classification is _not_ path-scoped, so a `feat!:` on a sibling package still counts here; this section is usually where an unexpected major comes from.
+- **Dependencies**: each `dependsOn` entry, whether that upstream is moving this run, its `propagate` policy, and what the policy resolves to.
+- **Decision**: the bump, the version range, the tag, and whether it came from the package's own commits or from the dependency cascade.
 
 The verdict comes from the same planning code `ferrflow release` runs, so `why` and the next release cannot disagree.
 
@@ -337,8 +339,8 @@ ferrflow diff [PACKAGE] <FROM>..<TO> [--json]
 
 | Argument / flag | Description                                                                                   |
 | --------------- | --------------------------------------------------------------------------------------------- |
-| `<FROM>..<TO>`  | The version range. Each side is a tag or version — `v1.4.0`, or a full tag like `api@v1.6.0`. |
-| `[PACKAGE]`     | Package name — required in a monorepo, optional (and inferred) in a single-package repo.      |
+| `<FROM>..<TO>`  | The version range. Each side is a tag or version: `v1.4.0`, or a full tag like `api@v1.6.0`. |
+| `[PACKAGE]`     | Package name: required in a monorepo, optional (and inferred) in a single-package repo.       |
 | `--json`        | Emit the comparison as a structured JSON object instead of the human view.                    |
 
 Each endpoint resolves by trying the string as a tag first (a real tag, or `v1.4.0` in a single-package repo), then as the package's tag for that version (`api@v1.4.0`).
@@ -449,7 +451,7 @@ ferrflow validate [OPTIONS]
 
 ## `ferrflow doctor`
 
-Run read-only diagnostics on the repo, config, and forge setup and print a categorised report — the "is my setup sane?" command. Use it on a fresh checkout to see what's missing before the first release, or when a run behaves unexpectedly and you'd otherwise be staring at `--verbose` logs.
+Run read-only diagnostics on the repo, config, and forge setup and print a categorised report. This is the "is my setup sane?" command. Use it on a fresh checkout to see what's missing before the first release, or when a run behaves unexpectedly and you'd otherwise be staring at `--verbose` logs.
 
 ```bash
 ferrflow doctor [OPTIONS]
@@ -460,11 +462,11 @@ ferrflow doctor [OPTIONS]
 | `--format <FMT>` | `human` (default) or `json`                                           |
 | `--online`       | Also probe the forge API (GitHub rate limit / auth, self-hosted forge detection); requires a token |
 
-The report groups checks into five sections — **Repo** (git repository, commit history, clean working tree, git identity, remote, tags), **Config** (which config file wins, whether it parses, plus the full `ferrflow validate` check suite), **Versioning** (strategy, each package's on-disk version, a pass or fail line for every versioned file, and whether its lockfile agrees with it), **Forge** (detected forge, and whether the token that forge actually uses is in the environment; with `--online` the forge is also probed for a self-hosted host), and **CI** (workflow files, and whether a workflow pins the `FerrLabs/FerrFlow` action). Every check reports green, a warning, or an error.
+The report groups checks into five sections: **Repo** (git repository, commit history, clean working tree, git identity, remote, tags), **Config** (which config file wins, whether it parses, plus the full `ferrflow validate` check suite), **Versioning** (strategy, each package's on-disk version, a pass or fail line for every versioned file, and whether its lockfile agrees with it), **Forge** (detected forge, and whether the token that forge actually uses is in the environment; with `--online` the forge is also probed for a self-hosted host), and **CI** (workflow files, and whether a workflow pins the `FerrLabs/FerrFlow` action). Every check reports green, a warning, or an error.
 
 Two of the **Versioning** checks are about lockfiles, and both matter for anything that builds with `--locked`. A lockfile recording a different version than the manifest beside it is reported outright, since that combination makes `cargo build --locked` refuse to run. A lockfile that is not covered by [`updateLockfiles`](/docs/configuration/config-file/) is flagged before it drifts, because nothing will keep it in step on the next release. Version comparison applies to `Cargo.lock`: pnpm, yarn, poetry, uv, bundler and mix lock dependencies without restating the version of the package that owns them, so there is nothing to compare, and those get the `updateLockfiles` check only.
 
-The exit code is scriptable: `0` when everything is green, `1` if there are only warnings, `2` if any check errors. `--format json` has a stable shape — `{ status, exit_code, sections: [{ title, checks: [{ name, status, detail }] }] }` — so CI can assert on it.
+The exit code is scriptable: `0` when everything is green, `1` if there are only warnings, `2` if any check errors. `--format json` has a stable shape, `{ status, exit_code, sections: [{ title, checks: [{ name, status, detail }] }] }`, so CI can assert on it.
 
 ```bash
 ferrflow doctor                 # human report
@@ -488,7 +490,7 @@ ferrflow completions <SHELL>
 
 ## `ferrflow schema`
 
-Print the JSON schema for the ferrflow config file. The schema is bundled into the binary, so this works offline — no network call to `ferrflow.com/schema/ferrflow.json`.
+Print the JSON schema for the ferrflow config file. The schema is bundled into the binary, so this works offline, with no network call to `ferrflow.com/schema/ferrflow.json`.
 
 ```bash
 ferrflow schema [OPTIONS]
@@ -530,7 +532,7 @@ These flags work with all commands:
 
 FerrFlow separates **data** from **logs** across the two output streams:
 
-- **stdout** carries data — the `--json` output of `check` / `release` / `status` / `validate`, and the value printed by `version` and `tag`. Capture it in scripts: `V=$(ferrflow version)`.
+- **stdout** carries data: the `--json` output of `check` / `release` / `status` / `validate`, and the value printed by `version` and `tag`. Capture it in scripts: `V=$(ferrflow version)`.
 - **stderr** carries the human status report and every diagnostic event.
 
 So you can capture the machine result and the run log independently:
