@@ -80,23 +80,6 @@ a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.hero-stats {
-  display: flex;
-  gap: 32px;
-  flex-wrap: wrap;
-  margin-top: 32px;
-}
-.hero-stat-key {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--paper-ink-2);
-  margin-bottom: 4px;
-}
-.hero-stat-val {
-  font-size: 14px;
-  color: var(--paper-ink);
-}
 
 .facts-section {
   padding: 40px 0;
@@ -124,8 +107,8 @@ a:focus-visible {
   color: var(--paper-ink);
 }
 .fact-label {
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-size: 15px;
+  line-height: 1.4;
   color: var(--paper-ink);
 }
 .fact-detail {
@@ -186,12 +169,6 @@ a:focus-visible {
   padding: 32px;
   background: var(--paper-card);
 }
-.feature-key {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--color-primary-800);
-  margin-bottom: 16px;
-}
 .feature-title {
   font-family: var(--font-display);
   font-weight: 700;
@@ -205,19 +182,11 @@ a:focus-visible {
   color: var(--paper-ink-2);
   margin: 12px 0 0;
 }
-.formats-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 14px;
-}
-.formats-chip {
-  font-size: 12px;
+.feature-formats {
+  font-size: 13px;
+  line-height: 1.7;
   color: var(--paper-ink-2);
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--paper-rule);
-  background: var(--paper);
+  margin: 12px 0 0;
 }
 
 .steps {

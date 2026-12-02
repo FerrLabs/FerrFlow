@@ -6,11 +6,6 @@ import { HeroTerminalComponent } from './hero-terminal.component';
 import { InstallSwitcherComponent } from './install-switcher.component';
 import { speedBenchmark } from './speed-benchmark';
 
-interface HeroStat {
-  readonly k: string;
-  readonly v: string;
-}
-
 interface Fact {
   readonly value: string;
   readonly label: string;
@@ -18,10 +13,9 @@ interface Fact {
 }
 
 interface FeatureCell {
-  readonly key: string;
   readonly title: string;
   readonly body?: string;
-  readonly formats?: readonly string[];
+  readonly formats?: string;
 }
 
 interface Step {
@@ -44,7 +38,7 @@ const FORMATS = [
   'Package.swift',
   'go.mod',
   'composer.json',
-] as const;
+].join(', ');
 
 const DEFAULT_RUNS = 30;
 
@@ -59,7 +53,7 @@ export class LandingComponent {
   private readonly locale = resolveLocale(inject(LOCALE_ID));
   private readonly number = new Intl.NumberFormat(this.locale, { maximumFractionDigits: 0 });
 
-  protected readonly version = benchmarks.ferrflow_version.replace(/^ferrflow\s+/, '');
+  private readonly version = benchmarks.ferrflow_version.replace(/^ferrflow\s+/, '');
   protected readonly actionMajor = `v${this.version.split('.')[0]}`;
 
   protected readonly docsHref = withLocaleBase(this.locale, '/docs/introduction/');
@@ -68,12 +62,6 @@ export class LandingComponent {
   protected readonly actionsDocsHref = withLocaleBase(this.locale, '/docs/ci/github-actions/');
   protected readonly performanceHref = withLocaleBase(this.locale, '/performance/');
   protected readonly whyHref = withLocaleBase(this.locale, '/why/');
-
-  protected readonly heroStats: readonly HeroStat[] = [
-    { k: $localize`:@@hero.stat.latest:Latest`, v: `v${this.version}` },
-    { k: $localize`:@@hero.stat.license:License`, v: 'MIT' },
-    { k: $localize`:@@hero.stat.lang:Lang`, v: 'Rust' },
-  ];
 
   protected readonly speed = speedBenchmark();
   protected readonly runs = benchmarks.runs ?? DEFAULT_RUNS;
@@ -95,32 +83,26 @@ export class LandingComponent {
 
   protected readonly features: readonly FeatureCell[] = [
     {
-      key: '01',
       title: $localize`:@@features.01.title:Semantic versioning`,
       body: $localize`:@@features.01.body:Reads conventional commits and determines the right bump. Supports semver, calver, sequential, and zerover.`,
     },
     {
-      key: '02',
       title: $localize`:@@features.02.title:Monorepo native`,
       body: $localize`:@@features.02.body:Version multiple packages independently with shared paths, dependency chains, and per-package changelogs.`,
     },
     {
-      key: '03',
       title: $localize`:@@features.03.title:Multi-forge`,
       body: $localize`:@@features.03.body:GitHub, GitLab, self-hosted forges. Tags, releases and PR preview comments, natively supported.`,
     },
     {
-      key: '04',
       title: $localize`:@@features.04.title:14+ version files`,
       formats: FORMATS,
     },
     {
-      key: '05',
       title: $localize`:@@features.05.title:Pre-release channels`,
       body: $localize`:@@features.05.body:Branch-based or flag-based: alpha, beta, rc, dev. Floating tags never moved by pre-releases.`,
     },
     {
-      key: '06',
       title: $localize`:@@features.06.title:Open source`,
       body: $localize`:@@features.06.body:MIT. Self-host, fork, audit. The Rust binary handles GitHub OIDC directly, so minimal runners work out of the box.`,
     },
