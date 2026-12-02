@@ -15,7 +15,9 @@
       <flr-copy-command class="hero-cmd" command="cargo install ferrflow" />
 
       <div class="hero-actions">
-        <a [href]="docsHref" class="btn-ghost" i18n="@@hero.cta2">Read the docs</a>
+        <flr-button variant="ghost" size="lg" [href]="docsHref" i18n="@@hero.cta2"
+          >Read the docs</flr-button
+        >
         <a href="#install" class="hero-link mono" i18n="@@hero.otherInstalls"
           >npm, Docker, GitHub Actions</a
         >
@@ -106,7 +108,9 @@
     </ol>
 
     <p class="install-links">
-      <a [href]="quickstartHref" class="btn-ghost" i18n="@@start.quickstart">Full quick start</a>
+      <flr-button variant="ghost" size="lg" [href]="quickstartHref" i18n="@@start.quickstart"
+        >Full quick start</flr-button
+      >
       <a [href]="actionsDocsHref" class="text-link" i18n="@@start.actions"
         >Release on every push with GitHub Actions</a
       >

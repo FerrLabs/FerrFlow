@@ -32,19 +32,6 @@
   --color-rule-strong: rgba(30, 41, 59, 0.28);
   --color-card: #ffffff;
   --color-card-rule: rgba(30, 41, 59, 0.1);
-
-  --animate-fade-up: fade-up 0.5s ease forwards;
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 }
 
 :root {
@@ -159,27 +146,6 @@ h1,
 h2,
 h3 {
   text-wrap: pretty;
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: transparent;
-  color: var(--paper-ink);
-  padding: 14px 24px;
-  border-radius: 999px;
-  border: 1px solid var(--paper-rule-strong);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  transition:
-    background 180ms,
-    transform 180ms;
-}
-.btn-ghost:hover {
-  background: var(--paper-2);
-  transform: translateY(-1px);
 }
 
 .legal-prose {
