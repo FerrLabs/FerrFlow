@@ -146,6 +146,17 @@ h3 {
   text-wrap: pretty;
 }
 
+.ferr-prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ferr-prose p > code,
+.ferr-prose li > code {
+  overflow-wrap: anywhere;
+}
+
 .legal-prose {
   color: var(--paper-ink-2);
   font-size: 15px;

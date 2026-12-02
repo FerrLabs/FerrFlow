@@ -24,32 +24,34 @@
   @if (hasChart()) {
     <section class="perf-chart" aria-label="Latency comparison by command">
       <flr-perf-chart [config]="chartConfig()" />
-      <table class="sr-only">
-        <caption i18n="@@perf.srCaption">
-          Median latency,
-          {{
-            defaultCmdLabel()
-          }}
-        </caption>
-        <thead>
-          <tr>
-            <th>Tool</th>
-            @for (f of grid().fixtures; track f) {
-              <th>{{ fixtureShort(f) }}</th>
-            }
-          </tr>
-        </thead>
-        <tbody>
-          @for (row of srTableRows(); track row.tool) {
+      <div class="sr-only">
+        <table>
+          <caption i18n="@@perf.srCaption">
+            Median latency,
+            {{
+              defaultCmdLabel()
+            }}
+          </caption>
+          <thead>
             <tr>
-              <th>{{ row.tool }}</th>
-              @for (cell of row.cells; track $index) {
-                <td>{{ cell }}</td>
+              <th>Tool</th>
+              @for (f of grid().fixtures; track f) {
+                <th>{{ fixtureShort(f) }}</th>
               }
             </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (row of srTableRows(); track row.tool) {
+              <tr>
+                <th>{{ row.tool }}</th>
+                @for (cell of row.cells; track $index) {
+                  <td>{{ cell }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </section>
   }
 
