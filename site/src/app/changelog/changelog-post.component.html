@@ -1,0 +1,36 @@
+@if (post(); as p) {
+  <flr-site-shell
+    [title]="metaTitle(p.attributes.title)"
+    [description]="plain(p.attributes.summary)"
+  >
+    <article class="post">
+      <div class="container post__container">
+        <p class="post__meta">
+          <time class="mono" [attr.datetime]="iso(p.attributes.date)">{{
+            dateFmt(p.attributes.date)
+          }}</time>
+          <span>{{ typeLabel(p.attributes.type) }}</span>
+        </p>
+        <h1 class="post__title"><flr-inline-code [text]="p.attributes.title" /></h1>
+        <p class="post__summary"><flr-inline-code [text]="p.attributes.summary" /></p>
+        <hr class="post__rule" />
+        <div class="ferr-prose">
+          <analog-markdown [content]="p.content ?? ''" />
+        </div>
+        @if (p.attributes.prLink || p.attributes.docsLink) {
+          <p class="post__links">
+            @if (p.attributes.docsLink; as docs) {
+              <a [href]="docs" class="post__link" i18n="@@changelog.readDocs">Read the docs</a>
+            }
+            @if (p.attributes.prLink; as pr) {
+              <a [href]="pr" class="post__link" i18n="@@changelog.seePR">See the pull request</a>
+            }
+          </p>
+        }
+        <nav class="post__nav">
+          <a [href]="backHref" class="post__link" i18n="@@changelog.back">Back to changelog</a>
+        </nav>
+      </div>
+    </article>
+  </flr-site-shell>
+}

@@ -1,0 +1,48 @@
+<flr-site-shell [title]="metaTitle" [description]="metaDesc">
+  <section class="cl-hero">
+    <div class="container">
+      <h1 class="cl-title">
+        <span i18n="@@changelog.titleA">What we</span><br />
+        <span class="italic" i18n="@@changelog.titleB">shipped.</span>
+      </h1>
+      <div class="cl-intro">
+        <p class="cl-sub" i18n="@@changelog.intro">
+          Every feature, fix and improvement to FerrFlow, the versioning CLI and the site around it.
+        </p>
+        <a [href]="rssHref" class="cl-rss" i18n="@@changelog.rss">RSS feed</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-list">
+    <div class="container">
+      @for (group of groups(); track group.key) {
+        <section class="cl-month" [attr.aria-labelledby]="'cl-month-' + group.key">
+          <h2 class="cl-month-label" [id]="'cl-month-' + group.key">{{ group.label }}</h2>
+          <ul class="cl-entries">
+            @for (entry of group.entries; track entry.slug) {
+              <li>
+                <a [href]="entry.href" class="cl-entry">
+                  <div class="cl-entry-meta">
+                    <time class="mono" [attr.datetime]="entry.date.toISOString()">{{
+                      dateShort(entry.date)
+                    }}</time>
+                    <span>{{ typeLabel(entry.attributes.type) }}</span>
+                  </div>
+                  <div class="cl-entry-body">
+                    <h3 class="cl-entry-title">
+                      <flr-inline-code [text]="entry.attributes.title" />
+                    </h3>
+                    <p class="cl-entry-summary">
+                      <flr-inline-code [text]="entry.attributes.summary" />
+                    </p>
+                  </div>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  </section>
+</flr-site-shell>
