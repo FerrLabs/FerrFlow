@@ -3,14 +3,19 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { injectContent, MarkdownComponent } from '@analogjs/content';
 import { SiteShellComponent, resolveLocale, withLocaleBase } from '@ferrlabs/ui-ng';
 import { ChangelogAttributes, PRODUCT_META, TYPE_LABEL_LONG } from './changelog.types';
+import { stripInlineCode } from './inline-code';
+import { InlineCodeComponent } from './inline-code.component';
 
 @Component({
   selector: 'flr-changelog-post',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SiteShellComponent, MarkdownComponent],
+  imports: [SiteShellComponent, MarkdownComponent, InlineCodeComponent],
   template: `
     @if (post(); as p) {
-      <flr-site-shell [title]="metaTitle(p.attributes.title)" [description]="p.attributes.summary">
+      <flr-site-shell
+        [title]="metaTitle(p.attributes.title)"
+        [description]="plain(p.attributes.summary)"
+      >
         <article class="post">
           <div class="container post__container">
             <p class="mono post__meta">
@@ -21,10 +26,10 @@ import { ChangelogAttributes, PRODUCT_META, TYPE_LABEL_LONG } from './changelog.
               }}</span>
               · {{ typeLabel(p.attributes.type) }}
             </p>
-            <h1 class="post__title">{{ p.attributes.title }}</h1>
-            <p class="post__summary">{{ p.attributes.summary }}</p>
+            <h1 class="post__title"><flr-inline-code [text]="p.attributes.title" /></h1>
+            <p class="post__summary"><flr-inline-code [text]="p.attributes.summary" /></p>
             <hr class="post__rule" />
-            <div class="post__body">
+            <div class="ferr-prose">
               <analog-markdown [content]="p.content ?? ''" />
             </div>
             @if (p.attributes.prLink || p.attributes.docsLink) {
@@ -131,7 +136,10 @@ export class ChangelogPostComponent {
   protected readonly backHref = withLocaleBase(this.locale, '/changelog/');
 
   protected metaTitle(title: string): string {
-    return `${title} ${this.titleSuffix}`;
+    return `${stripInlineCode(title)} ${this.titleSuffix}`;
+  }
+  protected plain(text: string): string {
+    return stripInlineCode(text);
   }
   protected accent(product: ChangelogAttributes['product']): string {
     return PRODUCT_META[product].accent;
