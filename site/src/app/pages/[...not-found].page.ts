@@ -30,13 +30,13 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
       margin: 0 auto;
       padding: 96px 24px;
       text-align: center;
-      color: var(--color-ink-2, #475569);
+      color: var(--paper-ink-2);
     }
     h1 {
       font-size: clamp(32px, 5vw, 48px);
       font-weight: 700;
       letter-spacing: -0.025em;
-      color: var(--color-ink, #0f172a);
+      color: var(--paper-ink);
       margin: 0 0 16px;
       line-height: 1.05;
     }
@@ -53,7 +53,7 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
       gap: 10px;
     }
     .links a {
-      color: #e8733a;
+      color: var(--paper-ink);
       text-decoration: underline;
       text-underline-offset: 3px;
     }

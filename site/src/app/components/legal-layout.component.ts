@@ -17,8 +17,7 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
       <div class="legal-main">
         @if (draft()) {
           <div class="legal-draft">
-            <strong>{{ draftLabel }}</strong
-            >: {{ draftNotice() }}
+            <strong>{{ draftLabel }}</strong>: {{ draftNotice() }}
           </div>
         }
         <header class="legal-header">
@@ -40,8 +39,8 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
     .legal-draft {
       margin-bottom: 32px;
       padding: 14px 18px;
-      background: rgba(232, 115, 58, 0.08);
-      border: 1px solid rgba(232, 115, 58, 0.4);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
       border-radius: 10px;
       font-family: var(--font-mono);
       font-size: 12px;
@@ -49,7 +48,7 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
       color: var(--paper-ink-2);
     }
     .legal-draft strong {
-      color: #c85a2c;
+      color: var(--color-primary-800);
       font-family: var(--font-display);
       font-style: italic;
       font-size: 14px;

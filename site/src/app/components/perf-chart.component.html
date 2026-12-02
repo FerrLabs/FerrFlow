@@ -1,0 +1,39 @@
+@if (commandOptions().length > 1) {
+  <flr-segmented
+    class="perf-commands"
+    [options]="commandOptions()"
+    [value]="activeCmd()"
+    (valueChange)="selectCmd($event)"
+    i18n-aria-label="@@perf.chart.commandLabel"
+    aria-label="Command"
+  />
+}
+<div class="perf-legend">
+  @for (tool of config().tools; track tool) {
+    <span class="perf-leg">
+      <span class="perf-leg-dot" [style.background]="colorVar(tool)"></span>{{ tool }}
+    </span>
+  }
+</div>
+<div class="perf-canvas-wrap">
+  <canvas
+    #canvas
+    role="img"
+    i18n-aria-label="@@perf.chart.ariaLabel"
+    aria-label="Grouped bar chart of median latency per fixture per tool, linear scale"
+  ></canvas>
+</div>
+@if (isSplit()) {
+  <p class="perf-chart-note" i18n="@@perf.chart.noteSplit">
+    Median of {{ config().runs }} hyperfine runs, linear scale, cold cache, FerrFlow pinned to
+    <code>--jobs 1</code>, lower is better. The pale segment at the foot of each bar is that tool's
+    startup (process spawn, runtime boot, module loading) measured against a one-package one-commit
+    floor fixture; the coloured segment above it is the work. The total is what you wait for; the
+    split is where it goes.
+  </p>
+} @else {
+  <p class="perf-chart-note" i18n="@@perf.chart.note">
+    Median of {{ config().runs }} hyperfine runs, linear scale, cold cache, FerrFlow pinned to
+    <code>--jobs 1</code>, lower is better
+  </p>
+}
