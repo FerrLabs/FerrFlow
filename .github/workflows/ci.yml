@@ -12,6 +12,7 @@ on:
     # documentation together releases as normal.
     paths-ignore: ['docs/site/**']
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -825,6 +826,23 @@ jobs:
           jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTS"
           jq -e '[.[].result] | any(. == "failure" or . == "cancelled") | not' <<< "$RESULTS" > /dev/null
 
+  title:
+    name: PR title
+    if: github.event_name == 'pull_request'
+    permissions:
+      pull-requests: read
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+    with:
+      runner: ubuntu-latest
+
+  security-scan:
+    name: Secrets + CVE
+    permissions:
+      contents: read
+      security-events: write
+    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+    secrets: inherit
+
   all-passed:
     name: All passed
     needs:
@@ -844,12 +862,15 @@ jobs:
       - check-site
       - image-api
       - image-site
+      - title
+      - security-scan
     if: always()
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@9b4901ded7cdeed5fb4da1d7c05c61b6b8be7eda # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
     with:
       needs: ${{ toJSON(needs) }}
-      allow-skipped: test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site image-api image-site
+      allow-skipped: ${{ format('test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site image-api image-site{0}', github.event_name != 'pull_request' && ' title' || '') }}
+      must-run: ${{ github.event_name == 'pull_request' && 'title' || '' }}
 
   release:
     name: Release
