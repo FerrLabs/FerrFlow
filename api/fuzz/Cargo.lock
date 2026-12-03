@@ -551,7 +551,7 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "ferrflow"
-version = "7.37.5"
+version = "7.37.6"
 dependencies = [
  "anyhow",
  "base64",
@@ -573,7 +573,7 @@ dependencies = [
 
 [[package]]
 name = "ferrflow-api"
-version = "2026.11.11"
+version = "2026.11.12"
 dependencies = [
  "anyhow",
  "axum",
@@ -1347,9 +1347,9 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkcs1"
