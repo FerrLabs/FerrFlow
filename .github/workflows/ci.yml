@@ -12,7 +12,6 @@ on:
     # documentation together releases as normal.
     paths-ignore: ['docs/site/**']
   pull_request:
-    branches: [main]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -825,6 +824,32 @@ jobs:
           set -euo pipefail
           jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTS"
           jq -e '[.[].result] | any(. == "failure" or . == "cancelled") | not' <<< "$RESULTS" > /dev/null
+
+  all-passed:
+    name: All passed
+    needs:
+      - changes
+      - test
+      - kani
+      - msrv
+      - security
+      - build
+      - fixture-generate
+      - fixture-monorepo
+      - fixture-single
+      - fixture-config
+      - fixture-advanced
+      - benchmark-aggregate
+      - check-api
+      - check-site
+      - image-api
+      - image-site
+    if: always()
+    permissions: {}
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@9b4901ded7cdeed5fb4da1d7c05c61b6b8be7eda # main
+    with:
+      needs: ${{ toJSON(needs) }}
+      allow-skipped: test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site image-api image-site
 
   release:
     name: Release
