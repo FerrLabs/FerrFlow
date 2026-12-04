@@ -75,7 +75,7 @@ jobs:
       id-token: write
       attestations: write
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-docker-build.yml@9b4901ded7cdeed5fb4da1d7c05c61b6b8be7eda # main
+    uses: FerrLabs/.github/.github/workflows/reusable-docker-build.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
     with:
       image-name: ghcr.io/ferrlabs/ferrflow-cloud/site
       tag: ${{ needs.meta.outputs.version }}
@@ -95,7 +95,7 @@ jobs:
       id-token: write
       attestations: write
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-docker-build.yml@9b4901ded7cdeed5fb4da1d7c05c61b6b8be7eda # main
+    uses: FerrLabs/.github/.github/workflows/reusable-docker-build.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
     with:
       image-name: ghcr.io/ferrlabs/ferrflow-cloud/api
       tag: ${{ needs.meta.outputs.version }}
