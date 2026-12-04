@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.13] - 2026-12-04
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/telemetry to ^0.6.4 (#1567)
+
 ## [2026.12.10] - 2026-12-04
 
 ## [2026.12.9] - 2026-12-02
