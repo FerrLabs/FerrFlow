@@ -218,8 +218,8 @@ importers:
         specifier: ^22.0.0
         version: 22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@ferrlabs/telemetry':
-        specifier: ^0.6.3
-        version: 0.6.3(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))
+        specifier: ^0.6.4
+        version: 0.6.4(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))
       '@ferrlabs/ui-foundation':
         specifier: ^5.16.0
         version: 5.16.0(tailwindcss@4.3.5)
@@ -833,8 +833,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ferrlabs/telemetry@0.6.3':
-    resolution: {integrity: sha512-HivZHP0LskJHEYLWtyv9ctWw0bZSRNNzdNjdi/2CsnJMFAVPp4V2ME/96PIkbb4ZhvTBPHSKuLftdtHzN9TvaA==}
+  '@ferrlabs/telemetry@0.6.4':
+    resolution: {integrity: sha512-4MSNV92tmgUVfpbhRrPFzuXh4IwUMRXuW1OiX3u77lfY2SXroQpCI+lE08Z3wxMwcoIMGdPuZhzIKjdUI0O+1g==}
     peerDependencies:
       '@angular/core': ^22.0.0
     peerDependenciesMeta:
@@ -877,11 +877,11 @@ packages:
   '@fontsource/geist-sans@5.3.0':
     resolution: {integrity: sha512-AmG7cE1AvE4NHROPaOl1sN+a02cB5xy6pA/ZV76HXqWTCsJTV2SCBc9DTFHfJqnVOODm7HhXIYtUIb75NP5QXQ==}
 
-  '@grafana/faro-core@2.15.0':
-    resolution: {integrity: sha512-kya8i2FHCKT7oVoh42KY5zUYZmeyPpmAJ5dfAwbv0YYzgakTytPkXD+zYCx17A8LHysQZzl5mz81zsgtDjufUw==}
+  '@grafana/faro-core@2.16.0':
+    resolution: {integrity: sha512-uXYi+R3sgO1pwy738Pi7rLBs8cDUw9NNvUKd5vF5E5KpqcBe3gXxdacbElYD7un6ufOJx8wE0Dn9pRC9Byp66g==}
 
-  '@grafana/faro-web-sdk@2.15.0':
-    resolution: {integrity: sha512-d9xMaHUCoqZ2rwFd6emFxmz7Vdw1fJPhdbEoz4pke2m2eGG8dd6acqQBCA+rPAtVfOI39/GlwGXNR1fhgE1+6w==}
+  '@grafana/faro-web-sdk@2.16.0':
+    resolution: {integrity: sha512-j97AqmFqDIcs8su4Jxuh/+TfJ2/HNRw9YDxAGUzHbapcjPSwpfwCUW28oagdOtu5gJxpAMv6MKiWhKYFvSQDkw==}
 
   '@harperfast/extended-iterable@1.0.3':
     resolution: {integrity: sha512-sSAYhQca3rDWtQUHSAPeO7axFIUJOI6hn1gjRC5APVE1a90tuyT8f5WIgRsFhhWA7htNkju2veB9eWL6YHi/Lw==}
@@ -4976,9 +4976,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@ferrlabs/telemetry@0.6.3(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))':
+  '@ferrlabs/telemetry@0.6.4(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))':
     dependencies:
-      '@grafana/faro-web-sdk': 2.15.0
+      '@grafana/faro-web-sdk': 2.16.0
     optionalDependencies:
       '@angular/core': 22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)
 
@@ -5009,14 +5009,14 @@ snapshots:
 
   '@fontsource/geist-sans@5.3.0': {}
 
-  '@grafana/faro-core@2.15.0':
+  '@grafana/faro-core@2.16.0':
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/otlp-transformer': 0.223.2(@opentelemetry/api@1.10.0)
 
-  '@grafana/faro-web-sdk@2.15.0':
+  '@grafana/faro-web-sdk@2.16.0':
     dependencies:
-      '@grafana/faro-core': 2.15.0
+      '@grafana/faro-core': 2.16.0
       ua-parser-js: 1.0.41
       web-vitals: 6.2.3
 
