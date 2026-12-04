@@ -17,6 +17,6 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: FerrLabs/.github/.github/workflows/reusable-cargo-deny-scheduled.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+    uses: FerrLabs/.github/.github/workflows/reusable-cargo-deny-scheduled.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
     with:
       directories: .
