@@ -4,6 +4,12 @@ All notable changes to `ferrflow` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [7.37.7] - 2026-12-04
+
+### Bug Fixes
+
+- fix(deps): bump pin-project-lite to a non-yanked release (#1564)
+
 ## [7.37.6] - 2026-12-01
 
 ### Bug Fixes
