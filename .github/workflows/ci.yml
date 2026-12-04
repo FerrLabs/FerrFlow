@@ -71,7 +71,7 @@ jobs:
   kani:
     name: Kani
     needs: changes
-    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
     if: needs.changes.outputs.cli == 'true' && (github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore(release):'))
 
   msrv:
@@ -831,7 +831,7 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       pull-requests: read
-    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
     with:
       runner: ubuntu-latest
 
@@ -840,7 +840,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
     secrets: inherit
 
   all-passed:
@@ -866,7 +866,7 @@ jobs:
       - security-scan
     if: always()
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
     with:
       needs: ${{ toJSON(needs) }}
       allow-skipped: ${{ format('test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site image-api image-site{0}', github.event_name != 'pull_request' && ' title' || '') }}
