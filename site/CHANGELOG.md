@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.17] - 2026-12-05
+
+### Bug Fixes
+
+- fix(site): expose perf chart as a labelled figure instead of canvas role=img (#1572)
+
 ## [2026.12.16] - 2026-12-05
 
 ### Bug Fixes
