@@ -15,14 +15,12 @@
     </span>
   }
 </div>
-<div class="perf-canvas-wrap">
-  <canvas
-    #canvas
-    role="img"
-    i18n-aria-label="@@perf.chart.ariaLabel"
-    aria-label="Grouped bar chart of median latency per fixture per tool, linear scale"
-  ></canvas>
-</div>
+<figure class="perf-canvas-wrap" aria-labelledby="perf-chart-caption">
+  <figcaption id="perf-chart-caption" class="sr-only" i18n="@@perf.chart.ariaLabel">
+    Grouped bar chart of median latency per fixture per tool, linear scale
+  </figcaption>
+  <canvas #canvas aria-hidden="true"></canvas>
+</figure>
 @if (isSplit()) {
   <p class="perf-chart-note" i18n="@@perf.chart.noteSplit">
     Median of {{ config().runs }} hyperfine runs, linear scale, cold cache, FerrFlow pinned to
