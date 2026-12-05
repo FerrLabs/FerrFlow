@@ -36,6 +36,7 @@
   display: inline-block;
 }
 .perf-canvas-wrap {
+  margin: 0;
   position: relative;
   width: 100%;
   height: 380px;
