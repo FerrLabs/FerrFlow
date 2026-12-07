@@ -74,7 +74,7 @@ stays the latest one. `docker.yml` can also be started by hand (`workflow_dispat
 | `cli` | `test`, `kani`, `msrv`, `build`, the `fixture-*` jobs, and the micro-benchmarks on pushes to `main`. `fmt`, `clippy` and `nextest` run on the root package; `msrv` checks the whole workspace. |
 | `cli` or `api` | `security` (cargo audit, deny, machete, vet), since the API shares `Cargo.lock`. |
 | `api` | `check-api` (fmt, clippy, tests in `api/`), and `image-api` on PRs (builds `api/Dockerfile` without pushing). |
-| `site` | `check-site` (typecheck, tests, i18n parity, build, hydration check of the built `/fr/` pages in `site/`), and `image-site` on PRs (builds `site/Dockerfile` without pushing). |
+| `site` | `check-site` (typecheck, tests, i18n parity, build in `site/`), and `image-site` on PRs (builds `site/Dockerfile` without pushing). |
 | none | `gate` waits for all of the above and fails if any failed or was cancelled; `release` needs `gate` and the benchmark aggregate. |
 
 Skipped jobs do not fail the gate. All of them also skip on `chore(release):` pushes.
