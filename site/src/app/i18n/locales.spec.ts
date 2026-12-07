@@ -35,4 +35,12 @@ describe('localizeLinks', () => {
       '[a](/fr/docs/a/) <a href="/fr/docs/b/">b</a> https://ferrflow.com/docs/c',
     );
   });
+
+  it('keeps code samples as written and still rewrites a link labelled with code', () => {
+    const sample = ['```md', '[a](/docs/a/)', '```', '`href="/docs/b/"`'].join('\n');
+    assert.equal(
+      localizeLinks(`${sample}\n[\`tool\`](/docs/c/)`, 'fr'),
+      `${sample}\n[\`tool\`](/fr/docs/c/)`,
+    );
+  });
 });

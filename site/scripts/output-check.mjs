@@ -39,6 +39,14 @@ const isFile = (path) => statSync(path, { throwIfNoEntry: false })?.isFile() ?? 
 
 const NOT_FOUND_PAGE = /^\/(fr\/)?404\/$/;
 
+function decode(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return undefined;
+  }
+}
+
 const asDirectory = (path) => (path.endsWith('/') ? path : `${path}/`);
 
 export function checkOutput(outDir) {
@@ -50,12 +58,13 @@ export function checkOutput(outDir) {
   function linkProblem(from, { href, hreflang }) {
     const url = new URL(href, `${SITE}${from}`);
     if (url.origin !== SITE) return undefined;
-    const pathname = decodeURIComponent(url.pathname);
+    const pathname = decode(url.pathname);
+    const anchor = decode(url.hash.slice(1));
+    if (pathname === undefined || anchor === undefined) return `malformed link ${href}`;
     const target = pages.get(asDirectory(pathname));
     if (!target) {
       return isFile(join(outDir, pathname)) ? undefined : `broken link ${href}`;
     }
-    const anchor = decodeURIComponent(url.hash.slice(1));
     if (anchor && !target.anchors.has(anchor)) return `broken anchor ${href}`;
     const french = `/fr${asDirectory(pathname)}`;
     if (from.startsWith('/fr/') && !hreflang && !pathname.startsWith('/fr/') && pages.has(french)) {

@@ -60,6 +60,13 @@ describe('checkOutput', () => {
     );
   });
 
+  it('reports a malformed escape instead of crashing', () => {
+    assert.deepEqual(
+      problems({ 'index.html': page('<a href="/a%E0%A4%A">a</a><a href="#100%">b</a>') }),
+      ['malformed link /a%E0%A4%A', 'malformed link #100%'],
+    );
+  });
+
   it('ignores links that only appear inside scripts or comments', () => {
     assert.deepEqual(
       problems({

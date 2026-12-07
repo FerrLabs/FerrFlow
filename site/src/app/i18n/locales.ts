@@ -6,7 +6,7 @@ export const PREFIXED_LOCALES = LOCALES.filter((locale) => locale !== DEFAULT_LO
 export type Locale = (typeof LOCALES)[number];
 
 const ORIGIN = 'https://ferrflow.com';
-const LINK = /(\]\(|href=")([^)"\s]+)/g;
+const CODE_OR_LINK = /(^[ \t]*```[\s\S]*?^[ \t]*```|`[^`\n]*`)|(\]\(|href=")([^)"\s]+)/gm;
 
 export function localizeHref(href: string, locale: string): string {
   if (locale === DEFAULT_LOCALE) return href;
@@ -22,7 +22,8 @@ export function localizeHref(href: string, locale: string): string {
 
 export function localizeLinks(markdown: string, locale: string): string {
   return markdown.replace(
-    LINK,
-    (_, opening: string, href: string) => `${opening}${localizeHref(href, locale)}`,
+    CODE_OR_LINK,
+    (_, code: string | undefined, opening: string, href: string) =>
+      code ?? `${opening}${localizeHref(href, locale)}`,
   );
 }
