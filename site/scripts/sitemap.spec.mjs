@@ -22,7 +22,6 @@ before(async () => {
   await page('docs/moved', 'https://ferrflow.com/docs/elsewhere/');
   await page('404', 'https://ferrflow.com/404/');
   await page('fr/404');
-  await page('en/docs');
   await writeFile(join(out, 'robots.txt'), 'x');
 });
 
@@ -35,7 +34,6 @@ describe('prerenderedPaths', () => {
       '/404/',
       '/docs/intro/',
       '/docs/moved/',
-      '/en/docs/',
       '/fr/404/',
       '/fr/docs/intro/',
     ]);
@@ -54,7 +52,7 @@ describe('isCanonicalToItself', () => {
 });
 
 describe('sitemapPaths', () => {
-  it('drops 404 pages, /en/ aliases and pages canonical to another URL', () => {
+  it('drops 404 pages and pages canonical to another URL', () => {
     assert.deepEqual(sitemapPaths(out), ['/', '/docs/intro/', '/fr/docs/intro/']);
   });
 });

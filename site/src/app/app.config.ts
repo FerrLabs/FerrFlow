@@ -14,7 +14,7 @@ import { provideFileRouter, withExtraRoutes } from '@analogjs/router';
 import { provideI18n } from '@analogjs/router/i18n';
 import { injectLocale } from '@analogjs/router/tokens';
 import { provideSiteChrome } from '@ferrlabs/ui-ng';
-import { LOCALES } from './i18n/locales';
+import { DEFAULT_LOCALE, LOCALES, PREFIXED_LOCALES } from './i18n/locales';
 import { ferrflowChrome } from './site-chrome';
 import { TelemetryErrorHandler } from '@ferrlabs/telemetry/angular';
 
@@ -23,11 +23,11 @@ const changelogPostRoute: Route = {
   loadComponent: () => import('./pages/changelog/[slug].page'),
 };
 
-const localePaths: ReadonlySet<string | undefined> = new Set(LOCALES);
+const localePaths: ReadonlySet<string | undefined> = new Set(PREFIXED_LOCALES);
 
 const isLocaleRoute = (route: Route): boolean => localePaths.has(route.path);
 
-const localizedRoutes: Route[] = LOCALES.map((locale) => ({
+const localizedRoutes: Route[] = PREFIXED_LOCALES.map((locale) => ({
   path: locale,
   loadChildren: () => {
     const siteRoutes = inject(ROUTES)
@@ -46,6 +46,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     provideContent(withMarkdownRenderer()),
     provideI18n({
+      defaultLocale: DEFAULT_LOCALE,
+      locales: [...LOCALES],
       loader: async (locale) => {
         loadTranslations((await import(`../i18n/${locale}.json`)).default);
         return {};

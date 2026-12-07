@@ -7,7 +7,7 @@ import analog from '@analogjs/platform';
 import angular from '@analogjs/vite-plugin-angular';
 import nitro from '@analogjs/vite-plugin-nitro';
 import tailwindcss from '@tailwindcss/vite';
-import { LOCALES, DEFAULT_LOCALE } from './src/app/i18n/locales';
+import { DEFAULT_LOCALE, PREFIXED_LOCALES } from './src/app/i18n/locales';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -126,7 +126,7 @@ export default defineConfig({
       static: true,
       i18n: {
         defaultLocale: DEFAULT_LOCALE,
-        locales: [...LOCALES],
+        locales: PREFIXED_LOCALES,
       },
       content: {
         highlighter: 'prism',

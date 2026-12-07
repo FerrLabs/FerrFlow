@@ -23,7 +23,7 @@ export function isCanonicalToItself(outDir, path) {
 
 export function sitemapPaths(outDir) {
   return prerenderedPaths(outDir)
-    .filter((path) => !/^\/(fr\/)?404\//.test(path) && !path.startsWith('/en/'))
+    .filter((path) => !/^\/(fr\/)?404\//.test(path))
     .filter((path) => isCanonicalToItself(outDir, path))
     .sort();
 }
