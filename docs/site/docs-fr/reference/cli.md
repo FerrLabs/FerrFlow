@@ -33,8 +33,6 @@ ferrflow release [OPTIONS]
 6. Crée et pousse le tag git
 7. Crée une release GitHub/GitLab avec le changelog comme notes
 
----
-
 <div id="which-version-is-bumped-from"></div>
 
 ### Version de départ de l'incrément
@@ -54,6 +52,8 @@ Ordre de résolution, par package :
 | présent | absent  | tag                                               |
 | absent  | présent | fichier                                           |
 | absent  | absent  | valeur d'amorçage de la stratégie de versionnage |
+
+---
 
 ## `ferrflow shadow-release`
 
@@ -190,6 +190,8 @@ ferrflow rollback --yes api    # uniquement les packages nommés
 ```
 
 La commande supprime les tags et les releases de la forge créés par l'exécution en échec et annule le commit de release avec un revert, qui n'est pas poussé. Un tag déplacé depuis est ignoré, et un package déjà publié sur un registre qui ne permet pas la dépublication (crates.io, npm, PyPI) est laissé tel quel. Le commit de release n'est annulé que si toute l'exécution est annulée sans aucun blocage.
+
+---
 
 ## `ferrflow changelog`
 

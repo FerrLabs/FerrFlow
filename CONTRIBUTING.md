@@ -60,8 +60,8 @@ pnpm ci:local
 `pnpm check:build`. The build copies `docs/site/` into `site/src/content/` first, so there is
 nothing to fetch.
 
-`pnpm check:build` checks the built site. It drives Chromium, so run
-`pnpm exec playwright install chromium` once before it.
+`pnpm check:build` checks the built site in Chromium. `ci:local` installs it; before running
+`check:build` on its own, run `pnpm exec playwright install chromium` once.
 
 ### Fuzzing
 
