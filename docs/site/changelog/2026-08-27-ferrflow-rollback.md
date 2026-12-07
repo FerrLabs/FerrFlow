@@ -5,7 +5,7 @@ date: 2026-08-27T12:00:00Z
 product: ferrflow
 type: new
 prLink: https://github.com/FerrLabs/FerrFlow/pull/946
-docsLink: https://ferrflow.com/docs/cli/rollback/
+docsLink: https://ferrflow.com/docs/reference/cli/#ferrflow-rollback
 ---
 
 Releases fail in the middle. A registry answers 401, a docker build breaks, a hook aborts. By then the tags are pushed and the release commit is on the branch, and FerrFlow could only go forward: a checkpoint let you resume, never rewind. Getting back to a clean state meant working out which tags the run had pushed, deleting each one, removing the forge releases by hand, reverting the commit and repairing the manifest. On a monorepo with a cascade that is a lot of state to reconstruct from a job log, under time pressure.

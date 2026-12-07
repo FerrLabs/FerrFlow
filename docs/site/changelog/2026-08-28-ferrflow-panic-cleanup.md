@@ -5,7 +5,7 @@ date: 2026-08-28T18:00:00Z
 product: ferrflow
 type: fix
 prLink: https://github.com/FerrLabs/FerrFlow/pull/964
-docsLink: https://ferrflow.com/docs/cli/release/
+docsLink: https://ferrflow.com/docs/reference/cli/#ferrflow-release
 ---
 
 FerrFlow takes a lock while a release runs, so two releases cannot start at once in the same repository, and writes a temporary npm config when a registry needs a token. Both are removed when the run ends, whether it succeeded or failed.

@@ -4,7 +4,7 @@ summary: 'Ship `alpha`, `beta`, and `rc` releases without touching your floating
 date: 2026-04-29T09:00:00Z
 product: 'ferrflow'
 type: 'new'
-docsLink: 'https://ferrflow.com/docs/guides/prerelease-channels'
+docsLink: https://ferrflow.com/docs/configuration/config-file/#pre-release-channels
 ---
 
 You can now ship `alpha`, `beta`, and `rc` releases without touching your floating tags. Add `--prerelease=beta` to the CLI or set `prerelease.channel` in `.ferrflow` and FerrFlow will tag `v4.2.0-beta.1`, `v4.2.0-beta.2` and so on without bumping `latest`.

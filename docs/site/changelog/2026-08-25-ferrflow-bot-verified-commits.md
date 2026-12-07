@@ -5,7 +5,7 @@ date: 2026-08-25T18:00:00Z
 product: ferrflow
 type: new
 prLink: https://github.com/FerrLabs/FerrFlow/pull/941
-docsLink: https://ferrflow.com/docs/configuration/github-action/
+docsLink: https://ferrflow.com/docs/ci/hosted-bot/
 ---
 
 Release commits made under `bot: true` carried the `ferrflow[bot]` identity but showed as unverified in the GitHub UI, sitting next to everyone else's verified work. There was no configuration that fixed it: GitHub Apps have no setting for a GPG or SSH key, so there was no key for FerrFlow to sign with. The alternative, shipping a signing key into every user's CI, is exactly what you do not want a release tool to ask of you.

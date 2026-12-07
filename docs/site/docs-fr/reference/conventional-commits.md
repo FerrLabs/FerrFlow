@@ -56,6 +56,8 @@ BREAKING CHANGE: The /v1/users endpoint has been removed. Use /v2/users instead.
 
 Les deux produisent un incrément **major**.
 
+<div id="accepted-footer-variants"></div>
+
 ### Variantes de footer acceptées
 
 FerrFlow reconnaît les orthographes courantes du footer, pas seulement la forme stricte de la spec :
