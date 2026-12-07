@@ -940,7 +940,7 @@ In this example, the `api` package runs `cargo test` for `preBump` (overriding t
 
 Declarative replacement for the shell-script-in-`postPublish`-hook pattern. Each entry says "after the GitHub Release is created, push this package to that target." Available since v5.4.
 
-Six built-in kinds cover the common publishing targets:
+Seven built-in kinds cover the common publishing targets:
 
 | `kind`                 | What it does                                                                               | Idempotent on                                           |
 | ---------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
@@ -949,6 +949,7 @@ Six built-in kinds cover the common publishing targets:
 | `docker`               | `docker buildx build --push` with multi-arch + optional Sigstore                           | `docker manifest inspect` on each requested tag         |
 | `helm`                 | `helm package` + `helm push` to an OCI registry                                            | `helm show chart` on the new version                    |
 | `github-release-asset` | `gh release upload --clobber` of a sidecar file                                            | always re-uploads (clobber semantics)                   |
+| `pypi`                 | `python -m build` + `twine upload` to PyPI or a custom index                               | "file already exists" index response                    |
 | `webhook`              | Generic `POST` notifier with `{name}` / `{version}` / `{tag}` / `{env:NAME}` interpolation | none (webhooks are fire-and-forget)                     |
 
 All kinds honor `--dry-run` (print the plan, do nothing) and the crash-resume checkpoint (a re-run after a partial failure picks up where it left off).

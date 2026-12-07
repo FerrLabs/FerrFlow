@@ -833,7 +833,7 @@ Dans cet exemple, le package `api` exécute `cargo test` pour `preBump` (surchar
 
 Remplacement déclaratif du motif « script shell dans un hook `postPublish` ». Chaque entrée dit : « une fois la release GitHub créée, pousser ce package vers cette cible ». Disponible depuis la v5.4.
 
-Six types intégrés couvrent les cibles de publication courantes :
+Sept types intégrés couvrent les cibles de publication courantes :
 
 | `kind`                 | Ce qu'il fait                                                                                       | Idempotent grâce à                                        |
 | ---------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -842,6 +842,7 @@ Six types intégrés couvrent les cibles de publication courantes :
 | `docker`               | `docker buildx build --push` multi-architecture, avec Sigstore en option                            | `docker manifest inspect` sur chaque tag demandé          |
 | `helm`                 | `helm package` puis `helm push` vers un registre OCI                                                | `helm show chart` sur la nouvelle version                 |
 | `github-release-asset` | `gh release upload --clobber` d'un fichier annexe                                                   | renvoie toujours le fichier (sémantique clobber)          |
+| `pypi`                 | `python -m build` puis `twine upload` vers PyPI ou un index personnalisé                            | la réponse « file already exists » de l'index             |
 | `webhook`              | Notification `POST` générique avec interpolation de `{name}` / `{version}` / `{tag}` / `{env:NAME}` | aucune (les webhooks sont envoyés sans suivi)             |
 
 Tous les types respectent `--dry-run` (affiche le plan, ne fait rien) et le checkpoint de reprise après crash (une ré-exécution après un échec partiel reprend là où elle s'était arrêtée).
