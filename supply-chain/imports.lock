@@ -683,8 +683,8 @@ user-login = "dtolnay"
 user-name = "David Tolnay"
 
 [[publisher.serde_json]]
-version = "1.0.154"
-when = "2026-10-11"
+version = "1.0.157"
+when = "2026-12-07"
 user-id = 3618
 user-login = "dtolnay"
 user-name = "David Tolnay"
@@ -774,15 +774,15 @@ user-login = "Manishearth"
 user-name = "Manish Goregaokar"
 
 [[publisher.ureq]]
-version = "3.5.2"
-when = "2026-11-12"
+version = "3.6.0"
+when = "2026-12-05"
 user-id = 5441
 user-login = "algesten"
 user-name = "Martin Algesten"
 
 [[publisher.ureq-proto]]
-version = "0.7.1"
-when = "2026-11-02"
+version = "0.7.2"
+when = "2026-12-05"
 user-id = 5441
 user-login = "algesten"
 user-name = "Martin Algesten"
