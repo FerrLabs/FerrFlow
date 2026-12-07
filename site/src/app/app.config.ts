@@ -5,6 +5,7 @@ import {
   inject,
   provideZonelessChangeDetection,
 } from '@angular/core';
+import { loadTranslations } from '@angular/localize';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideClientHydration } from '@angular/platform-browser';
 import { ROUTES, Route } from '@angular/router';
@@ -45,7 +46,10 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     provideContent(withMarkdownRenderer()),
     provideI18n({
-      loader: async (locale) => (await import(`../i18n/${locale}.json`)).default,
+      loader: async (locale) => {
+        loadTranslations((await import(`../i18n/${locale}.json`)).default);
+        return {};
+      },
     }),
     { provide: LOCALE_ID, useFactory: () => injectLocale() ?? 'en' },
     provideSiteChrome(ferrflowChrome),

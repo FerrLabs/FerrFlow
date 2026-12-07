@@ -760,6 +760,12 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: pnpm build
+      - name: Install Chromium
+        working-directory: site
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Check hydration
+        working-directory: site
+        run: pnpm check:hydration
 
   image-api:
     name: API image

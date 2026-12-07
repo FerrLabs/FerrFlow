@@ -56,8 +56,12 @@ pnpm dev
 pnpm ci:local
 ```
 
-`pnpm ci:local` runs the typecheck, the production build and the i18n check. The build copies
-`docs/site/` into `site/src/content/` first, so there is nothing to fetch.
+`pnpm ci:local` runs the typecheck, the tests, the production build, the i18n check and the
+hydration check. The build copies `docs/site/` into `site/src/content/` first, so there is nothing
+to fetch.
+
+`pnpm check:hydration` loads every built `/fr/` page in Chromium and fails if the title or a heading
+changes once the app has hydrated. Run `pnpm exec playwright install chromium` once before it.
 
 ### Fuzzing
 
