@@ -15,11 +15,11 @@
         <p class="post__summary"><flr-inline-code [text]="p.attributes.summary" /></p>
         <hr class="post__rule" />
         <div class="ferr-prose">
-          <analog-markdown [content]="p.content ?? ''" />
+          <analog-markdown [content]="content()" />
         </div>
         @if (p.attributes.prLink || p.attributes.docsLink) {
           <p class="post__links">
-            @if (p.attributes.docsLink; as docs) {
+            @if (docsHref(); as docs) {
               <a [href]="docs" class="post__link" i18n="@@changelog.readDocs">Read the docs</a>
             }
             @if (p.attributes.prLink; as pr) {

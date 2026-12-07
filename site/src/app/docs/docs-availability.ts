@@ -1,5 +1,9 @@
 import type { DocSection } from '@ferrlabs/ui-ng/docs';
-import { availableSlugs as slugsFor, navForVersion as navFor } from './docs-slugs';
+import {
+  availableSlugs as slugsFor,
+  docsDirectory as directoryFor,
+  navForVersion as navFor,
+} from './docs-slugs';
 
 /**
  * Injected by vite.config.ts from the same directory walk that produces the
@@ -10,6 +14,9 @@ declare const __DOC_SLUGS_BY_DIR__: Readonly<Record<string, readonly string[]>>;
 
 export const availableSlugs = (version: string, lang: string): ReadonlySet<string> =>
   slugsFor(__DOC_SLUGS_BY_DIR__, version, lang);
+
+export const docsDirectory = (version: string, lang: string, slug: string): string =>
+  directoryFor(__DOC_SLUGS_BY_DIR__, version, lang, slug);
 
 export const navForVersion = (
   nav: readonly DocSection[],

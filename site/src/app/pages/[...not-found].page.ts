@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SiteShellComponent } from '@ferrlabs/ui-ng';
+import { ChangeDetectionStrategy, Component, inject, LOCALE_ID } from '@angular/core';
+import { resolveLocale, SiteShellComponent, withLocaleBase } from '@ferrlabs/ui-ng';
 
 @Component({
   selector: 'flr-not-found',
@@ -13,8 +13,8 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
           The route you tried doesn't exist on ferrflow.com.
         </p>
         <ul class="links">
-          <li><a href="/" i18n="@@notfound.back">Back to ferrflow.com</a></li>
-          <li><a href="/docs/introduction/" i18n="@@notfound.docs">Read the docs</a></li>
+          <li><a [href]="homeHref" i18n="@@notfound.back">Back to ferrflow.com</a></li>
+          <li><a [href]="docsHref" i18n="@@notfound.docs">Read the docs</a></li>
           <li>
             <a href="https://github.com/FerrLabs/FerrFlow/releases" i18n="@@notfound.releases"
               >Latest releases</a
@@ -60,6 +60,10 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
   `,
 })
 export default class NotFoundPage {
+  private readonly locale = resolveLocale(inject(LOCALE_ID));
+
+  protected readonly homeHref = withLocaleBase(this.locale, '/');
+  protected readonly docsHref = withLocaleBase(this.locale, '/docs/introduction/');
   protected readonly title = $localize`:@@notfound.metaTitle:404: FerrFlow`;
   protected readonly description = $localize`:@@notfound.metaDescription:This page doesn't exist.`;
 }
