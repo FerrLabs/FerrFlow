@@ -16,9 +16,10 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
     "check:i18n": "node ./scripts/check-i18n.mjs",
     "check:hydration": "node ./scripts/check-hydration.mjs",
+    "check:build": "pnpm check:hydration",
     "preview": "vite preview",
     "docs:sync": "node scripts/sync-docs.mjs",
-    "ci:local": "pnpm typecheck && pnpm test && pnpm build && pnpm check:i18n && pnpm check:hydration",
+    "ci:local": "pnpm typecheck && pnpm test && pnpm build && pnpm check:i18n && pnpm check:build",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

@@ -54,3 +54,17 @@ test('the static server resolves directory pages and answers 404 for the rest', 
     await server.close();
   }
 });
+
+test('the static server survives a malformed path and a missing 404 page', async () => {
+  const bare = mkdtempSync(join(tmpdir(), 'static-server-bare-'));
+  const server = await serveStatic(bare);
+  try {
+    const malformed = await fetch(`${server.origin}/%E0%A4%A`);
+    const missing = await fetch(`${server.origin}/nope/`);
+
+    assert.deepEqual([malformed.status, missing.status], [400, 500]);
+  } finally {
+    await server.close();
+    rmSync(bare, { recursive: true, force: true });
+  }
+});
