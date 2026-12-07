@@ -202,6 +202,8 @@ ferrflow rollback --yes api    # only the named packages
 
 It deletes the tags and forge releases the failed run created and reverts the release commit. The revert is not pushed. A tag that has moved since is skipped, and a package already published to a registry that cannot be unpublished (crates.io, npm, PyPI) is left alone. The release commit is only reverted when the whole run rolls back with nothing blocked.
 
+---
+
 ## `ferrflow changelog`
 
 Generate or update `CHANGELOG.md` only, without bumping versions or creating tags.
