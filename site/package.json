@@ -19,7 +19,7 @@
     "check:build": "pnpm check:hydration",
     "preview": "vite preview",
     "docs:sync": "node scripts/sync-docs.mjs",
-    "ci:local": "pnpm typecheck && pnpm test && pnpm build && pnpm check:i18n && pnpm check:build",
+    "ci:local": "pnpm typecheck && pnpm test && pnpm build && pnpm check:i18n && playwright install chromium && pnpm check:build",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
