@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.26] - 2026-12-08
+
+### Bug Fixes
+
+- fix(site): rewrite marketing headlines and tone down display type (#1600)
+
 ## [2026.12.25] - 2026-12-08
 
 ### Bug Fixes

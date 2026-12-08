@@ -4,6 +4,12 @@ All notable changes to `ferrflow` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [7.37.8] - 2026-12-08
+
+### Bug Fixes
+
+- fix(site): rewrite marketing headlines and tone down display type (#1600)
+
 ## [7.37.7] - 2026-12-04
 
 ### Bug Fixes
