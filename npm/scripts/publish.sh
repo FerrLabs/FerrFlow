@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${1:?Usage: publish.sh <version>}"
+VERSION="${1:?Usage: publish.sh <version> <dist-tag>}"
+DIST_TAG="${2:?Usage: publish.sh <version> <dist-tag>}"
 
 # Map: archive name -> platform dir
 declare -A ARCHIVES=(
@@ -27,7 +28,7 @@ publish_if_new() {
   if npm view "${name}@${VERSION}" version >/dev/null 2>&1; then
     echo "  ${name}@${VERSION} already on registry — skipping"
   else
-    npm publish --access public
+    npm publish --access public --tag "$DIST_TAG"
   fi
 }
 

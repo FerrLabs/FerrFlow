@@ -372,6 +372,21 @@ jobs:
           done
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: ./.github/actions/release-channel
+        id: channel
+      - name: Publish an older or prerelease draft without taking Latest
+        if: steps.channel.outputs.channel != 'latest'
+        run: |
+          set -euo pipefail
+          draft=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
+            --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id")
+          if [ -n "$draft" ]; then
+            gh release edit "$TAG" --draft=false --latest=false
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
       - name: Publish draft release
         run: ./target/release/ferrflow release
         env:
@@ -451,10 +466,12 @@ jobs:
         run: echo "value=${TAG#v}" >> $GITHUB_OUTPUT
         env:
           TAG: ${{ github.ref_name }}
+      - uses: ./.github/actions/release-channel
+        id: channel
       - name: Publish platform packages and wrapper
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash npm/scripts/publish.sh "${{ steps.version.outputs.value }}"
+        run: bash npm/scripts/publish.sh "${{ steps.version.outputs.value }}" "${{ steps.channel.outputs.channel }}"
 
   publish-wasm:
     name: Publish @ferrflow/wasm
@@ -480,8 +497,10 @@ jobs:
         run: echo "value=${TAG#v}" >> $GITHUB_OUTPUT
         env:
           TAG: ${{ github.ref_name }}
+      - uses: ./.github/actions/release-channel
+        id: channel
       - name: Build and publish
-        run: bash npm/scripts/publish-wasm.sh "${{ steps.version.outputs.value }}"
+        run: bash npm/scripts/publish-wasm.sh "${{ steps.version.outputs.value }}" "${{ steps.channel.outputs.channel }}"
 
   publish-docs:
     name: Publish @ferrflow/doc
@@ -520,6 +539,8 @@ jobs:
             echo "::error::docs/site/package.json is $declared but the tag is $VERSION"
             exit 1
           fi
+      - uses: ./.github/actions/release-channel
+        id: channel
       # Same idempotency as npm/scripts/publish.sh: a re-run after a partial
       # failure should skip what is already on the registry rather than die on
       # "cannot publish over the previously published version".
@@ -534,6 +555,7 @@ jobs:
         working-directory: docs/site
         env:
           VERSION: ${{ steps.version.outputs.value }}
+          CHANNEL: ${{ steps.channel.outputs.channel }}
         run: |
           if npm view "@ferrflow/doc@$VERSION" version >/dev/null 2>&1; then
             echo "@ferrflow/doc@$VERSION already on registry, skipping"
@@ -541,7 +563,7 @@ jobs:
           fi
 
           log="$RUNNER_TEMP/publish-doc.log"
-          if npm publish --access public >"$log" 2>&1; then
+          if npm publish --access public --tag "$CHANNEL" >"$log" 2>&1; then
             cat "$log"
             exit 0
           fi
@@ -601,20 +623,38 @@ jobs:
           chmod +x docker-context/ferrflow-*
           cp Dockerfile.release docker-context/Dockerfile
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
-      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Log in to GHCR and Docker Hub
+        env:
+          GHCR_USERNAME: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          login_with_retry() {
+            local username="$1" password="$2" attempt
+            shift 2
+            for attempt in 1 2 3 4 5; do
+              if docker login --username "$username" --password-stdin "$@" <<< "$password"; then
+                return 0
+              fi
+              echo "::warning::registry login failed for ${1:-Docker Hub} (attempt ${attempt}/5)"
+              if ((attempt < 5)); then
+                sleep $((attempt * 10))
+              fi
+            done
+            echo "registry login failed for ${1:-Docker Hub} after 5 attempts" >&2
+            return 1
+          }
+          login_with_retry "$GHCR_USERNAME" "$GHCR_TOKEN" ghcr.io
+          login_with_retry "$DOCKERHUB_USERNAME" "$DOCKERHUB_TOKEN"
       - name: Extract version
         id: version
         run: echo "value=${TAG#v}" >> $GITHUB_OUTPUT
         env:
           TAG: ${{ github.ref_name }}
+      - uses: ./.github/actions/release-channel
+        id: channel
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         id: docker-push
         with:
@@ -622,9 +662,9 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           tags: |
-            ghcr.io/ferrlabs/ferrflow:latest
             ghcr.io/ferrlabs/ferrflow:${{ steps.version.outputs.value }}
-            ${{ secrets.DOCKERHUB_USERNAME }}/ferrflow:latest
+            ${{ steps.channel.outputs.channel == 'latest' && 'ghcr.io/ferrlabs/ferrflow:latest' || '' }}
+            ${{ steps.channel.outputs.channel == 'latest' && format('{0}/ferrflow:latest', secrets.DOCKERHUB_USERNAME) || '' }}
             ${{ secrets.DOCKERHUB_USERNAME }}/ferrflow:${{ steps.version.outputs.value }}
       - name: Attest Docker image
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
@@ -647,11 +687,14 @@ jobs:
           COSIGN_EXPERIMENTAL: "1"
           DIGEST: ${{ steps.docker-push.outputs.digest }}
           VERSION: ${{ steps.version.outputs.value }}
+          CHANNEL: ${{ steps.channel.outputs.channel }}
         run: |
           set -euo pipefail
           cosign sign --yes "ghcr.io/ferrlabs/ferrflow@${DIGEST}"
           cosign sign --yes "ghcr.io/ferrlabs/ferrflow:${VERSION}"
-          cosign sign --yes "ghcr.io/ferrlabs/ferrflow:latest"
+          if [ "$CHANNEL" = latest ]; then
+            cosign sign --yes "ghcr.io/ferrlabs/ferrflow:latest"
+          fi
 
   report-failure:
     name: Report a failed release

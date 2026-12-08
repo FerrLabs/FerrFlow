@@ -48,6 +48,12 @@ embedded. Nothing depends on `site`, and the `Release` job skips `chore(release)
 The `v*` tag is consumed by `publish.yml`: it builds the binaries, attaches the release assets, then publishes the
 crate, the npm packages, `@ferrflow/wasm`, `@ferrflow/doc` and the `ghcr.io/ferrlabs/ferrflow` image.
 
+Floating pointers only move for the highest stable `vX.Y.Z` tag, so re-running an older tag is safe.
+`.github/actions/release-channel` (backed by `scripts/release-channel.sh`) classifies the tag as `latest`,
+`previous` or `next` (prerelease) in each job, at the time it runs. That value is the npm dist-tag; the image gets
+`latest` (GHCR and Docker Hub) and the GitHub release may take the Latest flag only when it is `latest`. A re-run
+uses the workflow of the tagged commit, so tags cut before this guard existed are not covered.
+
 `site@v*` and `api@v*` are consumed by `docker.yml`. It resolves the package and version from the tag (the version
 must be `X.Y.Z`), builds `site/Dockerfile` or `api/Dockerfile` with the context at the repo root, for `linux/amd64`,
 and pushes `ghcr.io/ferrlabs/ferrflow-cloud/site` or `.../api` tagged `X.Y.Z` and `X.Y`. The build and the push live

@@ -1,0 +1,19 @@
+name: Release channel
+description: Classify the tag being published as latest (highest stable release), previous (older stable) or next (prerelease).
+
+outputs:
+  channel:
+    description: 'latest, previous or next, usable as an npm dist-tag'
+    value: ${{ steps.channel.outputs.channel }}
+
+runs:
+  using: composite
+  steps:
+    - id: channel
+      shell: bash
+      env:
+        TAG: ${{ github.ref_name }}
+      run: |
+        set -euo pipefail
+        channel=$(git ls-remote --tags --refs origin 'v*' | sed 's|.*refs/tags/||' | scripts/release-channel.sh "$TAG")
+        echo "channel=$channel" | tee -a "$GITHUB_OUTPUT"
