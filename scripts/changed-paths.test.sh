@@ -22,7 +22,7 @@ expect "cli=true api=false site=false" pnpm-lock.yaml
 expect "cli=false api=true site=false" api/src/lib.rs api/Dockerfile
 expect "cli=true api=true site=false" src/main.rs
 expect "cli=true api=true site=false" Cargo.lock
-expect "cli=true api=true site=false" schema/ferrflow.json
+expect "cli=true api=true site=true" schema/ferrflow.json
 expect "cli=true api=false site=false" tests/fixtures/run-tests.sh
 expect "cli=true api=false site=false" README.md
 expect "cli=true api=false site=false" npm/package.json
