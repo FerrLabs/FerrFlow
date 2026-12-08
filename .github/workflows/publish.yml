@@ -471,7 +471,9 @@ jobs:
       - name: Publish platform packages and wrapper
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash npm/scripts/publish.sh "${{ steps.version.outputs.value }}" "${{ steps.channel.outputs.channel }}"
+          VERSION: ${{ steps.version.outputs.value }}
+          CHANNEL: ${{ steps.channel.outputs.channel }}
+        run: bash npm/scripts/publish.sh "$VERSION" "$CHANNEL"
 
   publish-wasm:
     name: Publish @ferrflow/wasm
@@ -500,7 +502,10 @@ jobs:
       - uses: ./.github/actions/release-channel
         id: channel
       - name: Build and publish
-        run: bash npm/scripts/publish-wasm.sh "${{ steps.version.outputs.value }}" "${{ steps.channel.outputs.channel }}"
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+          CHANNEL: ${{ steps.channel.outputs.channel }}
+        run: bash npm/scripts/publish-wasm.sh "$VERSION" "$CHANNEL"
 
   publish-docs:
     name: Publish @ferrflow/doc
