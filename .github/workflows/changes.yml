@@ -38,6 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           scripts/changed-paths.test.sh
+          scripts/release-channel.test.sh
           case "$EVENT" in
             pull_request)
               range=(HEAD^1 HEAD)

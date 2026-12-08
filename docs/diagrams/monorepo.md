@@ -39,7 +39,7 @@ flowchart TB
     TCLI -->|"cascade: site dependsOn ferrflow"| TSITE
     CFG --> TAPI["tag api@vYYYY.M.N"]
     TCLI --> PUB["publish.yml"]
-    PUB --> OUT["release assets, crates.io, npm,<br/>@ferrflow/wasm, @ferrflow/doc,<br/>ghcr.io/ferrlabs/ferrflow"]
+    PUB --> OUT["release assets, crates.io, npm,<br/>@ferrflow/wasm, @ferrflow/doc,<br/>ghcr.io/ferrlabs/ferrflow<br/>(latest only for the highest stable tag)"]
     TSITE --> DOCK["docker.yml"]
     TAPI --> DOCK
     DOCK --> IMG["ghcr.io/ferrlabs/ferrflow-cloud/site or api<br/>tags X.Y.Z and X.Y"]

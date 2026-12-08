@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${1:?Usage: publish-wasm.sh <version>}"
+VERSION="${1:?Usage: publish-wasm.sh <version> <dist-tag>}"
+DIST_TAG="${2:?Usage: publish-wasm.sh <version> <dist-tag>}"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="$(dirname "$(dirname "$SCRIPT_DIR")")"
@@ -32,7 +33,7 @@ if npm view "@ferrflow/wasm@${VERSION}" version >/dev/null 2>&1; then
   echo "@ferrflow/wasm@${VERSION} already on registry — skipping"
 else
   echo "Publishing @ferrflow/wasm@${VERSION}..."
-  npm publish --access public
+  npm publish --access public --tag "$DIST_TAG"
 fi
 
 echo "Published @ferrflow/wasm@${VERSION}"
