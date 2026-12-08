@@ -5,46 +5,21 @@ import {
   type ComparisonColumn,
   type ComparisonGroup,
 } from '@ferrlabs/ui-ng';
+import { VERSION_FORMAT_COUNT } from '../data/version-formats';
 
 @Component({
   selector: 'flr-why',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SiteShellComponent, ComparisonTableComponent],
-  template: `
-    <flr-site-shell [title]="title" [description]="description">
-      <main class="why-main">
-        <flr-comparison-table
-          [heading]="heading"
-          headingAccent="FerrFlow"
-          [lead]="lead"
-          [columns]="columns"
-          [groups]="groups"
-          [yesLabel]="yesLabel"
-          [noLabel]="noLabel"
-          [partialLabel]="partialLabel"
-        />
-      </main>
-    </flr-site-shell>
-  `,
-  styles: `
-    .why-main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 64px 24px 96px;
-    }
-    @media (max-width: 720px) {
-      .why-main {
-        padding: 48px 16px 64px;
-      }
-    }
-  `,
+  templateUrl: './why.page.html',
+  styleUrl: './why.page.css',
 })
 export default class WhyPage {
   protected readonly title = $localize`:@@why.flow.metaTitle:Why FerrFlow: vs semantic-release, release-please, Changesets`;
   protected readonly description = $localize`:@@why.flow.metaDescription:A feature-by-feature comparison of FerrFlow against semantic-release, release-please and Changesets: file formats, monorepos, runtime and release workflow.`;
 
   protected readonly heading = $localize`:@@why.flow.h1:Why FerrFlow?`;
-  protected readonly lead = $localize`:@@why.flow.lead:A single native binary, language-agnostic across 14+ manifest formats, driven purely by conventional commits. Here is how it lines up against the JavaScript-ecosystem release tools, feature by feature.`;
+  protected readonly lead = $localize`:@@why.flow.lead:A single native binary that handles ${VERSION_FORMAT_COUNT}:COUNT: version file formats, driven purely by conventional commits. Here is how it lines up against the JavaScript-ecosystem release tools, feature by feature.`;
 
   protected readonly yesLabel = $localize`:@@why.cell.yes:Yes`;
   protected readonly noLabel = $localize`:@@why.cell.no:No`;
@@ -79,7 +54,7 @@ export default class WhyPage {
       title: $localize`:@@why.flow.g.langs:Language coverage`,
       rows: [
         {
-          feature: $localize`:@@why.flow.f.formats:14+ manifest formats`,
+          feature: $localize`:@@why.flow.f.formats:${VERSION_FORMAT_COUNT}:COUNT: version file formats`,
           hint: $localize`:@@why.flow.f.formats.hint:Cargo, npm, pyproject, Chart.yaml, mix, gemspec, pubspec and more`,
           cells: [true, 'partial', true, false],
         },

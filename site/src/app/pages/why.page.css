@@ -1,0 +1,20 @@
+.why-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+.why-header {
+  margin-bottom: 56px;
+}
+.why-lead {
+  max-width: 680px;
+  margin: 20px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--paper-ink-2);
+}
+@media (max-width: 720px) {
+  .why-main {
+    padding: 48px 16px 64px;
+  }
+}

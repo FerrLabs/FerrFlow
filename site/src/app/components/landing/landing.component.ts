@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, LOCALE_ID } from '@angular/core';
 import { ButtonComponent, resolveLocale, withLocaleBase } from '@ferrlabs/ui-ng';
 import { benchmarks } from '../../data/benchmarks';
+import { VERSION_FILES, VERSION_FORMAT_COUNT } from '../../data/version-formats';
 import { CopyCommandComponent } from './copy-command.component';
 import { HeroTerminalComponent } from './hero-terminal.component';
 import { InstallSwitcherComponent } from './install-switcher.component';
@@ -23,22 +24,6 @@ interface Step {
   readonly body: string;
   readonly command: string;
 }
-
-const FORMATS = [
-  'Cargo.toml',
-  'package.json',
-  'pyproject.toml',
-  'pom.xml',
-  '*.csproj',
-  'build.gradle',
-  'Chart.yaml',
-  'pubspec.yaml',
-  'mix.exs',
-  '*.gemspec',
-  'Package.swift',
-  'go.mod',
-  'composer.json',
-].join(', ');
 
 const DEFAULT_RUNS = 30;
 
@@ -70,14 +55,14 @@ export class LandingComponent {
     ...this.speedFact(),
     ...this.footprintFact(),
     {
-      value: '14+',
-      label: $localize`:@@facts.formats.label:manifest formats bumped natively`,
-      detail: $localize`:@@facts.formats.detail:Any language, git-driven`,
+      value: `${VERSION_FORMAT_COUNT}`,
+      label: $localize`:@@facts.formats.label:version file formats`,
+      detail: $localize`:@@facts.formats.detail:Rust, Node.js, Python, Java, .NET, Go and others`,
     },
     {
       value: '0',
       label: $localize`:@@facts.plugins.label:plugins to install`,
-      detail: $localize`:@@features.sub:Single binary. Zero plugins. Drop into any CI and go.`,
+      detail: $localize`:@@facts.plugins.detail:One binary with changelog, tags and releases built in`,
     },
   ];
 
@@ -95,8 +80,8 @@ export class LandingComponent {
       body: $localize`:@@features.03.body:GitHub, GitLab, self-hosted forges. Tags, releases and PR preview comments, natively supported.`,
     },
     {
-      title: $localize`:@@features.04.title:14+ version files`,
-      formats: FORMATS,
+      title: $localize`:@@features.04.title:${VERSION_FORMAT_COUNT}:COUNT: version file formats`,
+      formats: VERSION_FILES.join(', '),
     },
     {
       title: $localize`:@@features.05.title:Pre-release channels`,

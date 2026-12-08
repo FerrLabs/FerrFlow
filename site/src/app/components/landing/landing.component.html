@@ -1,10 +1,8 @@
 <section class="hero-section">
   <div class="container hero-grid">
     <div class="hero-left">
-      <h1 class="hero-title">
-        <span i18n="@@hero.h1">Release.</span>
-        <br />
-        <span class="hero-italic" i18n="@@hero.h2">Automatically.</span>
+      <h1 class="hero-title" i18n="@@hero.h1">
+        Version and release a monorepo from its commit history
       </h1>
       <p class="hero-sub" i18n="@@hero.sub">
         Conventional commits in, semantic versions out. FerrFlow reads your git history, bumps
@@ -54,9 +52,7 @@
 <section id="features" class="features-section" aria-labelledby="features-title">
   <div class="container">
     <div class="section-header">
-      <h2 id="features-title" class="section-title" i18n="@@features.title">
-        Everything you need to release.
-      </h2>
+      <h2 id="features-title" class="section-title" i18n="@@features.title">What FerrFlow does</h2>
       <a [href]="whyHref" class="text-link" i18n="@@features.compare"
         >Compare with semantic-release, release-please and Changesets</a
       >
@@ -81,7 +77,7 @@
 <section id="install" class="install-section" aria-labelledby="install-title">
   <div class="container">
     <div class="section-header">
-      <h2 id="install-title" class="section-title" i18n="@@install.title">Install in seconds.</h2>
+      <h2 id="install-title" class="section-title" i18n="@@install.title">Install</h2>
       <p class="section-sub" i18n="@@install.sub">
         Works on Linux, macOS, and Windows. Available as a GitHub Action and a GitLab CI template.
       </p>
@@ -91,7 +87,7 @@
       <li class="step">
         <span class="mono step-num" aria-hidden="true">1</span>
         <div class="step-body">
-          <h3 class="step-title" i18n="@@start.install.title">Install</h3>
+          <h3 class="step-title" i18n="@@start.install.title">Install the CLI</h3>
           <flr-install-switcher [actionMajor]="actionMajor" />
         </div>
       </li>

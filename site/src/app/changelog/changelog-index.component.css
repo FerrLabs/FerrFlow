@@ -1,20 +1,12 @@
 .cl-hero {
-  padding: 96px 0 48px;
-}
-.cl-title {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(56px, 11vw, 168px);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  margin: 0;
+  padding: 64px 0 48px;
 }
 .cl-intro {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) auto;
   gap: 64px;
   align-items: end;
-  margin-top: 48px;
+  margin-top: 24px;
 }
 .cl-sub {
   font-size: clamp(17px, 1.5vw, 21px);
@@ -89,7 +81,7 @@
 }
 .cl-entry-title {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(22px, 2.5vw, 30px);
   letter-spacing: -0.02em;
   line-height: 1.15;

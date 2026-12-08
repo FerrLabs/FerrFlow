@@ -8,16 +8,7 @@
   margin-bottom: 56px;
 }
 h1 {
-  font-size: clamp(40px, 5vw, 64px);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  margin: 0 0 20px;
-  font-weight: 700;
-}
-h1 em {
-  font-style: italic;
-  color: var(--accent-strong);
-  font-weight: 600;
+  margin-bottom: 20px;
 }
 a {
   color: var(--paper-ink);
@@ -66,7 +57,7 @@ code {
 h2 {
   font-size: 24px;
   letter-spacing: -0.015em;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 16px;
 }
 .perf-method ul,
