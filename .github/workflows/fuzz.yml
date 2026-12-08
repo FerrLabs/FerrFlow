@@ -33,7 +33,7 @@ jobs:
     if: github.event_name == 'pull_request' && needs.changes.outputs.cli == 'true'
     permissions:
       contents: read
-    uses: FerrLabs/.github/.github/workflows/reusable-fuzz-rust.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-fuzz-rust.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
     with:
       max-total-time: 45
       timeout-minutes: 20
@@ -43,7 +43,7 @@ jobs:
     if: github.event_name != 'pull_request'
     permissions:
       contents: read
-    uses: FerrLabs/.github/.github/workflows/reusable-fuzz-rust.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-fuzz-rust.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
     with:
       max-total-time: 600
       timeout-minutes: 60
@@ -54,7 +54,7 @@ jobs:
     if: github.event_name == 'pull_request' && needs.changes.outputs.api == 'true'
     permissions:
       contents: read
-    uses: FerrLabs/.github/.github/workflows/reusable-fuzz-rust.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-fuzz-rust.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
     with:
       working-directory: api
       max-total-time: 45
@@ -65,7 +65,7 @@ jobs:
     if: github.event_name != 'pull_request'
     permissions:
       contents: read
-    uses: FerrLabs/.github/.github/workflows/reusable-fuzz-rust.yml@9a6a6ce91b704fe2331bd0471c01ac1075d347c3 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-fuzz-rust.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
     with:
       working-directory: api
       max-total-time: 300
