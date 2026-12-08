@@ -2,6 +2,7 @@ import type { DocSection } from '@ferrlabs/ui-ng/docs';
 import {
   availableSlugs as slugsFor,
   docsDirectory as directoryFor,
+  isDocPage,
   navForVersion as navFor,
 } from './docs-slugs';
 
@@ -17,6 +18,12 @@ export const availableSlugs = (version: string, lang: string): ReadonlySet<strin
 
 export const docsDirectory = (version: string, lang: string, slug: string): string =>
   directoryFor(__DOC_SLUGS_BY_DIR__, version, lang, slug);
+
+export const isDocPath = (
+  version: string,
+  lang: string,
+  segments: Parameters<typeof isDocPage>[3],
+): boolean => isDocPage(__DOC_SLUGS_BY_DIR__, version, lang, segments);
 
 export const navForVersion = (
   nav: readonly DocSection[],

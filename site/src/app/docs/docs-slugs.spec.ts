@@ -1,6 +1,7 @@
 import { strict as assert } from 'node:assert';
+import { globSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { availableSlugs, docsDirectory, navForVersion } from './docs-slugs.ts';
+import { availableSlugs, docsDirectory, isDocPage, navForVersion } from './docs-slugs.ts';
 
 const SLUGS = {
   'docs-en': ['intro', 'config'],
@@ -60,6 +61,48 @@ describe('docsDirectory', () => {
   it('uses the current directories for the current version', () => {
     assert.equal(docsDirectory(SLUGS, 'current', 'fr', 'config'), 'docs-en');
     assert.equal(docsDirectory(SLUGS, 'current', 'fr', 'intro'), 'docs-fr');
+  });
+});
+
+describe('isDocPage', () => {
+  const slugs = { 'docs-en': ['intro', 'ci/runner'], 'docs-fr': ['intro'], 'docs-v3': ['intro'] };
+  const segments = (url: string) =>
+    url
+      .split('/')
+      .filter(Boolean)
+      .map((path) => ({ path }));
+
+  it('accepts a page, nested or not', () => {
+    assert.ok(isDocPage(slugs, 'current', 'en', segments('intro')));
+    assert.ok(isDocPage(slugs, 'current', 'en', segments('ci/runner')));
+  });
+
+  it('rejects unknown slugs, section directories and the docs root', () => {
+    for (const url of ['nope', 'ci', 'intro/nope', '']) {
+      assert.ok(!isDocPage(slugs, 'current', 'fr', segments(url)), url);
+    }
+  });
+
+  it('accepts an english-only page for french readers', () => {
+    assert.ok(isDocPage(slugs, 'current', 'fr', segments('ci/runner')));
+  });
+
+  it('rejects a page the requested version never shipped', () => {
+    assert.ok(!isDocPage(slugs, 'v3', 'fr', segments('ci/runner')));
+  });
+});
+
+describe('docs routes', () => {
+  const pages = new URL('../pages/', import.meta.url);
+  const routeFiles = globSync('**/docs/*.page.ts', { cwd: pages });
+
+  it('guard each version against the slugs of that same version', () => {
+    assert.ok(routeFiles.length > 1);
+    for (const file of routeFiles) {
+      const version = /^(v\d+)\//.exec(file)?.[1] ?? 'current';
+      const source = readFileSync(new URL(encodeURI(file), pages), 'utf8');
+      assert.ok(source.includes(`canMatch: [docPageExists('${version}')]`), file);
+    }
   });
 });
 

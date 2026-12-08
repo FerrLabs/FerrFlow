@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MarkdownComponent } from '@analogjs/content';
+import type { RouteMeta } from '@analogjs/router';
 import { injectDocContent } from '../../../docs/doc-content';
 import { DocsPageComponent } from '../../../docs/docs-page.component';
+import { docPageExists } from '../../../docs/docs-route';
+
+export const routeMeta: RouteMeta = { canMatch: [docPageExists('v4')] };
 
 @Component({
   selector: 'flr-docs-page-v4',
