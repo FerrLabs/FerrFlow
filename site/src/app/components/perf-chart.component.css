@@ -10,10 +10,14 @@
   --perf-grid: var(--paper-rule);
 
   display: block;
+  min-width: 0;
+  max-width: 100%;
   margin-bottom: 56px;
 }
 .perf-commands {
   display: block;
+  max-width: 100%;
+  overflow-x: auto;
   margin-bottom: 16px;
 }
 .perf-legend {
@@ -39,6 +43,8 @@
   margin: 0;
   position: relative;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 380px;
 }
 .perf-chart-note {

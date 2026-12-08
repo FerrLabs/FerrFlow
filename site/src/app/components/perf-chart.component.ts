@@ -28,6 +28,9 @@ export interface PerfChartConfig {
 }
 
 const OURS = 'ferrflow';
+const NARROW_GROUP_PX = 90;
+const NARROW_TOP_PADDING = 44;
+const WIDE_TOP_PADDING = 20;
 
 @Component({
   selector: 'flr-perf-chart',
@@ -41,7 +44,6 @@ export class PerfChartComponent {
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
 
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly platformId = inject(PLATFORM_ID);
   private chart: Chart | null = null;
 
@@ -67,7 +69,7 @@ export class PerfChartComponent {
   }
 
   private token(name: string): string {
-    return getComputedStyle(this.host.nativeElement).getPropertyValue(name).trim();
+    return getComputedStyle(this.canvas().nativeElement).getPropertyValue(name).trim();
   }
 
   private colorFor(tool: string): string {
@@ -130,6 +132,11 @@ export class PerfChartComponent {
     ]);
   }
 
+  private topPadding(width: number): number {
+    const groups = Math.max(this.config().fixtures.length, 1);
+    return (width - 48) / groups < NARROW_GROUP_PX ? NARROW_TOP_PADDING : WIDE_TOP_PADDING;
+  }
+
   private build(): void {
     const cfg = this.config();
     const labelColor = this.token('--perf-label');
@@ -150,11 +157,25 @@ export class PerfChartComponent {
         c.save();
         c.fillStyle = labelColor;
         c.font = `500 11px ${getComputedStyle(document.body).fontFamily}`;
-        c.textAlign = 'center';
+        const narrow = chart.scales['x'].width / values.length < NARROW_GROUP_PX;
+        c.textAlign = narrow ? 'left' : 'center';
         meta.data.forEach((bar, i) => {
           const v = values[i];
           if (v == null) return;
-          c.fillText(formatMs(v), bar.x, bar.y - 6);
+          if (!narrow) {
+            c.fillText(formatMs(v), bar.x, bar.y - 6);
+            return;
+          }
+          let top = bar.y;
+          chart.data.datasets.forEach((_, d) => {
+            const el = chart.getDatasetMeta(d).data[i];
+            if (el && el.y < top) top = el.y;
+          });
+          c.save();
+          c.translate(bar.x + 4, top - 6);
+          c.rotate(-Math.PI / 2);
+          c.fillText(formatMs(v), 0, 0);
+          c.restore();
         });
         c.restore();
       },
@@ -169,6 +190,15 @@ export class PerfChartComponent {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { top: this.topPadding(this.canvas().nativeElement.clientWidth) } },
+        onResize: (chart, size) => {
+          const top = this.topPadding(size.width);
+          const padding = chart.options.layout?.padding as { top: number } | undefined;
+          if (padding && padding.top !== top) {
+            padding.top = top;
+            chart.update('none');
+          }
+        },
         plugins: {
           legend: { display: false },
           tooltip: {
