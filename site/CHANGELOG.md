@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.23] - 2026-12-08
+
+### Bug Fixes
+
+- fix(deps): update ferrlabs npm packages (#1596)
+
 ## [2026.12.22] - 2026-12-08
 
 ### Bug Fixes
