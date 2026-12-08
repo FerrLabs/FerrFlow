@@ -33,6 +33,26 @@ ferrflow release [OPTIONS]
 6. Crée et pousse le tag git
 7. Crée une release GitHub/GitLab avec le changelog comme notes
 
+<div id="which-version-is-bumped-from"></div>
+
+### Version de départ de l'incrément
+
+Depuis FerrFlow **v3**, la base de chaque incrément est **le plus grand tag semver valide** du package (ex. `my-pkg@v2.4.1` ou `v2.4.1`), et non la valeur du fichier versionné.
+
+Le fichier versionné reste la cible d'écriture de référence, pour que les consommateurs en aval (`cargo publish`, builds Docker, etc.) voient toujours une version cohérente, mais il n'est plus la source de vérité du calcul. Cela évite deux familles d'échecs silencieux :
+
+- **Workflows de release en parallèle** : deux pull requests fusionnées coup sur coup lançaient deux jobs de release qui lisaient la même version dans le fichier. Les deux calculaient la même version suivante, et le second push entrait en collision ou était ignoré sans bruit. Désormais, le second workflow voit le tag tout juste poussé par le premier et calcule la bonne version à partir de celui-ci.
+- **Dérive entre fichier et tags** : un revert, un merge depuis une vieille branche ou une édition manuelle pouvaient laisser le fichier en retard sur les tags. Partir d'un fichier périmé produisait des tags déjà existants et la release était ignorée avec `tag X already exists, skipping`. Le tag l'emporte désormais ; le fichier ne l'emporte que lorsqu'il est réellement en avance (pré-incrément manuel).
+
+Ordre de résolution, par package :
+
+| Tag     | Fichier | Base utilisée                                     |
+| ------- | ------- | ------------------------------------------------- |
+| présent | présent | `max(tag, fichier)` au sens semver                |
+| présent | absent  | tag                                               |
+| absent  | présent | fichier                                           |
+| absent  | absent  | valeur d'amorçage de la stratégie de versionnage |
+
 ---
 
 ## `ferrflow shadow-release`
@@ -156,6 +176,20 @@ jobs:
         with:
           mode: publish
 ```
+
+---
+
+## `ferrflow rollback`
+
+Annuler une release qui a échoué en cours de route, à partir du checkpoint laissé par cette exécution.
+
+```bash
+ferrflow rollback              # affiche le plan, ne change rien
+ferrflow rollback --yes        # l'applique
+ferrflow rollback --yes api    # uniquement les packages nommés
+```
+
+La commande supprime les tags et les releases de la forge créés par l'exécution en échec et annule le commit de release avec un revert, qui n'est pas poussé. Un tag déplacé depuis est ignoré, et un package déjà publié sur un registre qui ne permet pas la dépublication (crates.io, npm, PyPI) est laissé tel quel. Le commit de release n'est annulé que si toute l'exécution est annulée sans aucun blocage.
 
 ---
 
@@ -437,6 +471,8 @@ Puis renseignez `"$schema": "./ferrflow.schema.json"` dans votre configuration. 
 Un fichier de package chargé via `include` a son propre schéma, servi à `ferrflow.com/schema/ferrflow-package.json`. Il accepte les mêmes clés qu'une entrée `package`, avec `path` facultatif. `ferrflow schema --package` écrit ce même schéma en local.
 
 ---
+
+<div id="global-flags"></div>
 
 ## Options globales
 

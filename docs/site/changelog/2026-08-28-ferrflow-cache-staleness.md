@@ -5,7 +5,7 @@ date: 2026-08-28T16:00:00Z
 product: ferrflow
 type: fix
 prLink: https://github.com/FerrLabs/FerrFlow/pull/963
-docsLink: https://ferrflow.com/docs/cli/check/
+docsLink: https://ferrflow.com/docs/reference/cli/#ferrflow-check
 ---
 
 `ferrflow check` caches its result for five minutes so repeated previews are instant. The cache key was built from the commit, the tag refs and the config file, which covers everything `check` reads from git. It does not cover everything `check` reads.

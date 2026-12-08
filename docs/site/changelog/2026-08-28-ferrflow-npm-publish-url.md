@@ -5,7 +5,7 @@ date: 2026-08-28T14:00:00Z
 product: ferrflow
 type: fix
 prLink: https://github.com/FerrLabs/FerrFlow/pull/961
-docsLink: https://ferrflow.com/docs/configuration/publishers/
+docsLink: https://ferrflow.com/docs/configuration/config-file/#publishers
 ---
 
 After publishing to npm, FerrFlow prints a link to the released version. It built that link from the package name in your FerrFlow config, not from the `name` field npm actually publishes under.

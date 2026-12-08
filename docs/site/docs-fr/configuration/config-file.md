@@ -186,9 +186,9 @@ Paramètres globaux qui s'appliquent à tous les packages.
 | `remote`                | string  | `"origin"`                                                                  | Remote git vers lequel pousser                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `branch`                | string  | auto-détecté                                                                | Branche vers laquelle pousser (détectée depuis le HEAD du remote)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `tagTemplate`           | string  | `"v{version}"` ou `"{name}@v{version}"`                                     | Modèle de nommage des tags. Utilise les placeholders `{version}` et `{name}`. Par défaut `v{version}` pour les repos mono-package et `{name}@v{version}` pour les monorepos.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `latestTag`             | string  | aucun                                                                       | Modèle d'un tag alias flottant qui pointe toujours vers la dernière version non-préversion du package, par exemple `"latest"` ou `"{name}@latest"`. Absent par défaut. Volontairement **non** dérivé de `tagTemplate` : l'alias est un nom, pas une version, donc un `tagTemplate` en `v{version}` donne `latest`, jamais `vlatest`. En monorepo le modèle doit contenir `{name}`, sinon chaque package écrase le même ref et le dernier publié gagne ; le seul package qui peut l'omettre est celui qui possède l'alias du dépôt, et c'est aussi le seul dont la release GitHub peut être marquée Latest (voir [Release Latest sur GitHub](/docs/configuration/monorepo#release-latest-sur-github)). Les préversions ne le déplacent jamais, pas plus qu'un hotfix sur une ligne plus ancienne : publier 1.2.4 après 2.0.0 le laisse sur 2.0.0, sauf avec `--force`.                                                                                                                                                                                                     |
+| `latestTag`             | string  | aucun                                                                       | Modèle d'un tag alias flottant qui pointe toujours vers la dernière version non-préversion du package, par exemple `"latest"` ou `"{name}@latest"`. Absent par défaut. Volontairement **non** dérivé de `tagTemplate` : l'alias est un nom, pas une version, donc un `tagTemplate` en `v{version}` donne `latest`, jamais `vlatest`. En monorepo le modèle doit contenir `{name}`, sinon chaque package écrase le même ref et le dernier publié gagne ; le seul package qui peut l'omettre est celui qui possède l'alias du dépôt, et c'est aussi le seul dont la release GitHub peut être marquée Latest (voir [Release Latest sur GitHub](/fr/docs/configuration/monorepo#release-latest-sur-github)). Les préversions ne le déplacent jamais, pas plus qu'un hotfix sur une ligne plus ancienne : publier 1.2.4 après 2.0.0 le laisse sur 2.0.0, sauf avec `--force`.                                                                                                                                                                                                     |
 | `versioning`            | string  | `"semver"`                                                                  | Stratégie de versionnage par défaut pour tous les packages                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `preMajor` | object | unset | Remappe le bump d'un projet `semver` tant que sa majeure vaut 0, voir [Règles de bump avant 1.0](#regles-de-bump-avant-10) |
+| `preMajor` | object | unset | Remappe le bump d'un projet `semver` tant que sa majeure vaut 0, voir [Règles de bump avant 1.0](#règles-de-bump-avant-10) |
 | `releaseCommitMode`     | string  | `"commit"`                                                                  | Gestion du commit de release : `"commit"`, `"pr"` ou `"none"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `releaseCommitScope`    | string  | `"grouped"`                                                                 | Dans un monorepo où plusieurs packages sont bumpés en même temps, créer un seul commit `"grouped"` ou un commit `"per-package"`. N'a d'effet que quand plusieurs packages bumpent.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `releaseCommitBody`     | string  | `"none"`                                                                    | Ce que contient le corps du commit de release, sous la ligne de sujet. `"none"` conserve le sujet sur une seule ligne. `"summary"` liste une ligne par package publié avec son nombre de commits. `"full"` intègre la section de changelog écrite pour chaque package. En scope `"grouped"`, chaque section est titrée `## <package> <version>`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -257,6 +257,39 @@ tag_template = &quot;{name}@v{version}&quot;
 </div></div>
 </div>
 
+<div id="floating-tags"></div>
+
+### Tags flottants
+
+Les tags flottants sont des alias de version qui pointent toujours vers la dernière release d'un niveau donné. C'est utile pour les GitHub Actions ou les images Docker, que l'on référence par `v1` plutôt que `v1.2.3`.
+
+<div class="ferr-tabs">
+  <div class="ferr-tab" data-label="JSON"><p class="ferr-tab__label">JSON</p><div class="ferr-tab__body"><pre><code class="language-json">{
+  &quot;workspace&quot;: {
+    &quot;floatingTags&quot;: [&quot;major&quot;]
+  }
+}
+</code></pre>
+</div></div>
+  <div class="ferr-tab" data-label="TOML"><p class="ferr-tab__label">TOML</p><div class="ferr-tab__body"><pre><code class="language-toml">[workspace]
+floating_tags = [&quot;major&quot;]
+</code></pre>
+</div></div>
+  <div class="ferr-tab" data-label="JSON5"><p class="ferr-tab__label">JSON5</p><div class="ferr-tab__body"><pre><code class="language-json5">{
+  workspace: {
+    floatingTags: [&quot;major&quot;],
+  },
+}
+</code></pre>
+</div></div>
+</div>
+
+À la release de `v1.2.3`, FerrFlow crée ou déplace un tag `v1` vers le même commit. Avec `["major", "minor"]`, les tags `v1` et `v1.2` sont tous deux maintenus.
+
+Un niveau ne s'applique que s'il est plus court que la version elle-même. En versionnage `sequential`, le tag de release est déjà `v4`, donc `"major"` ne crée rien, et une version `{year}.{seq}` comme `2026.3` reçoit un alias `2026` mais pas d'alias mineur. Un tag numérique n'est considéré comme flottant que si un tag de release plus long avec le même préfixe le prolonge (`v1` à côté de `v1.2.3`) : les tags de release séquentiels ou à deux composantes sont donc toujours lus comme des releases.
+
+Si un tag flottant devait reculer (par exemple un hotfix `v1.1.0` alors que `v1.2.0` existe déjà), FerrFlow bloque la release. Utilisez `--force` pour passer outre.
+
 ### Mode de commit de release
 
 Contrôle la façon dont FerrFlow gère le commit qui met à jour les fichiers de version et les changelogs.
@@ -296,6 +329,8 @@ En mode `"pr"`, FerrFlow maintient **une seule PR de release au long cours par b
 `autoMergeReleases` (par défaut `true`) active l'auto-merge sur cette PR ; il est réappliqué à chaque mise à jour et sans effet quand il est désactivé (la PR attend simplement un humain). Le mode PR est supporté sur GitHub et GitLab.
 
 FerrFlow n'écrase pas le travail que vous poussez sur la branche de release : si la branche porte un commit qu'il n'a pas créé (tout ce qui n'est pas un commit `chore(release):`, comme un correctif de revue que vous avez poussé), il avertit et laisse la branche et la PR intactes pour ce run.
+
+<div id="versioning-strategies"></div>
 
 ### Stratégies de versionnage
 
@@ -363,6 +398,8 @@ feat = &quot;patch&quot;
 </div>
 
 Depuis `0.5.0` : `feat!` donne `0.6.0`, `feat` et `fix` donnent `0.5.1`. C'est l'équivalent de `bump-minor-pre-major` et `bump-patch-for-minor-pre-major` de release-please. À partir de `1.0.0` le réglage n'a plus d'effet, et `ferrflow release --force-version 1.0.0` sort de 0.x. Il ne s'applique qu'à la stratégie `semver`, et un package peut le surcharger avec son propre `preMajor`. Non défini, les règles standard s'appliquent.
+
+<div id="pre-release-channels"></div>
 
 ### Canaux de pré-release
 
@@ -791,6 +828,300 @@ Dans cet exemple, le package `api` exécute `cargo test` pour `preBump` (surchar
 - **`--dry-run`** : les hooks sont affichés mais non exécutés.
 - **`--verbose`** : la sortie stdout/stderr des hooks est diffusée en direct. Sinon, la sortie n'est affichée qu'en cas d'échec.
 - Les fichiers modifiés par les hooks `postBump` ou `preCommit` sont automatiquement inclus dans le commit de release.
+
+## `publishers`
+
+Remplacement déclaratif du motif « script shell dans un hook `postPublish` ». Chaque entrée dit : « une fois la release GitHub créée, pousser ce package vers cette cible ». Disponible depuis la v5.4.
+
+Sept types intégrés couvrent les cibles de publication courantes :
+
+| `kind`                 | Ce qu'il fait                                                                                       | Idempotent grâce à                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `cargo`                | `cargo publish` vers crates.io ou un registre personnalisé                                          | la réponse « already uploaded » du registre               |
+| `npm`                  | `npm publish` vers npmjs.org, GitHub Packages ou un registre personnalisé                           | « cannot publish over the previously published versions » |
+| `docker`               | `docker buildx build --push` multi-architecture, avec Sigstore en option                            | `docker manifest inspect` sur chaque tag demandé          |
+| `helm`                 | `helm package` puis `helm push` vers un registre OCI                                                | `helm show chart` sur la nouvelle version                 |
+| `github-release-asset` | `gh release upload --clobber` d'un fichier annexe                                                   | renvoie toujours le fichier (sémantique clobber)          |
+| `pypi`                 | `python -m build` puis `twine upload` vers PyPI ou un index personnalisé                            | la réponse « file already exists » de l'index             |
+| `webhook`              | Notification `POST` générique avec interpolation de `{name}` / `{version}` / `{tag}` / `{env:NAME}` | aucune (les webhooks sont envoyés sans suivi)             |
+
+Tous les types respectent `--dry-run` (affiche le plan, ne fait rien) et le checkpoint de reprise après crash (une ré-exécution après un échec partiel reprend là où elle s'était arrêtée).
+
+### Registres
+
+Les identifiants sont déclarés une seule fois au niveau du workspace. Chaque publisher référence un registre par son nom ; FerrFlow vérifie que la variable d'environnement du token est exportée _avant_ d'appeler l'outil sous-jacent.
+
+<div class="ferr-tabs">
+  <div class="ferr-tab" data-label="JSON"><p class="ferr-tab__label">JSON</p><div class="ferr-tab__body"><pre><code class="language-json">{
+  &quot;workspace&quot;: {
+    &quot;registries&quot;: {
+      &quot;kellnr&quot;: {
+        &quot;url&quot;: &quot;https://kellnr.example.com&quot;,
+        &quot;tokenEnv&quot;: &quot;CARGO_REGISTRIES_KELLNR_TOKEN&quot;
+      },
+      &quot;gh-packages&quot;: {
+        &quot;url&quot;: &quot;https://npm.pkg.github.com&quot;,
+        &quot;tokenEnv&quot;: &quot;NODE_AUTH_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre>
+</div></div>
+  <div class="ferr-tab" data-label="TOML"><p class="ferr-tab__label">TOML</p><div class="ferr-tab__body"><pre><code class="language-toml">[workspace.registries.kellnr]
+url = &quot;https://kellnr.example.com&quot;
+token_env = &quot;CARGO_REGISTRIES_KELLNR_TOKEN&quot;
+
+[workspace.registries.gh-packages]
+url = &quot;https://npm.pkg.github.com&quot;
+token_env = &quot;NODE_AUTH_TOKEN&quot;
+</code></pre>
+
+</div></div>
+</div>
+
+La valeur du token ne figure jamais dans le fichier de configuration, seul le nom de la variable d'environnement y est. `ferrflow.json` peut donc être versionné sans risque.
+
+### Plusieurs registres par package
+
+`publishers` est une liste et chaque entrée s'exécute indépendamment : pour publier un package sur plusieurs registres, ajoutez une entrée par cible, chacune avec son `registry` (donc ses identifiants) et sa propre vérification d'idempotence.
+
+```json title="ferrflow.json"
+{
+  "package": [
+    {
+      "name": "mylib",
+      "path": "crates/mylib",
+      "versionedFiles": [{ "path": "Cargo.toml", "format": "toml" }],
+      "publishers": [
+        { "kind": "cargo" },
+        { "kind": "cargo", "registry": "kellnr" }
+      ]
+    }
+  ]
+}
+```
+
+Cette configuration publie `mylib` sur crates.io (public, token par défaut) **et** sur le registre privé `kellnr` (avec son propre `tokenEnv`). Le même principe vaut pour tous les types : `npm` vers npmjs et GitHub Packages, `helm` vers deux registres OCI, `docker` vers deux cibles `image` (un `docker login` par hôte).
+
+### Publisher Cargo
+
+```json title="ferrflow.json"
+{
+  "package": [
+    {
+      "name": "ferrlabs-auth",
+      "path": "crates/auth",
+      "versionedFiles": [{ "path": "Cargo.toml", "format": "toml" }],
+      "publishers": [{ "kind": "cargo", "registry": "kellnr" }]
+    }
+  ]
+}
+```
+
+Omettez `registry` pour publier sur crates.io. `allowDirty: true` ajoute `--allow-dirty` (comme l'option de `cargo publish`). `noVerify: true` ajoute `--no-verify` : activez-le pour les releases groupées de plusieurs crates, afin que les crates interdépendantes n'échouent pas pendant la propagation de l'index du registre.
+
+### Publisher npm
+
+```json title="ferrflow.json"
+{
+  "package": [
+    {
+      "name": "@ferrlabs/ui-react",
+      "path": "packages/react",
+      "publishers": [
+        {
+          "kind": "npm",
+          "registry": "gh-packages",
+          "tag": "next",
+          "access": "public"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Omettez `registry` pour publier sur npmjs.org. `tag` vaut `"latest"` par défaut. Un `.npmrc` limité au scope est écrit dans le dossier du package le temps de la publication puis supprimé : le `.npmrc` de votre projet n'est jamais modifié.
+
+### Publisher Docker
+
+```json title="ferrflow.json"
+{
+  "package": [
+    {
+      "name": "ferrlabs-auth-api",
+      "path": "crates/auth-api",
+      "publishers": [
+        {
+          "kind": "docker",
+          "image": "ghcr.io/ferrlabs/auth-api",
+          "tags": ["{version}", "{major}", "{minor}", "latest"],
+          "platforms": ["linux/amd64", "linux/arm64"],
+          "sign": "sigstore"
+        }
+      ]
+    }
+  ]
+}
+```
+
+`{version}`, `{major}` et `{minor}` sont remplacés à partir de la version publiée. `sign: "sigstore"` exécute `cosign sign --yes <image>@<digest>` sur le manifeste produit après le push. L'authentification suppose que `docker login` a déjà été exécuté (FerrFlow ne gère pas les identifiants Docker, pour ne pas entrer en conflit avec le reste de la CI).
+
+### Publisher Helm
+
+```json title="ferrflow.json"
+{
+  "package": [
+    {
+      "name": "ferrvault-operator",
+      "path": "operator",
+      "publishers": [
+        {
+          "kind": "helm",
+          "chart": "chart",
+          "registry": "oci://ghcr.io/ferrlabs/charts"
+        }
+      ]
+    }
+  ]
+}
+```
+
+`chart` est le dossier contenant `Chart.yaml`, relatif au chemin du package. L'authentification suppose que `helm registry login` a été fait dans la CI.
+
+### Publisher PyPI
+
+```json title="ferrflow.json"
+{
+  "package": [
+    {
+      "name": "ferrlabs-sdk",
+      "path": "sdk",
+      "publishers": [{ "kind": "pypi" }]
+    }
+  ]
+}
+```
+
+Exécute `python -m build` dans le dossier du package, puis `twine upload dist/*`. Mettez `build` à `false` quand les distributions sont produites plus tôt dans le pipeline. Omettez `registry` pour publier sur pypi.org.
+
+#### Trusted publishing
+
+```json title="ferrflow.json"
+{
+  "publishers": [{ "kind": "pypi", "trustedPublishing": true }]
+}
+```
+
+Obtient de PyPI un token d'envoi de courte durée au lieu de lire un token stocké : aucun secret PyPI ne vit dans le dépôt. Le job doit accorder la permission OIDC, et le dépôt et le workflow doivent être enregistrés comme trusted publisher du projet :
+
+```yaml title=".github/workflows/release.yml"
+permissions:
+  contents: write
+  id-token: write
+```
+
+L'URL de l'endpoint de token est déduite de l'URL du registre, et l'audience OIDC est lue sur l'index (`/_/oidc/audience`) : TestPyPI et un index Warehouse privé fonctionnent sans changement. Si cette lecture échoue, pypi.org retombe sur l'audience `pypi` ; tout autre index est signalé comme ne prenant pas en charge le trusted publishing. Une URL de registre sans https est refusée : l'échange ne doit pas se faire en clair.
+
+`trustedPublishing` et le `tokenEnv` d'un registre s'excluent mutuellement. Définir les deux est une erreur de configuration, signalée avant toute publication, plutôt qu'un choix silencieux entre deux identifiants.
+
+### Fichier joint à la release GitHub
+
+```json title="ferrflow.json"
+{
+  "publishers": [
+    { "kind": "github-release-asset", "path": "sbom.cdx.json" },
+    {
+      "kind": "github-release-asset",
+      "path": "ferrflow-linux-x64.tar.gz.bundle",
+      "displayName": "linux-x64.bundle"
+    }
+  ]
+}
+```
+
+Un nouvel envoi utilise `--clobber` : une reprise remplace le fichier précédent au lieu d'échouer. `GITHUB_TOKEN` est lu dans l'environnement, comme pour `gh release upload`.
+
+### Webhook
+
+```json title="ferrflow.json"
+{
+  "publishers": [
+    {
+      "kind": "webhook",
+      "url": "https://hooks.slack.com/services/...",
+      "body": { "text": "Released {name}@{version} :rocket:" },
+      "headers": { "Authorization": "Bearer {env:SLACK_TOKEN}" }
+    }
+  ]
+}
+```
+
+`{name}`, `{version}`, `{tag}` et `{env:NAME}` sont interpolés dans l'URL, le corps et les valeurs des en-têtes. Un `{env:NAME}` absent est une erreur (un webhook dont le token bearer n'est pas défini ne doit PAS partir de façon anonyme).
+
+### Options supplémentaires (`args`)
+
+Chaque publisher qui lance une commande (`cargo`, `npm`, `docker`, `helm`, `github-release-asset`) accepte un tableau `args`. Les chaînes sont ajoutées telles quelles à l'appel de l'outil, ce qui permet de passer des options que FerrFlow ne modélise pas sans attendre un nouveau champ.
+
+```json title="ferrflow.json"
+{
+  "publishers": [
+    { "kind": "cargo", "registry": "kellnr", "args": ["--locked"] },
+    { "kind": "npm", "args": ["--provenance"] },
+    {
+      "kind": "docker",
+      "image": "ghcr.io/ferrlabs/api",
+      "args": ["--build-arg", "PROFILE=release"]
+    }
+  ]
+}
+```
+
+Pour le publisher docker, les `args` sont insérés avant l'argument de contexte de build (buildx refuse les options placées après le contexte). Le publisher `webhook` n'a pas d'`args`, puisqu'il ne lance aucune commande.
+
+### Publier dans un job séparé (`deferPublish`)
+
+Par défaut, les publishers s'exécutent à la fin de `ferrflow release`. Cela convient quand le job de release dispose déjà de tout ce qu'il leur faut, mais les publishers `docker`, `helm` et `npm` ont besoin d'une toolchain de build (buildx, helm, un `dist/` compilé) qu'un job de release minimal n'a souvent pas.
+
+Avec `workspace.deferPublish: true`, `ferrflow release` **ignore** les publishers ; une exécution séparée de [`ferrflow publish`](/fr/docs/reference/cli/#ferrflow-publish) les lance. Vous gardez **un seul** fichier de configuration :
+
+```json title="ferrflow.json"
+{
+  "workspace": { "deferPublish": true },
+  "package": [
+    {
+      "name": "my-operator",
+      "path": ".",
+      "versionedFiles": [{ "path": "go.mod", "format": "gomod" }],
+      "publishers": [
+        {
+          "kind": "docker",
+          "image": "ghcr.io/acme/my-operator",
+          "tags": ["{version}", "latest"]
+        },
+        {
+          "kind": "helm",
+          "chart": "charts/my-operator",
+          "registry": "oci://ghcr.io/acme/charts"
+        }
+      ]
+    }
+  ]
+}
+```
+
+`release` versionne et tague comme d'habitude ; un job déclenché par le tag, qui installe la toolchain, exécute `ferrflow publish` (qui lance toujours les publishers, sans tenir compte de `deferPublish`). Voir la référence de [`ferrflow publish`](/fr/docs/reference/cli/#ferrflow-publish) pour le workflow correspondant.
+
+### Migrer depuis les hooks postPublish
+
+Le bloc `publishers` s'ajoute à l'existant : vos hooks `postPublish` continuent de fonctionner. Ordre recommandé :
+
+1. Ajoutez un bloc `publishers` à côté de votre hook, avec `--dry-run` activé dans la CI pour prévisualiser ce qui serait publié.
+2. Une fois que la sortie du dry run correspond à ce que fait votre hook, passez la CI à un vrai `ferrflow release` et vérifiez la publication.
+3. Supprimez le hook `postPublish`.
+
+Grâce au checkpoint de reprise après crash (voir les [déclencheurs de pipeline](/fr/docs/ci/pipeline-triggers#crash-resume)), une publication partiellement échouée peut être relancée sans risque : les publishers déjà réussis s'ignorent au second passage.
 
 ## Exemples complets
 

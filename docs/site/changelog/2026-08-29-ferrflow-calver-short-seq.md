@@ -5,7 +5,7 @@ date: 2026-08-29T10:00:00Z
 product: ferrflow
 type: new
 prLink: https://github.com/FerrLabs/FerrFlow/pull/967
-docsLink: https://ferrflow.com/docs/configuration/versioning-strategies/
+docsLink: https://ferrflow.com/docs/configuration/config-file/#versioning-strategies
 ---
 
 A version made only of a date can be produced once a day, by definition. Under `calver-short`, the second release of the day recomputes the same `YY.M.D`, the version does not move, and FerrFlow declines to publish. That part is inherent to the scheme rather than a defect.

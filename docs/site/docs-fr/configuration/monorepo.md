@@ -224,6 +224,8 @@ cycle detected: api → web → api
 
 La vérification s'exécute avant toute écriture de version : une configuration cyclique ne produit jamais de release partielle. Cassez la boucle en supprimant l'une des arêtes `dependsOn`. Sinon, le graphe est publié dépendances d'abord : un package est toujours publié après les packages dont il dépend.
 
+<div id="linked-and-fixed-version-groups"></div>
+
 ## Groupes de versions liées et fixes
 
 Parfois, plusieurs packages doivent partager le même numéro de version, pas seulement propager un bump. `linked` et `fixed` listent des groupes de packages qui évoluent ensemble :

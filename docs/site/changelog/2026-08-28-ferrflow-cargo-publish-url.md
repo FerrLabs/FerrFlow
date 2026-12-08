@@ -5,7 +5,7 @@ date: 2026-08-28T15:00:00Z
 product: ferrflow
 type: fix
 prLink: https://github.com/FerrLabs/FerrFlow/pull/962
-docsLink: https://ferrflow.com/docs/configuration/publishers/
+docsLink: https://ferrflow.com/docs/configuration/config-file/#publishers
 ---
 
 After publishing to a registry, FerrFlow prints a link to the released version. For cargo it built that link from the package name in your FerrFlow config, not from `[package].name` in the manifest cargo actually publishes under.
