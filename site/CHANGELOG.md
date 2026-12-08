@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.22] - 2026-12-08
+
+### Bug Fixes
+
+- fix(site): show the not-found page for unknown docs slugs (#1592)
+
 ## [2026.12.21] - 2026-12-08
 
 ### Bug Fixes
