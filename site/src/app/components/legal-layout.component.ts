@@ -60,7 +60,7 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
     }
     .legal-title {
       font-family: var(--font-display);
-      font-weight: 700;
+      font-weight: 600;
       line-height: 0.96;
       letter-spacing: -0.025em;
       color: var(--paper-ink);

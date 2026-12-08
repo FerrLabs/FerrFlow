@@ -1,0 +1,15 @@
+<flr-site-shell [title]="title" [description]="description">
+  <main class="why-main">
+    <header class="why-header">
+      <h1 class="page-title">{{ heading }}</h1>
+      <p class="why-lead">{{ lead }}</p>
+    </header>
+    <flr-comparison-table
+      [columns]="columns"
+      [groups]="groups"
+      [yesLabel]="yesLabel"
+      [noLabel]="noLabel"
+      [partialLabel]="partialLabel"
+    />
+  </main>
+</flr-site-shell>

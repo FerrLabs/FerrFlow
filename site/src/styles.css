@@ -3,6 +3,7 @@
    doubles in size. */
 @import '@ferrlabs/ui-foundation/styles/global.css';
 @import '@ferrlabs/ui-ng/docs/styles.css';
+@import '@fontsource/fraunces/600.css';
 
 @theme static {
   --font-sans: 'Fraunces', Georgia, ui-serif, serif;
@@ -135,15 +136,19 @@ samp {
   font-feature-settings: normal;
 }
 
-.italic {
-  font-style: italic;
-  font-weight: 400;
-}
-
 h1,
 h2,
 h3 {
   text-wrap: pretty;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0;
 }
 
 .ferr-prose table {
@@ -165,7 +170,7 @@ h3 {
 .legal-prose h2 {
   font-family: var(--font-display);
   font-size: 26px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--paper-ink);
   letter-spacing: -0.02em;
   margin: 48px 0 16px;

@@ -34,7 +34,7 @@ import { resolveLocale, SiteShellComponent, withLocaleBase } from '@ferrlabs/ui-
     }
     h1 {
       font-size: clamp(32px, 5vw, 48px);
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.025em;
       color: var(--paper-ink);
       margin: 0 0 16px;

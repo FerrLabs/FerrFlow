@@ -44,7 +44,7 @@ version = &quot;1.2.3&quot;   # ← updated
 </div></div>
   <div class="ferr-tab" data-label="Helm"><p class="ferr-tab__label">Helm</p><div class="ferr-tab__body"><p>Used by Kubernetes Helm charts (<code>Chart.yaml</code>).</p>
 <p>FerrFlow updates the <code>version</code> field and, when present, keeps <code>appVersion</code> in sync.</p>
-<p>The newer <code>chartyaml</code> alias is functionally equivalent: use whichever reads more naturally in your config.</p>
+<p>The <code>chartyaml</code> format updates only <code>version</code> and leaves <code>appVersion</code> untouched: use it when the two are versioned separately.</p>
 <pre><code class="language-yaml">apiVersion: v2
 name: my-app
 version: 1.2.3        # ← updated

@@ -1,7 +1,7 @@
 {
   "name": "FerrFlow",
   "short_name": "FerrFlow",
-  "description": "FerrFlow — open-source CLI for universal semantic versioning across 14+ file formats, monorepos, and CI.",
+  "description": "FerrFlow: open-source CLI for universal semantic versioning across 16 version file formats, monorepos, and CI.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fdf8f4",

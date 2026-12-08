@@ -24,7 +24,12 @@ while IFS= read -r file; do
     api/*)
       api=true
       ;;
-    src/* | schema/* | ferrflow-wasm/* | Cargo.toml | Cargo.lock | rust-toolchain.toml | .cargo/*)
+    schema/*)
+      cli=true
+      api=true
+      site=true
+      ;;
+    src/* | ferrflow-wasm/* | Cargo.toml | Cargo.lock | rust-toolchain.toml | .cargo/*)
       cli=true
       api=true
       ;;

@@ -14,10 +14,10 @@
 }
 .post__title {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   margin: 0 0 16px;
   color: var(--paper-ink);
   overflow-wrap: break-word;
