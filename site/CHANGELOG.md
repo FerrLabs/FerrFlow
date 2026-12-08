@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.25] - 2026-12-08
+
+### Bug Fixes
+
+- fix(site): drop copy button border and background (#1595)
+
 ## [2026.12.24] - 2026-12-08
 
 ### Bug Fixes
