@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.21] - 2026-12-08
+
+### Bug Fixes
+
+- fix(site): fill untranslated docs pages and repair French and broken links (#1585)
+- fix(site): keep French pages translated after hydration (#1584)
+
 ## [2026.12.19] - 2026-12-06
 
 ### Bug Fixes
