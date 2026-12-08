@@ -56,8 +56,12 @@ pnpm dev
 pnpm ci:local
 ```
 
-`pnpm ci:local` runs the typecheck, the production build and the i18n check. The build copies
-`docs/site/` into `site/src/content/` first, so there is nothing to fetch.
+`pnpm ci:local` runs the typecheck, the tests, the production build, the i18n check and
+`pnpm check:build`. The build copies `docs/site/` into `site/src/content/` first, so there is
+nothing to fetch.
+
+`pnpm check:build` checks the built site in Chromium. `ci:local` installs it; before running
+`check:build` on its own, run `pnpm exec playwright install chromium` once.
 
 ### Fuzzing
 
