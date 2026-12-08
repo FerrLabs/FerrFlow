@@ -1,13 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { injectContent, MarkdownComponent } from '@analogjs/content';
-import { injectLocale } from '@analogjs/router/tokens';
+import { MarkdownComponent } from '@analogjs/content';
+import { injectDocContent } from '../../docs/doc-content';
 import { DocsPageComponent } from '../../docs/docs-page.component';
-
-interface DocAttributes {
-  readonly title: string;
-  readonly description: string;
-}
 
 @Component({
   selector: 'flr-docs-route',
@@ -26,9 +20,5 @@ interface DocAttributes {
   `,
 })
 export default class DocsPage {
-  private readonly subdirectory = injectLocale() === 'fr' ? 'docs-fr' : 'docs-en';
-
-  protected readonly post = toSignal(
-    injectContent<DocAttributes>({ param: 'slug', subdirectory: this.subdirectory }),
-  );
+  protected readonly post = injectDocContent('current');
 }

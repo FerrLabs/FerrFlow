@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, LOCALE_ID } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, LOCALE_ID } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { injectContent, MarkdownComponent } from '@analogjs/content';
 import { SiteShellComponent, resolveLocale, withLocaleBase } from '@ferrlabs/ui-ng';
+import { localizeHref, localizeLinks } from '../i18n/locales';
 import { ChangelogAttributes, changelogTypeLabels } from './changelog.types';
 import { stripInlineCode } from './inline-code';
 import { InlineCodeComponent } from './inline-code.component';
@@ -22,6 +23,16 @@ export class ChangelogPostComponent {
   protected readonly post = toSignal(
     injectContent<ChangelogAttributes>({ param: 'slug', subdirectory: 'changelog' }),
   );
+
+  protected readonly content = computed(() => {
+    const content = this.post()?.content ?? '';
+    return typeof content === 'string' ? localizeLinks(content, this.locale) : content;
+  });
+
+  protected readonly docsHref = computed(() => {
+    const docsLink = this.post()?.attributes.docsLink;
+    return docsLink ? localizeHref(docsLink, this.locale) : undefined;
+  });
 
   protected readonly backHref = withLocaleBase(this.locale, '/changelog/');
 

@@ -7,6 +7,7 @@ import {
   countPages,
   dropSlugOverride,
   keepPreBlocksWhole,
+  repairVerifyingLinks,
   slashInternalLinks,
 } from './docs-transforms.mjs';
 
@@ -95,6 +96,20 @@ describe('dropSlugOverride', () => {
     await write('plain.md', 'no frontmatter\nslug: x\n');
     await write('noslug.md', '---\ntitle: T\n---\nbody\n');
     assert.equal(dropSlugOverride(dir), 0);
+  });
+});
+
+describe('repairVerifyingLinks', () => {
+  it('points unversioned verifying links at the page of the snapshot, per locale', async () => {
+    const file = await write(
+      'sub/api.md',
+      '[a](/verifying-releases/) [b](/fr/verifying-releases/#keys) [c](/docs/verifying-releases/)',
+    );
+    assert.equal(repairVerifyingLinks(dir, 'v5'), 2);
+    assert.equal(
+      await readFile(file, 'utf8'),
+      '[a](/v5/docs/verifying-releases/) [b](/fr/v5/docs/verifying-releases/#keys) [c](/docs/verifying-releases/)',
+    );
   });
 });
 

@@ -1,12 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { injectContent, MarkdownComponent } from '@analogjs/content';
+import { MarkdownComponent } from '@analogjs/content';
+import { injectDocContent } from '../../../docs/doc-content';
 import { DocsPageComponent } from '../../../docs/docs-page.component';
-
-interface DocAttributes {
-  readonly title: string;
-  readonly description: string;
-}
 
 @Component({
   selector: 'flr-docs-page-en-v3',
@@ -26,7 +21,5 @@ interface DocAttributes {
   `,
 })
 export default class DocsPageEnV3 {
-  protected readonly post = toSignal(
-    injectContent<DocAttributes>({ param: 'slug', subdirectory: 'docs-v3' }),
-  );
+  protected readonly post = injectDocContent('v3');
 }

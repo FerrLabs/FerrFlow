@@ -14,6 +14,7 @@ import {
   countPages,
   dropSlugOverride,
   keepPreBlocksWhole,
+  repairVerifyingLinks,
   slashInternalLinks,
 } from './docs-transforms.mjs';
 
@@ -76,6 +77,12 @@ try {
     0,
   );
   console.log(`[docs] added the trailing slash to ${slashed} internal links`);
+
+  const repaired = versions.reduce((total, name) => {
+    const version = /-(v\d+)$/.exec(name)?.[1];
+    return version ? total + repairVerifyingLinks(join(contentDir, name), version) : total;
+  }, 0);
+  console.log(`[docs] repaired ${repaired} verifying-releases links in frozen versions`);
 
   const unslugged = versions.reduce(
     (total, name) => total + dropSlugOverride(join(contentDir, name)),

@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { describe, it } from 'node:test';
-import { availableSlugs, navForVersion } from './docs-slugs.ts';
+import { availableSlugs, docsDirectory, navForVersion } from './docs-slugs.ts';
 
 const SLUGS = {
   'docs-en': ['intro', 'config'],
@@ -20,8 +20,8 @@ describe('availableSlugs', () => {
     assert.deepEqual([...availableSlugs(SLUGS, 'current', 'en')], ['intro', 'config']);
   });
 
-  it('prefers the locale directory and falls back to english for current', () => {
-    assert.deepEqual([...availableSlugs(SLUGS, 'current', 'fr')], ['intro']);
+  it('adds the untranslated english pages to the french ones', () => {
+    assert.deepEqual([...availableSlugs(SLUGS, 'current', 'fr')], ['intro', 'config']);
     assert.deepEqual([...availableSlugs({ 'docs-en': ['x'] }, 'current', 'fr')], ['x']);
   });
 
@@ -39,6 +39,27 @@ describe('availableSlugs', () => {
       ['a'],
     );
     assert.equal(availableSlugs(SLUGS, 'v9', 'en').size, 0);
+  });
+});
+
+describe('docsDirectory', () => {
+  const slugs = { 'docs-fr-v4': ['intro'], 'docs-v4': ['intro', 'hosting'] };
+
+  it('serves the translation when it has the page', () => {
+    assert.equal(docsDirectory(slugs, 'v4', 'fr', 'intro'), 'docs-fr-v4');
+  });
+
+  it('falls back to english for a page the translation lacks', () => {
+    assert.equal(docsDirectory(slugs, 'v4', 'fr', 'hosting'), 'docs-v4');
+  });
+
+  it('never serves a translation to english readers', () => {
+    assert.equal(docsDirectory(slugs, 'v4', 'en', 'intro'), 'docs-v4');
+  });
+
+  it('uses the current directories for the current version', () => {
+    assert.equal(docsDirectory(SLUGS, 'current', 'fr', 'config'), 'docs-en');
+    assert.equal(docsDirectory(SLUGS, 'current', 'fr', 'intro'), 'docs-fr');
   });
 });
 

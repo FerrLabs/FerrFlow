@@ -37,6 +37,32 @@ export function slashInternalLinks(dir) {
   }, 0);
 }
 
+const UNVERSIONED_VERIFYING_LINK = /\]\((\/fr)?\/verifying-releases\/(#[^)]*)?\)/g;
+
+export function repairVerifyingLinks(dir, version) {
+  return readdirSync(dir, { withFileTypes: true }).reduce((total, entry) => {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      return total + repairVerifyingLinks(full, version);
+    }
+    if (!entry.name.endsWith('.md')) {
+      return total;
+    }
+    let count = 0;
+    const markdown = readFileSync(full, 'utf8').replace(
+      UNVERSIONED_VERIFYING_LINK,
+      (_, locale = '', anchor = '') => {
+        count += 1;
+        return `](${locale}/${version}/docs/verifying-releases/${anchor})`;
+      },
+    );
+    if (count > 0) {
+      writeFileSync(full, markdown);
+    }
+    return total + count;
+  }, 0);
+}
+
 export function keepPreBlocksWhole(dir) {
   return readdirSync(dir, { withFileTypes: true }).reduce((total, entry) => {
     const full = join(dir, entry.name);
