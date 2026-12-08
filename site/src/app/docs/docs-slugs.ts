@@ -27,6 +27,16 @@ export function availableSlugs(
   return new Set(contentDirs(version, lang).flatMap((dir) => slugsByDir[dir] ?? []));
 }
 
+export function isDocPage(
+  slugsByDir: SlugsByDir,
+  version: string,
+  lang: string,
+  segments: readonly { readonly path: string }[],
+): boolean {
+  const slug = segments.map((segment) => segment.path).join('/');
+  return availableSlugs(slugsByDir, version, lang).has(slug);
+}
+
 /**
  * Drops nav entries with no page in this version, and sections left empty by
  * that. Archived versions are frozen snapshots, so they legitimately lack

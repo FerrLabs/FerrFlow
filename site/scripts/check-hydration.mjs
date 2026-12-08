@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -7,6 +8,9 @@ import { hydrationFailures, isLocalizedRoute, isLocalizeWarning } from './hydrat
 import { prerenderedPaths } from './sitemap.mjs';
 
 const WORKERS = 6;
+const NOT_FOUND_PAGE = '/fr/404/';
+const UNKNOWN_DOCS = ['/fr/docs/nope-xyz/', '/fr/v4/docs/nope-xyz/'];
+const KNOWN_DOCS_PAGE = '/fr/docs/introduction/';
 const siteRoot = fileURLToPath(new URL('..', import.meta.url));
 const outDir = join(siteRoot, 'dist/analog/public');
 
@@ -19,6 +23,8 @@ const snapshot = () => ({
   title: document.title,
   h1: [...document.querySelectorAll('h1')].map((heading) => heading.textContent.trim()),
 });
+
+const notFoundBody = readFileSync(join(outDir, NOT_FOUND_PAGE, 'index.html'), 'utf8');
 
 const server = await preview({
   configFile: false,
@@ -37,22 +43,35 @@ async function newContext(options) {
     (url) => url.origin !== origin,
     (route) => route.abort(),
   );
+  await context.route(
+    (url) => url.origin === origin && UNKNOWN_DOCS.includes(url.pathname),
+    (route) => route.fulfill({ status: 404, contentType: 'text/html', body: notFoundBody }),
+  );
   return context;
+}
+
+function collectErrors(page) {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+  page.on('console', (message) => {
+    if (isLocalizeWarning(message.text())) errors.push(`console: ${message.text()}`);
+  });
+  return errors;
+}
+
+async function openHydrated(page, path) {
+  await page.goto(origin + path, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('[ngh]'));
 }
 
 async function checkRoute(path, staticContext, liveContext) {
   const staticPage = await staticContext.newPage();
   const livePage = await liveContext.newPage();
-  const errors = [];
-  livePage.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
-  livePage.on('console', (message) => {
-    if (isLocalizeWarning(message.text())) errors.push(`console: ${message.text()}`);
-  });
+  const errors = collectErrors(livePage);
   try {
     await staticPage.goto(origin + path);
     const prerendered = await staticPage.evaluate(snapshot);
-    await livePage.goto(origin + path, { waitUntil: 'networkidle' });
-    await livePage.waitForFunction(() => !document.querySelector('[ngh]'));
+    await openHydrated(livePage, path);
     const hydrated = await livePage.evaluate(snapshot);
     return hydrationFailures({ prerendered, hydrated, errors });
   } catch (error) {
@@ -62,8 +81,33 @@ async function checkRoute(path, staticContext, liveContext) {
   }
 }
 
-const queue = [...routes];
+async function checkClientNavigation(path, staticContext, liveContext) {
+  const staticPage = await staticContext.newPage();
+  const livePage = await liveContext.newPage();
+  const errors = collectErrors(livePage);
+  try {
+    await staticPage.goto(origin + NOT_FOUND_PAGE);
+    const prerendered = await staticPage.evaluate(snapshot);
+    await openHydrated(livePage, KNOWN_DOCS_PAGE);
+    const knownTitle = await livePage.title();
+    await livePage.evaluate((target) => {
+      history.pushState(null, '', target);
+      dispatchEvent(new PopStateEvent('popstate'));
+    }, path);
+    await livePage.waitForFunction((title) => document.title !== title, knownTitle);
+    await livePage.waitForLoadState('networkidle');
+    const hydrated = await livePage.evaluate(snapshot);
+    return hydrationFailures({ prerendered, hydrated, errors });
+  } catch (error) {
+    return [...errors, error.message];
+  } finally {
+    await Promise.all([staticPage.close(), livePage.close()]);
+  }
+}
+
+const queue = [...routes, ...UNKNOWN_DOCS];
 const failures = [];
+const checks = routes.length + UNKNOWN_DOCS.length * 2;
 
 async function worker() {
   const staticContext = await newContext({ javaScriptEnabled: false });
@@ -74,8 +118,18 @@ async function worker() {
   }
 }
 
+async function checkClientNavigations() {
+  const staticContext = await newContext({ javaScriptEnabled: false });
+  const liveContext = await newContext();
+  for (const path of UNKNOWN_DOCS) {
+    const found = await checkClientNavigation(path, staticContext, liveContext);
+    if (found.length) failures.push({ path: `${KNOWN_DOCS_PAGE} -> ${path}`, found });
+  }
+}
+
 try {
   await Promise.all(Array.from({ length: WORKERS }, worker));
+  await checkClientNavigations();
 } finally {
   await browser.close();
   await server.close();
@@ -86,7 +140,7 @@ if (failures.length) {
     console.error(`  x ${path}`);
     for (const failure of found) console.error(`      ${failure}`);
   }
-  console.error(`[hydration] FAIL: ${failures.length} of ${routes.length} localized page(s)`);
+  console.error(`[hydration] FAIL: ${failures.length} of ${checks} localized check(s)`);
   process.exit(1);
 }
-console.log(`[hydration] OK: ${routes.length} localized page(s)`);
+console.log(`[hydration] OK: ${checks} localized check(s)`);
