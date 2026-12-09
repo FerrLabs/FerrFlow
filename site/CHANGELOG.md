@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.34] - 2026-12-09
+
+### Bug Fixes
+
+- fix(site): one h1 and one main per page (#1608)
+- fix(site): hydrate i18n blocks instead of rebuilding them (#1611)
+
 ## [2026.12.33] - 2026-12-09
 
 ### Bug Fixes
