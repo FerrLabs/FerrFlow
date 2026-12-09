@@ -30,3 +30,10 @@ test('the localize warning of the router is recognised', () => {
   assert.ok(isLocalizeWarning('[@analogjs/router] Unable to import @angular/localize.'));
   assert.ok(!isLocalizeWarning('Failed to load resource: net::ERR_FAILED'));
 });
+
+test('a heading removed during hydration fails even when the final page matches', () => {
+  assert.deepEqual(
+    hydrationFailures({ prerendered: french, hydrated: french, errors: [], headingRemoved: true }),
+    ['h1 was removed from the page during hydration'],
+  );
+});
