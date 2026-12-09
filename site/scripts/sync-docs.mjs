@@ -11,6 +11,7 @@ import {
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  addTitleHeadings,
   countPages,
   dropSlugOverride,
   keepPreBlocksWhole,
@@ -97,6 +98,12 @@ try {
     0,
   );
   console.log(`[docs] kept ${unbroken} raw <pre> blocks whole across blank lines`);
+
+  const titled = versions.reduce(
+    (total, name) => total + addTitleHeadings(join(contentDir, name)),
+    0,
+  );
+  console.log(`[docs] added the title heading to ${titled} pages`);
 
   // The benchmark numbers and the JSON schema ship in the same package as the
   // pages, so one dependency bump moves all three together. Before this they

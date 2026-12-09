@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import {
+  addTitleHeadings,
   countPages,
   dropSlugOverride,
   keepPreBlocksWhole,
@@ -119,5 +120,26 @@ describe('countPages', () => {
     await write('sub/b.md', '');
     await write('sub/c.txt', '');
     assert.equal(countPages(dir), 2);
+  });
+});
+
+describe('addTitleHeadings', () => {
+  it('adds the frontmatter title as the h1 of a page that starts without one', async () => {
+    const file = await write(
+      'a/b.md',
+      '---\ntitle: "Install: CLI"\n---\n\n## Local\n\n```sh\n# dev\n```\n',
+    );
+    assert.equal(addTitleHeadings(dir), 1);
+    assert.equal(
+      await readFile(file, 'utf8'),
+      '---\ntitle: "Install: CLI"\n---\n\n# Install: CLI\n\n## Local\n\n```sh\n# dev\n```\n',
+    );
+  });
+
+  it('leaves pages that already lead with an h1, or have no title', async () => {
+    await write('markdown.md', '---\ntitle: A\n---\n\n# A heading\n');
+    await write('html.md', '---\ntitle: B\n---\n<h1 class="x">B</h1>\n');
+    await write('untitled.md', 'text\n');
+    assert.equal(addTitleHeadings(dir), 0);
   });
 });

@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import fm from 'front-matter';
 
 const FRONTMATTER = /^---\r?\n[\s\S]*?\r?\n---/;
 const SLUG_LINE = /^slug:.*\r?\n/m;
@@ -102,6 +103,28 @@ export function dropSlugOverride(dir) {
       return total;
     }
     writeFileSync(full, markdown.replace(head, head.replace(SLUG_LINE, '')));
+    return total + 1;
+  }, 0);
+}
+
+const LEADING_H1 = /^\s*(# |<h1[\s>])/;
+
+export function addTitleHeadings(dir) {
+  return readdirSync(dir, { withFileTypes: true }).reduce((total, entry) => {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      return total + addTitleHeadings(full);
+    }
+    if (!entry.name.endsWith('.md')) {
+      return total;
+    }
+    const markdown = readFileSync(full, 'utf8');
+    const { attributes, body } = fm(markdown);
+    if (!attributes.title || LEADING_H1.test(body)) {
+      return total;
+    }
+    const head = markdown.slice(0, markdown.length - body.length);
+    writeFileSync(full, `${head.trimEnd()}\n\n# ${attributes.title}\n\n${body.replace(/^(\r?\n)+/, '')}`);
     return total + 1;
   }, 0);
 }
