@@ -247,10 +247,6 @@ criteria = "safe-to-deploy"
 version = "2.5.0"
 criteria = "safe-to-deploy"
 
-[[exemptions.ferrflow]]
-version = "7.36.5"
-criteria = "safe-to-deploy"
-
 [[exemptions.ferrlabs-api-version]]
 version = "1.0.0"
 criteria = "safe-to-deploy"
@@ -310,10 +306,6 @@ criteria = "safe-to-deploy"
 [[exemptions.half]]
 version = "2.7.1"
 criteria = "safe-to-run"
-
-[[exemptions.hash32]]
-version = "0.3.1"
-criteria = "safe-to-deploy"
 
 [[exemptions.hashbrown]]
 version = "0.16.1"
@@ -551,10 +543,6 @@ criteria = "safe-to-run"
 version = "1.15.0"
 criteria = "safe-to-deploy"
 
-[[exemptions.portable-atomic-util]]
-version = "0.2.8"
-criteria = "safe-to-deploy"
-
 [[exemptions.potential_utf]]
 version = "0.1.6"
 criteria = "safe-to-deploy"
@@ -594,10 +582,6 @@ criteria = "safe-to-deploy"
 [[exemptions.rand_core]]
 version = "0.10.1"
 criteria = "safe-to-deploy"
-
-[[exemptions.rand_xorshift]]
-version = "0.5.0"
-criteria = "safe-to-run"
 
 [[exemptions.redox_syscall]]
 version = "0.5.18"
