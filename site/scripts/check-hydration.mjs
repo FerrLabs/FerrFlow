@@ -4,7 +4,12 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { hydrationFailures, isLocalizedRoute, isLocalizeWarning } from './hydration.mjs';
+import {
+  hydrationFailures,
+  isLocalizedRoute,
+  isLocalizeWarning,
+  watchHeading,
+} from './hydration.mjs';
 import { prerenderedPaths } from './sitemap.mjs';
 
 const WORKERS = 6;
@@ -60,6 +65,7 @@ function collectErrors(page) {
 }
 
 async function openHydrated(page, path) {
+  await page.addInitScript(watchHeading);
   await page.goto(origin + path, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => !document.querySelector('[ngh]'));
 }
@@ -73,7 +79,8 @@ async function checkRoute(path, staticContext, liveContext) {
     const prerendered = await staticPage.evaluate(snapshot);
     await openHydrated(livePage, path);
     const hydrated = await livePage.evaluate(snapshot);
-    return hydrationFailures({ prerendered, hydrated, errors });
+    const headingRemoved = await livePage.evaluate(() => window.headingRemoved === true);
+    return hydrationFailures({ prerendered, hydrated, errors, headingRemoved });
   } catch (error) {
     return [...errors, error.message];
   } finally {

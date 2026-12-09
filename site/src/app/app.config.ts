@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { loadTranslations } from '@angular/localize';
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideClientHydration, withI18nSupport } from '@angular/platform-browser';
 import { ROUTES, Route } from '@angular/router';
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { provideFileRouter, withExtraRoutes } from '@analogjs/router';
@@ -42,7 +42,7 @@ export const appConfig: ApplicationConfig = {
     { provide: ErrorHandler, useClass: TelemetryErrorHandler },
     provideZonelessChangeDetection(),
     provideFileRouter(withExtraRoutes([...localizedRoutes, changelogPostRoute])),
-    provideClientHydration(),
+    provideClientHydration(withI18nSupport()),
     provideHttpClient(withFetch()),
     provideContent(withMarkdownRenderer()),
     provideI18n({
