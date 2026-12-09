@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.32] - 2026-12-09
+
+### Bug Fixes
+
+- fix(site): resolve the new Sonar violations in the site scripts and perf chart (#1605)
+
 ## [2026.12.30] - 2026-12-09
 
 ### Bug Fixes
