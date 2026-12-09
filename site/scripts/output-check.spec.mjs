@@ -41,6 +41,18 @@ describe('checkOutput', () => {
     );
   });
 
+  it('reads attributes whatever their quoting', () => {
+    assert.deepEqual(
+      problems({
+        'index.html': page(
+          '<a href=\'/single/\'>a</a><a href=/bare/>b</a><a data-x href = "/spaced/">c</a>' +
+            '<a href="/it\'s/">d</a>',
+        ),
+      }),
+      ['broken link /single/', 'broken link /bare/', 'broken link /spaced/', "broken link /it's/"],
+    );
+  });
+
   it('reports missing pages, relative or on the production origin', () => {
     assert.deepEqual(
       problems({

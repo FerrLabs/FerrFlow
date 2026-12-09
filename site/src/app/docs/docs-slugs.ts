@@ -2,11 +2,14 @@ import type { DocSection } from '@ferrlabs/ui-ng/docs';
 
 export type SlugsByDir = Readonly<Record<string, readonly string[]>>;
 
+function englishDir(version: string): string {
+  return version === 'current' ? 'docs-en' : `docs-${version}`;
+}
+
 function contentDirs(version: string, lang: string): readonly string[] {
-  if (version === 'current') {
-    return lang === 'fr' ? ['docs-fr', 'docs-en'] : ['docs-en'];
-  }
-  return lang === 'fr' ? [`docs-fr-${version}`, `docs-${version}`] : [`docs-${version}`];
+  if (lang !== 'fr') return [englishDir(version)];
+  const frenchDir = version === 'current' ? 'docs-fr' : `docs-fr-${version}`;
+  return [frenchDir, englishDir(version)];
 }
 
 export function docsDirectory(
@@ -16,7 +19,7 @@ export function docsDirectory(
   slug: string,
 ): string {
   const dirs = contentDirs(version, lang);
-  return dirs.find((dir) => slugsByDir[dir]?.includes(slug)) ?? dirs[dirs.length - 1];
+  return dirs.find((dir) => slugsByDir[dir]?.includes(slug)) ?? englishDir(version);
 }
 
 export function availableSlugs(
