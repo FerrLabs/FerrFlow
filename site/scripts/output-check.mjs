@@ -3,9 +3,15 @@ import { join } from 'node:path';
 import { prerenderedPaths, SITE } from './sitemap.mjs';
 
 const IGNORED_BLOCKS = /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/g;
-const TAG =
-  /<([a-zA-Z][\w-]*)((?:\s+[^\s"'=<>/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*\/?>/g;
-const ATTRIBUTE = /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+const ATTRIBUTE_NAME = /[^\s"'=<>/]+/.source;
+const ATTRIBUTE_VALUE = /"[^"]*"|'[^']*'|[^\s"'>]+/.source;
+const ASSIGNMENT = String.raw`\s*=\s*`;
+const TAG = new RegExp(
+  String.raw`<([a-zA-Z][\w-]*)((?:\s+${ATTRIBUTE_NAME}(?:${ASSIGNMENT}(?:${ATTRIBUTE_VALUE}))?)*)\s*\/?>`,
+  'g',
+);
+const ATTRIBUTE = new RegExp(`(${ATTRIBUTE_NAME})(?:${ASSIGNMENT}(${ATTRIBUTE_VALUE}))?`, 'g');
+const QUOTED = /^(["'])(.*)\1$/s;
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" };
 
 const decodeEntities = (value) =>
@@ -17,9 +23,9 @@ export function readPage(html) {
   let hasOgTitle = false;
   for (const [, tag, rawAttributes] of html.replace(IGNORED_BLOCKS, '').matchAll(TAG)) {
     const attributes = new Map(
-      [...rawAttributes.matchAll(ATTRIBUTE)].map(([, name, double, single, bare]) => [
+      [...rawAttributes.matchAll(ATTRIBUTE)].map(([, name, value = '']) => [
         name.toLowerCase(),
-        decodeEntities(double ?? single ?? bare ?? ''),
+        decodeEntities(value.replace(QUOTED, '$2')),
       ]),
     );
     const name = tag.toLowerCase();
