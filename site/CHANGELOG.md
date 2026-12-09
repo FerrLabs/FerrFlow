@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.29] - 2026-12-09
+
+### Bug Fixes
+
+- fix(site): stop performance page overflowing on narrow screens (#1598)
+
 ## [2026.12.28] - 2026-12-09
 
 ### Bug Fixes
