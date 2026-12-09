@@ -22,11 +22,21 @@ function site(files) {
 }
 
 const page = (body = '') =>
-  `<html><head><meta property="og:title" content="T"></head><body>${body}</body></html>`;
+  `<html><head><meta property="og:title" content="T"></head><body><main><h1>T</h1>${body}</main></body></html>`;
 
 const problems = (files) => checkOutput(site(files)).map(({ problem }) => problem);
 
 describe('checkOutput', () => {
+  it('rejects a page without exactly one h1 and one main', () => {
+    assert.deepEqual(problems({ 'index.html': page('<main></main>') }), [
+      '2 <main> elements instead of 1',
+    ]);
+    assert.deepEqual(
+      problems({ 'index.html': '<meta property="og:title" content="T"><main></main>' }),
+      ['0 <h1> elements instead of 1'],
+    );
+  });
+
   it('accepts links to pages, anchors, files and other origins', () => {
     assert.deepEqual(
       problems({
@@ -89,7 +99,7 @@ describe('checkOutput', () => {
   });
 
   it('requires og:title everywhere but on the 404 pages', () => {
-    const bare = '<html><body></body></html>';
+    const bare = '<html><body><main><h1>T</h1></main></body></html>';
     assert.deepEqual(
       checkOutput(
         site({ 'empty/index.html': bare, '404/index.html': bare, 'fr/404/index.html': bare }),

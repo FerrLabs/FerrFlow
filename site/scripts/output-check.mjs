@@ -21,6 +21,7 @@ export function readPage(html) {
   const links = [];
   const anchors = new Set();
   let hasOgTitle = false;
+  const landmarks = { h1: 0, main: 0 };
   for (const [, tag, rawAttributes] of html.replace(IGNORED_BLOCKS, '').matchAll(TAG)) {
     const attributes = new Map(
       [...rawAttributes.matchAll(ATTRIBUTE)].map(([, name, value = '']) => [
@@ -29,6 +30,7 @@ export function readPage(html) {
       ]),
     );
     const name = tag.toLowerCase();
+    if (Object.hasOwn(landmarks, name)) landmarks[name] += 1;
     if (attributes.has('id')) anchors.add(attributes.get('id'));
     if (name === 'a' && attributes.has('name')) anchors.add(attributes.get('name'));
     if (name === 'a' && attributes.has('href')) {
@@ -38,7 +40,7 @@ export function readPage(html) {
       hasOgTitle = Boolean(attributes.get('content'));
     }
   }
-  return { links, anchors, hasOgTitle };
+  return { links, anchors, hasOgTitle, landmarks };
 }
 
 const isFile = (path) => statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
@@ -80,10 +82,13 @@ export function checkOutput(outDir) {
   }
 
   return paths.sort().flatMap((path) => {
-    const { links, hasOgTitle } = pages.get(path);
+    const { links, hasOgTitle, landmarks } = pages.get(path);
     const problems = [
       ...(path.startsWith('/en/') ? ['the default locale must not be prerendered under /en/'] : []),
       ...(hasOgTitle || NOT_FOUND_PAGE.test(path) ? [] : ['missing og:title']),
+      ...Object.entries(landmarks)
+        .filter(([, count]) => count !== 1)
+        .map(([tag, count]) => `${count} <${tag}> elements instead of 1`),
       ...new Set(links.map((link) => linkProblem(path, link)).filter(Boolean)),
     ];
     return problems.map((problem) => ({ path, problem }));
