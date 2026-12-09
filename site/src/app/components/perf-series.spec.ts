@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { describe, it } from 'node:test';
-import { buildSeries, formatMs } from './perf-series.ts';
+import { buildSeries, chartTopPadding, formatMs, isNarrowChart } from './perf-series.ts';
 
 const cell = (median_ms: number, startup_ms?: number) => ({
   median_ms,
@@ -68,5 +68,38 @@ describe('buildSeries', () => {
     const { data, startup } = buildSeries(cells, ['missing'], ['check'], ['ferrflow']);
     assert.deepEqual(data, {});
     assert.deepEqual(startup, {});
+  });
+});
+
+describe('chart layout', () => {
+  it('treats a 375px chart with 3 fixtures as narrow', () => {
+    assert.equal(isNarrowChart(375 - 48, 3), true);
+  });
+
+  it('treats a desktop chart with 3 fixtures as wide', () => {
+    assert.equal(isNarrowChart(1000, 3), false);
+  });
+
+  it('flips exactly at 90px per group after the y-axis allowance', () => {
+    assert.equal(isNarrowChart(72 + 270, 3), false);
+    assert.equal(isNarrowChart(72 + 269, 3), true);
+  });
+
+  it('survives a zero-width canvas and an empty fixture list', () => {
+    assert.equal(isNarrowChart(0, 3), true);
+    assert.equal(isNarrowChart(1000, 0), false);
+  });
+
+  it('reserves room for rotated labels only when narrow', () => {
+    assert.equal(chartTopPadding(300, 3), 44);
+    assert.equal(chartTopPadding(1000, 3), 20);
+  });
+
+  it('follows a resize in both directions', () => {
+    const widths = [1000, 327, 1000];
+    assert.deepEqual(
+      widths.map((w) => chartTopPadding(w, 3)),
+      [20, 44, 20],
+    );
   });
 });

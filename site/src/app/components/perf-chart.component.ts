@@ -13,7 +13,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { SegmentedComponent } from '@ferrlabs/ui-ng';
 import { Chart, registerables, type ChartDataset, type Plugin } from 'chart.js';
-import { formatMs } from './perf-series';
+import { chartTopPadding, formatMs, isNarrowChart } from './perf-series';
 
 export interface PerfChartConfig {
   readonly data: Record<string, Record<string, Record<string, number>>>;
@@ -41,7 +41,6 @@ export class PerfChartComponent {
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
 
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly platformId = inject(PLATFORM_ID);
   private chart: Chart | null = null;
 
@@ -67,7 +66,7 @@ export class PerfChartComponent {
   }
 
   private token(name: string): string {
-    return getComputedStyle(this.host.nativeElement).getPropertyValue(name).trim();
+    return getComputedStyle(this.canvas().nativeElement).getPropertyValue(name).trim();
   }
 
   private colorFor(tool: string): string {
@@ -150,11 +149,25 @@ export class PerfChartComponent {
         c.save();
         c.fillStyle = labelColor;
         c.font = `500 11px ${getComputedStyle(document.body).fontFamily}`;
-        c.textAlign = 'center';
+        const narrow = isNarrowChart(chart.width, values.length);
+        c.textAlign = narrow ? 'left' : 'center';
         meta.data.forEach((bar, i) => {
           const v = values[i];
           if (v == null) return;
-          c.fillText(formatMs(v), bar.x, bar.y - 6);
+          if (!narrow) {
+            c.fillText(formatMs(v), bar.x, bar.y - 6);
+            return;
+          }
+          let top = bar.y;
+          chart.data.datasets.forEach((_, d) => {
+            const el = chart.getDatasetMeta(d).data[i];
+            if (el && el.y < top) top = el.y;
+          });
+          c.save();
+          c.translate(bar.x + 4, top - 6);
+          c.rotate(-Math.PI / 2);
+          c.fillText(formatMs(v), 0, 0);
+          c.restore();
         });
         c.restore();
       },
@@ -169,6 +182,9 @@ export class PerfChartComponent {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: {
+          padding: ({ chart }) => ({ top: chartTopPadding(chart.width, cfg.fixtures.length) }),
+        },
         plugins: {
           legend: { display: false },
           tooltip: {

@@ -1,4 +1,11 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
 .perf-main {
+  min-width: 0;
+  overflow-wrap: anywhere;
   max-width: 1080px;
   margin: 0 auto;
   padding: 64px 24px 96px;
