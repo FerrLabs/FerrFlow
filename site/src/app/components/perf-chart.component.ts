@@ -13,7 +13,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { SegmentedComponent } from '@ferrlabs/ui-ng';
 import { Chart, registerables, type ChartDataset, type Plugin } from 'chart.js';
-import { formatMs } from './perf-series';
+import { chartTopPadding, formatMs, isNarrowChart } from './perf-series';
 
 export interface PerfChartConfig {
   readonly data: Record<string, Record<string, Record<string, number>>>;
@@ -28,9 +28,6 @@ export interface PerfChartConfig {
 }
 
 const OURS = 'ferrflow';
-const NARROW_GROUP_PX = 90;
-const NARROW_TOP_PADDING = 44;
-const WIDE_TOP_PADDING = 20;
 
 @Component({
   selector: 'flr-perf-chart',
@@ -132,11 +129,6 @@ export class PerfChartComponent {
     ]);
   }
 
-  private topPadding(width: number): number {
-    const groups = Math.max(this.config().fixtures.length, 1);
-    return (width - 48) / groups < NARROW_GROUP_PX ? NARROW_TOP_PADDING : WIDE_TOP_PADDING;
-  }
-
   private build(): void {
     const cfg = this.config();
     const labelColor = this.token('--perf-label');
@@ -157,7 +149,7 @@ export class PerfChartComponent {
         c.save();
         c.fillStyle = labelColor;
         c.font = `500 11px ${getComputedStyle(document.body).fontFamily}`;
-        const narrow = chart.scales['x'].width / values.length < NARROW_GROUP_PX;
+        const narrow = isNarrowChart(chart.width, values.length);
         c.textAlign = narrow ? 'left' : 'center';
         meta.data.forEach((bar, i) => {
           const v = values[i];
@@ -190,14 +182,8 @@ export class PerfChartComponent {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { top: this.topPadding(this.canvas().nativeElement.clientWidth) } },
-        onResize: (chart, size) => {
-          const top = this.topPadding(size.width);
-          const padding = chart.options.layout?.padding as { top: number } | undefined;
-          if (padding && padding.top !== top) {
-            padding.top = top;
-            chart.update('none');
-          }
+        layout: {
+          padding: ({ chart }) => ({ top: chartTopPadding(chart.width, cfg.fixtures.length) }),
         },
         plugins: {
           legend: { display: false },

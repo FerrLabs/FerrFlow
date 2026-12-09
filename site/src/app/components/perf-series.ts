@@ -13,6 +13,20 @@ export function formatMs(value: number | null): string {
   return `${(value / 1000).toFixed(2)} s`;
 }
 
+const NARROW_GROUP_PX = 90;
+const Y_AXIS_ALLOWANCE_PX = 72;
+const NARROW_TOP_PADDING = 44;
+const WIDE_TOP_PADDING = 20;
+
+export function isNarrowChart(chartWidth: number, groups: number): boolean {
+  const plotWidth = Math.max(chartWidth - Y_AXIS_ALLOWANCE_PX, 0);
+  return plotWidth / Math.max(groups, 1) < NARROW_GROUP_PX;
+}
+
+export function chartTopPadding(chartWidth: number, groups: number): number {
+  return isNarrowChart(chartWidth, groups) ? NARROW_TOP_PADDING : WIDE_TOP_PADDING;
+}
+
 function collectRows(
   cells: Readonly<Record<string, BenchmarkCell>>,
   fixture: string,
