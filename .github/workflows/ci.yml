@@ -832,6 +832,102 @@ jobs:
           jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTS"
           jq -e '[.[].result] | any(. == "failure" or . == "cancelled") | not' <<< "$RESULTS" > /dev/null
 
+  version:
+    name: Resolve latest release tag
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: tag
+        # Highest semver release tag (vX.Y.Z), independent of branch
+        # reachability: `git describe` would return the nearest ancestor
+        # tag, which goes stale on feature branches and PRs. The floating
+        # major tag (v5) is excluded by requiring the two dots.
+        run: |
+          TAG=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+          VERSION="${TAG#v}"
+          echo "version=${VERSION:-0.0.0}" >> "$GITHUB_OUTPUT"
+          echo "Latest release tag: ${TAG:-<none>} -> projectVersion=${VERSION:-0.0.0}"
+
+  coverage:
+    name: Coverage
+    needs: changes
+    if: needs.changes.outputs.cli == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de # master
+        with:
+          toolchain: stable
+          components: llvm-tools-preview
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@67729d5c413db75907f0ad1e39bb04b9c868ff60 # v2.85.7
+        with:
+          tool: cargo-llvm-cov
+      - name: Generate coverage
+        run: cargo llvm-cov --cobertura --output-path cobertura.xml
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: coverage-cobertura
+          path: cobertura.xml
+          retention-days: 1
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        with:
+          files: cobertura.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+  site-coverage:
+    name: Site coverage
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: site/package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - name: Install dependencies
+        working-directory: site
+        run: pnpm install --frozen-lockfile
+      - name: Generate coverage
+        working-directory: site
+        run: pnpm test:coverage
+      - name: Rebase lcov paths onto the repository root
+        run: sed -i 's#^SF:#SF:site/#' site/coverage/lcov.info
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: coverage-site-lcov
+          path: site/coverage/lcov.info
+          retention-days: 1
+
+  sonarqube:
+    needs: [version, coverage, site-coverage]
+    if: ${{ !cancelled() && needs.version.result == 'success' && needs.coverage.result != 'failure' && needs.site-coverage.result != 'failure' }}
+    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    with:
+      runner: ubuntu-latest
+      project-key: ferrflow
+      coverage-artifact-pattern: coverage-*
+      concurrency-key: ${{ github.event_name == 'push' && github.sha || '' }}
+      args: >-
+        -Dsonar.projectVersion=${{ needs.version.outputs.version }}
+        -Dsonar.rust.cobertura.reportPaths=.sonarcov/cobertura.xml
+        -Dsonar.javascript.lcov.reportPaths=.sonarcov/lcov.info
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
   title:
     name: PR title
     if: github.event_name == 'pull_request'
@@ -870,12 +966,16 @@ jobs:
       - image-site
       - title
       - security-scan
+      - version
+      - coverage
+      - site-coverage
+      - sonarqube
     if: always()
     permissions: {}
     uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
     with:
       needs: ${{ toJSON(needs) }}
-      allow-skipped: ${{ format('test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site image-api image-site{0}', github.event_name != 'pull_request' && ' title' || '') }}
+      allow-skipped: ${{ format('test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site image-api image-site coverage site-coverage sonarqube{0}', github.event_name != 'pull_request' && ' title' || '') }}
       must-run: ${{ github.event_name == 'pull_request' && 'title' || '' }}
 
   release:

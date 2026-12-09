@@ -71,7 +71,7 @@ stays the latest one. `docker.yml` can also be started by hand (`workflow_dispat
 | `docker.yml` | `site@v*` and `api@v*` tags, manual | Builds and pushes the site or API image, then publishes the draft release. |
 | `publish.yml` | `v*` tags | CLI release artefacts and registries |
 | `site-docs.yml` | PRs and pushes touching `docs/site/**` | Frontmatter validation, frozen snapshot guard |
-| `fuzz.yml`, `scorecard.yml`, `security-scan.yml`, `sonarqube.yml` | per workflow | repository wide |
+| `fuzz.yml`, `scorecard.yml`, `security-scan.yml` | per workflow | repository wide |
 
 `ci.yml` jobs, by the output that gates them:
 
@@ -82,6 +82,8 @@ stays the latest one. `docker.yml` can also be started by hand (`workflow_dispat
 | `api` | `check-api` (fmt, clippy, tests in `api/`), and `image-api` on PRs (builds `api/Dockerfile` without pushing). |
 | `site` | `check-site` (typecheck, tests, i18n parity, build and checks of the built site in `site/`), and `image-site` on PRs (builds `site/Dockerfile` without pushing). |
 | none | `gate` waits for all of the above and fails if any failed or was cancelled; `release` needs `gate` and the benchmark aggregate. |
+| `cli` / `site` | `coverage` and `site-coverage`, whose reports `sonarqube` imports. |
+| none | `sonarqube` analyses `main` on sonar.ferrlabs.com on pushes, and gates a PR on what it introduces. It is part of `All passed`. |
 
 Skipped jobs do not fail the gate. All of them also skip on `chore(release):` pushes.
 
