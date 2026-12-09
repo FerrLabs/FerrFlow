@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { hydrationFailures, isLocalizeWarning } from './hydration.mjs';
+import { hydrationFailures, isLocalizeWarning, watchHeading } from './hydration.mjs';
 
 const french = { title: 'Pourquoi', h1: ['Pourquoi ?'] };
 
@@ -36,4 +36,33 @@ test('a heading removed during hydration fails even when the final page matches'
     hydrationFailures({ prerendered: french, hydrated: french, errors: [], headingRemoved: true }),
     ['h1 was removed from the page during hydration'],
   );
+});
+
+function headingRemovedAfter(t, presences) {
+  let notify;
+  let present;
+  globalThis.window = {};
+  globalThis.document = { querySelector: () => (present ? {} : null) };
+  globalThis.MutationObserver = class {
+    constructor(callback) {
+      notify = callback;
+    }
+    observe() {}
+  };
+  t.after(() => {
+    delete globalThis.window;
+    delete globalThis.document;
+    delete globalThis.MutationObserver;
+  });
+  watchHeading();
+  for (present of presences) notify();
+  return globalThis.window.headingRemoved === true;
+}
+
+test('a heading that leaves the page and comes back is flagged', (t) => {
+  assert.equal(headingRemovedAfter(t, [true, false, true]), true);
+});
+
+test('a heading that only shows up late is not flagged', (t) => {
+  assert.equal(headingRemovedAfter(t, [false, true, true]), false);
 });

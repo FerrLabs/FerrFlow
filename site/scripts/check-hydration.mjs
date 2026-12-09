@@ -4,7 +4,12 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { hydrationFailures, isLocalizedRoute, isLocalizeWarning } from './hydration.mjs';
+import {
+  hydrationFailures,
+  isLocalizedRoute,
+  isLocalizeWarning,
+  watchHeading,
+} from './hydration.mjs';
 import { prerenderedPaths } from './sitemap.mjs';
 
 const WORKERS = 6;
@@ -58,15 +63,6 @@ function collectErrors(page) {
   });
   return errors;
 }
-
-const watchHeading = () => {
-  let seen = false;
-  new MutationObserver(() => {
-    const present = document.querySelector('h1') !== null;
-    if (seen && !present) window.headingRemoved = true;
-    seen ||= present;
-  }).observe(document, { subtree: true, childList: true });
-};
 
 async function openHydrated(page, path) {
   await page.addInitScript(watchHeading);
