@@ -9,7 +9,7 @@ import { prerenderedPaths } from './sitemap.mjs';
 
 const WORKERS = 6;
 const NOT_FOUND_PAGE = '/fr/404/';
-const UNKNOWN_DOCS = ['/fr/docs/nope-xyz/', '/fr/v4/docs/nope-xyz/'];
+const UNKNOWN_DOCS = new Set(['/fr/docs/nope-xyz/', '/fr/v4/docs/nope-xyz/']);
 const KNOWN_DOCS_PAGE = '/fr/docs/introduction/';
 const siteRoot = fileURLToPath(new URL('..', import.meta.url));
 const outDir = join(siteRoot, 'dist/analog/public');
@@ -44,7 +44,7 @@ async function newContext(options) {
     (route) => route.abort(),
   );
   await context.route(
-    (url) => url.origin === origin && UNKNOWN_DOCS.includes(url.pathname),
+    (url) => url.origin === origin && UNKNOWN_DOCS.has(url.pathname),
     (route) => route.fulfill({ status: 404, contentType: 'text/html', body: notFoundBody }),
   );
   return context;
@@ -107,7 +107,7 @@ async function checkClientNavigation(path, staticContext, liveContext) {
 
 const queue = [...routes, ...UNKNOWN_DOCS];
 const failures = [];
-const checks = routes.length + UNKNOWN_DOCS.length * 2;
+const checks = routes.length + UNKNOWN_DOCS.size * 2;
 
 async function worker() {
   const staticContext = await newContext({ javaScriptEnabled: false });
@@ -136,7 +136,7 @@ try {
 }
 
 if (failures.length) {
-  for (const { path, found } of failures.sort((a, b) => a.path.localeCompare(b.path))) {
+  for (const { path, found } of failures.toSorted((a, b) => a.path.localeCompare(b.path))) {
     console.error(`  x ${path}`);
     for (const failure of found) console.error(`      ${failure}`);
   }

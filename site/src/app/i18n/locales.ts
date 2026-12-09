@@ -6,7 +6,10 @@ export const PREFIXED_LOCALES = LOCALES.filter((locale) => locale !== DEFAULT_LO
 export type Locale = (typeof LOCALES)[number];
 
 const ORIGIN = 'https://ferrflow.com';
-const CODE_OR_LINK = /(^[ \t]*```[\s\S]*?^[ \t]*```|`[^`\n]*`)|(\]\(|href=")([^)"\s]+)/gm;
+const FENCED_BLOCK = /^[ \t]*```[\s\S]*?^[ \t]*```/.source;
+const INLINE_CODE = /`[^`\n]*`/.source;
+const LINK = /(\]\(|href=")([^)"\s]+)/.source;
+const CODE_OR_LINK = new RegExp(`(${FENCED_BLOCK}|${INLINE_CODE})|${LINK}`, 'gm');
 
 export function localizeHref(href: string, locale: string): string {
   if (locale === DEFAULT_LOCALE) return href;
