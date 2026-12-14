@@ -71,7 +71,7 @@ jobs:
   kani:
     name: Kani
     needs: changes
-    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@4859e6fb0542c3f85a4fdb3419e6935f0d8eed65 # main
     if: needs.changes.outputs.cli == 'true' && (github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore(release):'))
 
   msrv:
@@ -915,7 +915,7 @@ jobs:
   sonarqube:
     needs: [version, coverage, site-coverage]
     if: ${{ !cancelled() && needs.version.result == 'success' && needs.coverage.result != 'failure' && needs.site-coverage.result != 'failure' }}
-    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@4859e6fb0542c3f85a4fdb3419e6935f0d8eed65 # main
     with:
       runner: ubuntu-latest
       project-key: ferrflow
@@ -933,7 +933,7 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       pull-requests: read
-    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@4859e6fb0542c3f85a4fdb3419e6935f0d8eed65 # main
     with:
       runner: ubuntu-latest
 
@@ -942,7 +942,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@4859e6fb0542c3f85a4fdb3419e6935f0d8eed65 # main
     secrets: inherit
 
   all-passed:
@@ -972,7 +972,7 @@ jobs:
       - sonarqube
     if: always()
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@4859e6fb0542c3f85a4fdb3419e6935f0d8eed65 # main
     with:
       needs: ${{ toJSON(needs) }}
       allow-skipped: ${{ format('test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site image-api image-site coverage site-coverage sonarqube{0}', github.event_name != 'pull_request' && ' title' || '') }}
