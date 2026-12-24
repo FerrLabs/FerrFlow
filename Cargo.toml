@@ -68,7 +68,7 @@ hex = "0.4.3"
 # mimalloc: faster allocator for the CLI hot paths (TagIndex::build,
 # revwalk, regex captures). Typical 5-15% wall-time win on alloc-heavy
 # workloads — see #507. CLI-only (no value for the wasm build).
-mimalloc = { version = "0.1", default-features = false, optional = true }
+mimalloc = { version = "3.0", default-features = false, optional = true }
 # rayon: data-parallel per-package planning compute (#476). CLI-only —
 # the wasm build does no git/monorepo scanning, so it must not pull rayon.
 rayon = { version = "1", optional = true }
