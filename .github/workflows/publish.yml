@@ -455,8 +455,14 @@ jobs:
               echo "$crate is not part of this tag, skipping"
               continue
             fi
-            index=$(curl -sSL --retry 3 "https://index.crates.io/fe/rr/$crate")
-            if jq -Rne --arg version "$version" 'any(inputs | fromjson?; .vers == $version)' <<< "$index" > /dev/null; then
+            index="$RUNNER_TEMP/$crate.index"
+            status=$(curl -sSL --retry 5 -o "$index" -w '%{http_code}' "https://index.crates.io/fe/rr/$crate")
+            case "$status" in
+              200) ;;
+              404) : > "$index" ;;
+              *) echo "::error::crates.io index answered $status for $crate"; exit 1 ;;
+            esac
+            if jq -Rne --arg version "$version" 'any(inputs | fromjson?; .vers == $version)' "$index" > /dev/null; then
               echo "$crate $version is already on crates.io, skipping"
               continue
             fi

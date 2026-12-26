@@ -54,7 +54,9 @@ jobs:
       # configuration nothing else in CI compiles. Without this, a module
       # that reaches for a cli-gated dependency only fails at publish time.
       - name: Check the no-cli build surface
-        run: cargo check -p ferrflow-wasm
+        run: |
+          cargo check -p ferrflow-wasm
+          cargo check -p ferrflow --lib --no-default-features
       - name: Tests (nextest)
         run: cargo nextest run --no-fail-fast
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
