@@ -1,13 +1,13 @@
 [package]
 name = "ferrflow"
 version = "7.37.8"
-edition = "2024"
-rust-version = "1.95"
+edition.workspace = true
+rust-version.workspace = true
 description = "Universal semantic versioning for monorepos and classic repos"
-license = "MIT"
-repository = "https://github.com/FerrLabs/FerrFlow"
-homepage = "https://github.com/FerrLabs/FerrFlow"
-keywords = ["semver", "versioning", "monorepo", "changelog", "release"]
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
 categories = ["command-line-utilities", "development-tools"]
 readme = "../README.md"
 include = ["/src/**/*", "/LICENSE"]
@@ -29,22 +29,22 @@ cli = ["ferrflow-core/cli", "dep:gix", "dep:gix-traverse", "dep:gix-diff", "dep:
 
 [dependencies]
 ferrflow-core = { path = "../core", version = "=7.37.8" }
-serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["preserve_order"] }
-json5 = "1.0"
-toml_edit = { version = "0.25", features = ["serde"] }
-semver = "1"
+serde.workspace = true
+serde_json.workspace = true
+json5.workspace = true
+toml_edit.workspace = true
+semver.workspace = true
 base64 = "0.23"
-regex = "1"
-anyhow = "1"
-chrono = { version = "0.4", features = ["serde"] }
-glob-match = "0.2"
+regex.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+glob-match.workspace = true
 
 # CLI-only dependencies
-clap = { version = "4", features = ["derive", "env"], optional = true }
+clap = { workspace = true, features = ["env"], optional = true }
 clap_complete = { version = "4", optional = true }
 colored = { version = "3", optional = true }
-gix = { version = "0.91", default-features = false, features = ["sha1", "max-performance", "revision"], optional = true }
+gix = { workspace = true, optional = true }
 gix-traverse = { version = "0.65", optional = true }
 gix-diff = { version = "0.71", default-features = false, features = ["sha1"], optional = true }
 ureq = { version = "3", features = ["json"], optional = true }
@@ -64,12 +64,12 @@ rayon = { version = "1", optional = true }
 # code reachable from the wasm build can emit events. Only the subscriber
 # — human (custom message-only) + JSON fmt layers plus EnvFilter
 # (RUST_LOG / verbose) — is CLI-only; the wasm build installs none.
-tracing = { version = "0.1" }
+tracing.workspace = true
 tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "fmt", "env-filter", "json"], optional = true }
 # tempfile is used at runtime by the TS config loader to drop the
 # generated wrapper script in a directory we own (security: writing into
 # the user's config directory is a symlink TOCTOU). Tests also use it.
-tempfile = "3"
+tempfile.workspace = true
 
 [target.'cfg(unix)'.dependencies]
 libc = { version = "0.2", optional = true }
