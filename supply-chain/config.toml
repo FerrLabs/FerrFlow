@@ -31,6 +31,10 @@ criteria = "safe-to-deploy"
 version = "1.9.2"
 criteria = "safe-to-deploy"
 
+[[exemptions.archunit]]
+version = "0.0.9"
+criteria = "safe-to-run"
+
 [[exemptions.arrayvec]]
 version = "0.7.8"
 criteria = "safe-to-deploy"
@@ -81,6 +85,18 @@ criteria = "safe-to-deploy"
 
 [[exemptions.cargo-husky]]
 version = "1.5.0"
+criteria = "safe-to-run"
+
+[[exemptions.cargo-platform]]
+version = "0.2.0"
+criteria = "safe-to-run"
+
+[[exemptions.cargo-util-schemas]]
+version = "0.2.0"
+criteria = "safe-to-run"
+
+[[exemptions.cargo_metadata]]
+version = "0.20.0"
 criteria = "safe-to-run"
 
 [[exemptions.cc]]
@@ -243,6 +259,10 @@ criteria = "safe-to-deploy"
 version = "0.14.3"
 criteria = "safe-to-deploy"
 
+[[exemptions.erased-serde]]
+version = "0.4.12"
+criteria = "safe-to-run"
+
 [[exemptions.fastrand]]
 version = "2.5.0"
 criteria = "safe-to-deploy"
@@ -250,6 +270,10 @@ criteria = "safe-to-deploy"
 [[exemptions.ferrlabs-api-version]]
 version = "1.0.0"
 criteria = "safe-to-deploy"
+
+[[exemptions.ferrlabs-archtest]]
+version = "0.1.0"
+criteria = "safe-to-run"
 
 [[exemptions.ff]]
 version = "0.14.0"
@@ -495,6 +519,10 @@ criteria = "safe-to-deploy"
 version = "0.2.2"
 criteria = "safe-to-deploy"
 
+[[exemptions.ordered-float]]
+version = "2.10.1"
+criteria = "safe-to-run"
+
 [[exemptions.p256]]
 version = "0.14.0"
 criteria = "safe-to-deploy"
@@ -664,6 +692,10 @@ criteria = "safe-to-deploy"
 version = "2.17.0"
 criteria = "safe-to-deploy"
 
+[[exemptions.serde-untagged]]
+version = "0.1.9"
+criteria = "safe-to-run"
+
 [[exemptions.serde_norway]]
 version = "0.9.42"
 criteria = "safe-to-deploy"
@@ -772,6 +804,14 @@ criteria = "safe-to-deploy"
 version = "0.7.20"
 criteria = "safe-to-deploy"
 
+[[exemptions.toml]]
+version = "0.8.23"
+criteria = "safe-to-run"
+
+[[exemptions.toml_write]]
+version = "0.1.2"
+criteria = "safe-to-run"
+
 [[exemptions.tower]]
 version = "0.5.3"
 criteria = "safe-to-deploy"
@@ -807,6 +847,10 @@ criteria = "safe-to-deploy"
 [[exemptions.tracing-subscriber]]
 version = "0.3.23"
 criteria = "safe-to-deploy"
+
+[[exemptions.typeid]]
+version = "1.0.3"
+criteria = "safe-to-run"
 
 [[exemptions.typenum]]
 version = "1.20.1"
