@@ -1080,13 +1080,13 @@ dependencies = [
 
 [[package]]
 name = "ferrlabs-archtest"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "448b6d1c3c7ef10edad54c0387fb95b6418b1d959c5c12ec4910b67306a733fc"
+checksum = "a1497a85b1d344e45c06c00b0d9683defef530da1758a15da8b9f10720ae0828"
 dependencies = [
  "archunit",
  "proc-macro2",
- "syn 2.0.119",
+ "syn 3.0.10",
  "thiserror 2.0.21",
 ]
 
