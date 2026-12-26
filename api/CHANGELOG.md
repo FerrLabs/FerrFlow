@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.1] - 2026-12-26
+
+### Bug Fixes
+
+- fix(deps): bump yanked ecdsa to 0.17.1 (#1642)
+- fix(deps): bump pin-project-lite to a non-yanked release (#1564)
+
 ## [2026.11.11] - 2026-11-25
 
 ### Bug Fixes
