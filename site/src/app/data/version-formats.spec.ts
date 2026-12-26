@@ -19,7 +19,7 @@ function schemaFormats(node: unknown): string[] | undefined {
 
 describe('VERSION_FORMATS', () => {
   it('lists exactly the formats the CLI config schema accepts', () => {
-    const accepted = schemaFormats(JSON.parse(read('../../../../schema/ferrflow.json')));
+    const accepted = schemaFormats(JSON.parse(read('../../../../core/schema/ferrflow.json')));
     assert.ok(accepted, 'versioned file format enum not found in schema/ferrflow.json');
     assert.deepEqual(VERSION_FORMATS.map((format) => format.id).sort(), [...accepted].sort());
   });
