@@ -277,7 +277,7 @@ importers:
         version: 5.3.1
       '@fontsource/fraunces':
         specifier: ^5.3.0
-        version: 5.3.1
+        version: 5.3.2
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -874,8 +874,8 @@ packages:
   '@fontsource/dm-mono@5.3.1':
     resolution: {integrity: sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg==}
 
-  '@fontsource/fraunces@5.3.1':
-    resolution: {integrity: sha512-xQ5RjYmlAIBKInSZ2uRbpwxXOm6kXRSe9BsMqu7z5Tx8nIzJjPH7MmRsVUTuWODhGpDnTKjcI0TP1Y/hRCJkUg==}
+  '@fontsource/fraunces@5.3.2':
+    resolution: {integrity: sha512-l14CWHpshd4LpLBQKL9EqVq7i7MD3ku3VZHjmSuH5UVaGSA6jl1zEWoNroEuRslzJHOcoP8CIz8zOru+5oWReQ==}
 
   '@fontsource/geist-sans@5.3.0':
     resolution: {integrity: sha512-AmG7cE1AvE4NHROPaOl1sN+a02cB5xy6pA/ZV76HXqWTCsJTV2SCBc9DTFHfJqnVOODm7HhXIYtUIb75NP5QXQ==}
@@ -5099,7 +5099,7 @@ snapshots:
   '@ferrlabs/ui-foundation@5.20.0(tailwindcss@4.3.5)':
     dependencies:
       '@fontsource/dm-mono': 5.3.1
-      '@fontsource/fraunces': 5.3.1
+      '@fontsource/fraunces': 5.3.2
       '@fontsource/geist-sans': 5.3.0
       tailwindcss: 4.3.5
 
@@ -5119,7 +5119,7 @@ snapshots:
 
   '@fontsource/dm-mono@5.3.1': {}
 
-  '@fontsource/fraunces@5.3.1': {}
+  '@fontsource/fraunces@5.3.2': {}
 
   '@fontsource/geist-sans@5.3.0': {}
 
