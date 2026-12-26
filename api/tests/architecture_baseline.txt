@@ -1,0 +1,3 @@
+config-owns-env src/routes/latest.rs -> std::env::var
+http-clients-have-timeouts src/routes/latest.rs -> reqwest::Client::new
+kit-dependencies src/main.rs -> tracing_subscriber
