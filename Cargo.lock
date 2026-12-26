@@ -1031,7 +1031,7 @@ dependencies = [
 
 [[package]]
 name = "ferrflow-api"
-version = "2026.11.12"
+version = "2026.12.1"
 dependencies = [
  "anyhow",
  "axum",
