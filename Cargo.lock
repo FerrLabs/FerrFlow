@@ -1005,6 +1005,7 @@ dependencies = [
  "clap_complete",
  "colored",
  "criterion",
+ "ferrflow-core",
  "gix",
  "gix-diff",
  "gix-traverse",
@@ -1013,16 +1014,13 @@ dependencies = [
  "json5",
  "libc",
  "mimalloc",
- "proptest",
  "rayon",
  "regex",
  "semver",
  "serde",
- "serde_ignored",
  "serde_json",
  "serde_norway",
  "sha2",
- "strsim",
  "tempfile",
  "toml_edit 0.25.21+spec-1.1.0",
  "tracing",
@@ -1038,7 +1036,7 @@ dependencies = [
  "anyhow",
  "axum",
  "chrono",
- "ferrflow",
+ "ferrflow-core",
  "ferrlabs-api-version",
  "ferrlabs-archtest",
  "hex",
@@ -1057,10 +1055,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "ferrflow-core"
+version = "7.37.8"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "clap",
+ "gix",
+ "glob-match",
+ "json5",
+ "proptest",
+ "regex",
+ "semver",
+ "serde",
+ "serde_ignored",
+ "serde_json",
+ "strsim",
+ "tempfile",
+ "toml_edit 0.25.21+spec-1.1.0",
+ "tracing",
+]
+
+[[package]]
 name = "ferrflow-wasm"
 version = "7.37.8"
 dependencies = [
- "ferrflow",
+ "ferrflow-core",
  "serde",
  "serde_json",
  "wasm-bindgen",

@@ -19,6 +19,9 @@ url = "https://raw.githubusercontent.com/zcash/rust-ecosystem/main/supply-chain/
 [policy.ferrflow]
 audit-as-crates-io = false
 
+[policy.ferrflow-core]
+audit-as-crates-io = false
+
 [[exemptions.alloca]]
 version = "0.4.0"
 criteria = "safe-to-run"

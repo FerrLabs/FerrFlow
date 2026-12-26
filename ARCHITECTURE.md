@@ -6,22 +6,29 @@ One repository, three released packages. Diagrams are in [docs/diagrams/monorepo
 
 | Package | Path | Kind | Version | Tag | Licence |
 | --- | --- | --- | --- | --- | --- |
-| `ferrflow` | `.` | Rust crate, binary and library, plus the `ferrflow` and `@ferrflow/*` npm packages, `ferrflow-wasm`, `@ferrflow/doc` | semver | `v1.2.3` | MIT |
+| `ferrflow` | `.` | Rust crates `ferrflow` (`cli/`, binary and library) and `ferrflow-core` (`core/`), plus the `ferrflow` and `@ferrflow/*` npm packages, `ferrflow-wasm`, `@ferrflow/doc` | semver | `v1.2.3` | MIT |
 | `site` | `site/` | Angular + Analog site, prerendered to static nginx | calver-seq | `site@v2026.11.10` | MPL-2.0 |
 | `api` | `api/` | Rust + axum API, crate `ferrflow-api`, `publish = false` | calver-seq | `api@v2026.11.6` | MPL-2.0 |
 
 `docs/site/` is the npm package `@ferrflow/doc` (MIT). It is versioned and published with the CLI, and the site
 reads it from the working tree at build time.
 
-The Cargo workspace is `.`, `api` and `ferrflow-wasm`. `fuzz/` and `api/fuzz/` are separate crates outside it.
+The Cargo workspace is `cli`, `core`, `api` and `ferrflow-wasm`; the root manifest is virtual, and plain `cargo`
+commands run on `cli` and `core` (`default-members`). `fuzz/` and `api/fuzz/` are separate crates outside it.
 The pnpm workspace root is `site/` (`package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `.npmrc` and the
 Prettier config live there), so a dependency bump touches no file that belongs to the `ferrflow` package.
 
 ## Dependencies between packages
 
-- `api` depends on the `ferrflow` crate with `default-features = false`, so no git or process code comes along.
-  `/validate`, `/preview` and `/schema` run the same code as the CLI. It is a path dependency on the root
-  (`path = ".."`), so the API always builds against the CLI in the same commit.
+- `core/` (`ferrflow-core`) holds what more than one package runs: config, commit classification, versioning,
+  changelog rendering, version files, validation and the JSON schemas (`core/schema/`). Its `cli` feature, which only
+  `cli/` enables, adds TS and JS configs, default-branch detection through `gix` and the `clap` value enums: they sit
+  behind inherent methods and derives of core types, so they cannot move to another crate.
+- `cli/` (`ferrflow`) holds the binary and everything only it needs. Its library re-exports `core` under the paths it
+  always had (`ferrflow::config`, `ferrflow::versioning`, ...). It pins `ferrflow-core` to the exact same version, and
+  `.ferrflow` bumps both manifests and that requirement together.
+- `api`, `ferrflow-wasm` and `fuzz` depend on `ferrflow-core` only, without its `cli` feature, so no git or argument
+  parsing code comes along. `/validate`, `/preview` and `/schema` run the same code as the CLI, from the same commit.
 - `site` depends on `docs/site/`. `site/scripts/sync-docs.mjs` copies the pages, the changelog entries and the
   JSON schemas from there into `site/src/content/` and `site/public/schema/` before every `dev` and `build`.
   `site/Dockerfile` copies `docs/site` into the build context for the same reason.
@@ -46,7 +53,7 @@ every CLI release also tags `site@v*` on the same release commit, so the image c
 embedded. Nothing depends on `site`, and the `Release` job skips `chore(release)` pushes, so this cannot loop.
 
 The `v*` tag is consumed by `publish.yml`: it builds the binaries, attaches the release assets, then publishes the
-crate, the npm packages, `@ferrflow/wasm`, `@ferrflow/doc` and the `ghcr.io/ferrlabs/ferrflow` image.
+crates (`ferrflow-core` first, since `ferrflow` requires it), the npm packages, `@ferrflow/wasm`, `@ferrflow/doc` and the `ghcr.io/ferrlabs/ferrflow` image.
 
 Floating pointers only move for the highest stable `vX.Y.Z` tag, so re-running an older tag is safe.
 `.github/actions/release-channel` (backed by `scripts/release-channel.sh`) classifies the tag as `latest`,
@@ -77,7 +84,7 @@ stays the latest one. `docker.yml` can also be started by hand (`workflow_dispat
 
 | Gate | Jobs |
 | --- | --- |
-| `cli` | `test`, `kani`, `msrv`, `build`, the `fixture-*` jobs, and the micro-benchmarks on pushes to `main`. `fmt`, `clippy` and `nextest` run on the root package; `msrv` checks the whole workspace. |
+| `cli` | `test`, `kani`, `msrv`, `build`, the `fixture-*` jobs, and the micro-benchmarks on pushes to `main`. `fmt`, `clippy` and `nextest` run on `cli` and `core`; `msrv` checks the whole workspace. |
 | `cli` or `api` | `security` (cargo audit, deny, machete, vet), since the API shares `Cargo.lock`. |
 | `api` | `check-api` (fmt, clippy, tests in `api/`), and `image-api` on PRs (builds `api/Dockerfile` without pushing). |
 | `site` | `check-site` (typecheck, tests, i18n parity, build and checks of the built site in `site/`), and `image-site` on PRs (builds `site/Dockerfile` without pushing). |
@@ -94,7 +101,8 @@ Skipped jobs do not fail the gate. All of them also skip on `chore(release):` pu
 | `.github/workflows/{ci,changes,sonarqube,fuzz,docker}.yml`, `scripts/changed-paths.sh`, `.dockerignore` | `cli`, `api`, `site` |
 | `site/*`, `docs/site/*` | `site` |
 | `api/*` | `api` |
-| `src/*`, `schema/*`, `ferrflow-wasm/*`, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `.cargo/*` | `cli`, `api` |
+| `core/schema/*` | `cli`, `api`, `site` |
+| `core/*`, `cli/Cargo.toml`, `ferrflow-wasm/*`, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `.cargo/*` | `cli`, `api` |
 | anything else | `cli` |
 
 On a PR the diff is `HEAD^1..HEAD`; on a push it is the pushed range. When no range is available (manual run, new
@@ -104,5 +112,5 @@ branch), all three are `true`.
 
 Root MIT, `site/` and `api/` MPL-2.0 (their original licence from the former FerrFlow-Cloud repository),
 `docs/site/` MIT. Each folder under MPL-2.0 carries its own `LICENSE`. `deny.toml` allows both MIT and MPL-2.0
-for dependencies. The published crate (`include` in `Cargo.toml`) and the npm packages contain nothing from
+for dependencies. The published crates (`include` in each `Cargo.toml`) and the npm packages contain nothing from
 `site/` or `api/`.

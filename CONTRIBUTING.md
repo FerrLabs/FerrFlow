@@ -24,13 +24,14 @@ The repository holds three packages. See [ARCHITECTURE.md](ARCHITECTURE.md) for 
 
 | Package | Path | Licence |
 | --- | --- | --- |
-| `ferrflow` (CLI and library) | root | MIT |
+| `ferrflow` (CLI and library) | `cli/` | MIT |
+| `ferrflow-core` (logic shared with the API, wasm and fuzz targets) | `core/` | MIT |
 | `@ferrflow/site` | `site/` | MPL-2.0 |
 | `ferrflow-api` | `api/` | MPL-2.0 |
 
 ### Build and Test
 
-CLI:
+CLI and core (the default members of the workspace):
 
 ```bash
 cargo build
@@ -83,13 +84,13 @@ An input that breaks a target is written to `fuzz/artifacts/<target>/`. Replay
 it with `cargo +nightly fuzz run <target> <that file>`, and commit it under
 `fuzz/seeds/<target>/` with the fix so it stays covered.
 
-CI fuzzes every target for 45 seconds on a pull request that touches `src/` or
+CI fuzzes every target for 45 seconds on a pull request that touches `core/` or
 `fuzz/`, and for ten minutes a night on `main`. The corpus is cached between
 runs, so the nightly run starts where the last one left off.
 
 ## Minimum supported Rust version
 
-`rust-version` in `Cargo.toml` is the MSRV, and the `MSRV` CI job runs `cargo check --workspace --locked` on exactly that toolchain.
+`rust-version`, the same in every workspace `Cargo.toml` that declares it, is the MSRV, and the `MSRV` CI job runs `cargo check --workspace --locked` on exactly that toolchain.
 
 Raise it only when a dependency or a language feature we want requires it, never speculatively. Bump it in the same PR that needs it, and keep it to the oldest stable release that compiles. A bump ships as a minor release, so the PR title must be a `feat`, and the README states the new version next to `cargo install`.
 

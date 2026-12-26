@@ -8,7 +8,8 @@ Which package depends on which, and what happens to a tag. Describes `main`; see
 ```mermaid
 flowchart LR
     subgraph MIT["MIT"]
-        CLI["ferrflow<br/>crate + binary + npm<br/>root"]
+        CLI["cli<br/>ferrflow<br/>crate + binary + npm"]
+        CORE["core<br/>ferrflow-core"]
         WASM["ferrflow-wasm"]
         DOCS["docs/site<br/>@ferrflow/doc"]
     end
@@ -16,16 +17,18 @@ flowchart LR
         API["api<br/>ferrflow-api"]
         SITE["site<br/>@ferrflow/site"]
     end
-    CRATES[("crates.io<br/>ferrflow 7.x")]
+    CRATES[("crates.io<br/>ferrflow and ferrflow-core 7.x")]
 
-    WASM -->|path| CLI
+    CLI -->|"path, exact version, cli feature"| CORE
+    WASM -->|path| CORE
+    CORE -->|published first| CRATES
     CLI -->|published as| CRATES
-    API -->|"path, default-features = false"| CLI
+    API -->|path| CORE
     SITE -->|"sync-docs.mjs copies pages,<br/>changelog and schemas"| DOCS
     SITE -.->|"dependsOn, propagate patch"| CLI
 ```
 
-The API takes the CLI as a path dependency on the root, so both always build from the same commit.
+The API and the CLI both take `core` as a path dependency, so they always build from the same commit.
 
 ## From a commit to a published artefact
 

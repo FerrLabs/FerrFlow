@@ -2,8 +2,8 @@
 
 use libfuzzer_sys::fuzz_target;
 
-use ferrflow::config::FileFormat;
-use ferrflow::formats::get_handler;
+use ferrflow_core::config::FileFormat;
+use ferrflow_core::formats::get_handler;
 
 const FORMATS: &[FileFormat] = &[
     FileFormat::Cabal,

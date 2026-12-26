@@ -13,7 +13,7 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4"
 arbitrary = { version = "1", features = ["derive"] }
-ferrflow = { path = "..", default-features = false }
+ferrflow-core = { path = "../core" }
 
 [profile.release]
 debug = true

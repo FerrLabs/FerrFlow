@@ -752,7 +752,8 @@ This repository holds the CLI and the two services around it.
 
 | Folder | What | Serves |
 | --- | --- | --- |
-| `.` (root, `src/`, `npm/`, `ferrflow-wasm/`) | The `ferrflow` CLI and library | crates.io, npm, GitHub releases |
+| [`cli/`](cli) | The `ferrflow` binary and library, with everything only the command line needs (git, forges, publishers, hooks) | crates.io, npm (`npm/`), GitHub releases |
+| [`core/`](core) | `ferrflow-core`: config, versioning, changelog, version files and the JSON schemas, shared by the CLI, the API and `ferrflow-wasm/` | crates.io |
 | [`site/`](site) | Angular 22 + Analog + Tailwind site, EN and FR, prerendered | [ferrflow.com](https://ferrflow.com) |
 | [`api/`](api) | Rust + axum API: schema, validate, preview, latest, bot token | [api.ferrflow.com](https://api.ferrflow.com) |
 | [`docs/site/`](docs/site) | Documentation and changelog pages, published as `@ferrflow/doc` | rendered by the site at `/docs` |
@@ -761,7 +762,7 @@ Accounts, auth and billing are not here. They live in [FerrLabs-Cloud](https://g
 the one backend shared by every FerrLabs product. What is left here is FerrFlow-specific and needs no
 user session, so the API is entirely public.
 
-The API links the CLI as a library (`ferrflow` with `default-features = false`) instead of reimplementing it,
+The API links `ferrflow-core`, the library behind the CLI, instead of reimplementing it,
 so `validate` and `preview` answer exactly what the binary would answer. See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## License
@@ -770,9 +771,9 @@ Each folder keeps its own licence.
 
 | Path | Licence |
 | --- | --- |
-| Root, `src/`, `npm/`, `ferrflow-wasm/`, `fuzz/` | [MIT](LICENSE) |
+| Root, `cli/`, `core/`, `npm/`, `ferrflow-wasm/`, `fuzz/` | [MIT](LICENSE) |
 | `docs/site/` (`@ferrflow/doc`) | MIT, declared in its `package.json` |
 | `site/` | [MPL-2.0](site/LICENSE) |
 | `api/` | [MPL-2.0](api/LICENSE) |
 
-GitHub only shows the root licence. The crate and the npm packages published from the root are MIT only.
+GitHub only shows the root licence. The crates and the npm packages published from here are MIT only.

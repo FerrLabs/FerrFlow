@@ -1,0 +1,39 @@
+[package]
+name = "ferrflow-core"
+version = "7.37.8"
+edition = "2024"
+rust-version = "1.95"
+description = "Config, versioning, changelog and version-file logic shared by the FerrFlow CLI, API and wasm build"
+license = "MIT"
+repository = "https://github.com/FerrLabs/FerrFlow"
+homepage = "https://github.com/FerrLabs/FerrFlow"
+keywords = ["semver", "versioning", "monorepo", "changelog", "release"]
+categories = ["development-tools"]
+readme = "README.md"
+include = ["/src/**/*", "/schema/*.json", "/README.md", "/LICENSE"]
+
+[lints]
+workspace = true
+
+[features]
+cli = ["dep:clap", "dep:gix"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+json5 = "1.0"
+toml_edit = { version = "0.25", features = ["serde"] }
+semver = "1"
+regex = "1"
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+glob-match = "0.2"
+tracing = { version = "0.1" }
+tempfile = "3"
+serde_ignored = "0.1.14"
+strsim = "0.11.1"
+clap = { version = "4", features = ["derive"], optional = true }
+gix = { version = "0.91", default-features = false, features = ["sha1", "max-performance", "revision"], optional = true }
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }
