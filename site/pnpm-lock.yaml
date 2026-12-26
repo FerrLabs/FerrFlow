@@ -224,8 +224,8 @@ importers:
         specifier: ^5.20.0
         version: 5.20.0(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^2.3.0
-        version: 2.3.0(411593c682480faf8807e421db66886e)
+        specifier: ^2.4.0
+        version: 2.4.0(411593c682480faf8807e421db66886e)
       chart.js:
         specifier: ^4.5.1
         version: 4.6.3
@@ -849,15 +849,15 @@ packages:
     peerDependencies:
       tailwindcss: ^4.0.0
 
-  '@ferrlabs/ui-ng@2.3.0':
-    resolution: {integrity: sha512-cjudZ9teBxStskxTzoRJzwgK2HoMBdt/o4G5RDjCJW9B6yzVizPhO5iJMzTZPp3uUZqfJQ0sgCd8hi2+4G6wcg==}
+  '@ferrlabs/ui-ng@2.4.0':
+    resolution: {integrity: sha512-KtzQAb+NyycVM/tZF+cLIVLqX+AiYsQBJ6AuySrAmTtVJK9nsqu02vqaCz+GQvMgja6RnulIXb1eV65W3B/2vA==}
     peerDependencies:
       '@angular/cdk': ^22.0.0
       '@angular/common': ^22.0.0
       '@angular/core': ^22.0.0
       '@angular/forms': ^22.0.0
       '@angular/platform-browser': ^22.0.0
-      '@ferrlabs/ui-foundation': ^5.18.0
+      '@ferrlabs/ui-foundation': ^5.20.0
       marked: ^18.0.0
       marked-highlight: ^2.2.0
       prismjs: ^1.29.0
@@ -5103,7 +5103,7 @@ snapshots:
       '@fontsource/geist-sans': 5.3.0
       tailwindcss: 4.3.5
 
-  '@ferrlabs/ui-ng@2.3.0(411593c682480faf8807e421db66886e)':
+  '@ferrlabs/ui-ng@2.4.0(411593c682480faf8807e421db66886e)':
     dependencies:
       '@angular/cdk': 22.2.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
