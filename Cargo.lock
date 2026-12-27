@@ -114,9 +114,9 @@ dependencies = [
 
 [[package]]
 name = "archunit"
-version = "0.0.9"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "411b854dc1a5585274ce7ffd22a05565dfd7d9a1931be5b1b17da0ffc06fe657"
+checksum = "b2f0ddffb1d7b72125a36fb0c3376036abf91670c6a300adb6b71982a3e43c8b"
 dependencies = [
  "cargo_metadata",
  "proc-macro2",
@@ -1080,9 +1080,9 @@ dependencies = [
 
 [[package]]
 name = "ferrlabs-archtest"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a1497a85b1d344e45c06c00b0d9683defef530da1758a15da8b9f10720ae0828"
+checksum = "70a3d42e289af8c322ed9672f5e03f16115596d4885415a3ddd450be4f7800cf"
 dependencies = [
  "archunit",
  "proc-macro2",
