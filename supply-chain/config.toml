@@ -275,7 +275,7 @@ version = "1.0.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.ferrlabs-archtest]]
-version = "0.1.0"
+version = "0.1.1"
 criteria = "safe-to-run"
 
 [[exemptions.ff]]
