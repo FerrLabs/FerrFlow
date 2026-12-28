@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
+import wawoff2 from 'wawoff2';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WIDTH = 1200;
@@ -14,20 +15,27 @@ const INK_3 = '#64748b';
 const PAPER = '#faf8f4';
 const RULE = 'rgba(30, 41, 59, 0.14)';
 
-const font = (family, name, weight) => ({
+const font = async (family, name, weight) => ({
   name: family,
   weight,
   style: 'normal',
-  data: readFileSync(
-    join(root, `node_modules/@fontsource/${name}/files/${name}-latin-${weight}-normal.woff`),
+  data: Buffer.from(
+    await wawoff2.decompress(
+      readFileSync(
+        join(root, `node_modules/@fontsource/${name}/files/${name}-latin-${weight}-normal.woff2`),
+      ),
+    ),
   ),
 });
 
-const FONTS = [
-  font('Fraunces', 'fraunces', 400),
-  font('Fraunces', 'fraunces', 700),
-  font('DM Mono', 'dm-mono', 400),
-];
+const FONTS = [];
+for (const [family, name, weight] of [
+  ['Fraunces', 'fraunces', 400],
+  ['Fraunces', 'fraunces', 700],
+  ['DM Mono', 'dm-mono', 400],
+]) {
+  FONTS.push(await font(family, name, weight));
+}
 
 const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <line x1="6" y1="16" x2="14" y2="16" stroke="${ACCENT}" stroke-width="1.5" />
