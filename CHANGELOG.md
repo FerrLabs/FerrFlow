@@ -4,6 +4,12 @@ All notable changes to `ferrflow` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [7.37.9] - 2026-12-27
+
+### Bug Fixes
+
+- fix(deps): bump yanked ecdsa to 0.17.1 (#1642)
+
 ## [7.37.8] - 2026-12-08
 
 ### Bug Fixes

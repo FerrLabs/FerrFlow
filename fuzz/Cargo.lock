@@ -126,7 +126,7 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "ferrflow-core"
-version = "7.37.8"
+version = "7.37.9"
 dependencies = [
  "anyhow",
  "chrono",

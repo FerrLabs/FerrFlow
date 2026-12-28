@@ -1,6 +1,6 @@
 [package]
 name = "ferrflow-core"
-version = "7.37.8"
+version = "7.37.9"
 edition.workspace = true
 rust-version.workspace = true
 description = "Config, versioning, changelog and version-file logic shared by the FerrFlow CLI, API and wasm build"
