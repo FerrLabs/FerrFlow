@@ -452,8 +452,12 @@ jobs:
             version=$(cargo metadata --no-deps --format-version 1 \
               | jq -r --arg crate "$crate" '.packages[] | select(.name == $crate) | .version')
             if [ -z "$version" ]; then
-              echo "$crate is not part of this tag, skipping"
-              continue
+              if [ "$crate" = ferrflow-core ] && [ ! -e core/Cargo.toml ]; then
+                echo "This tag predates ferrflow-core, skipping it"
+                continue
+              fi
+              echo "::error::$crate is not a member of this workspace"
+              exit 1
             fi
             index="$RUNNER_TEMP/$crate.index"
             status=$(curl -sSL --retry 5 -o "$index" -w '%{http_code}' "https://index.crates.io/fe/rr/$crate")

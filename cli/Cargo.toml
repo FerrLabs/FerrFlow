@@ -10,7 +10,7 @@ homepage.workspace = true
 keywords.workspace = true
 categories = ["command-line-utilities", "development-tools"]
 readme = "../README.md"
-include = ["/src/**/*", "/LICENSE"]
+include = ["/src/**/*", "/LICENSE", "/CHANGELOG.md"]
 
 [[bin]]
 name = "ferrflow"
