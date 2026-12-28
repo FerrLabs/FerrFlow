@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.59] - 2026-12-28
+
+### Bug Fixes
+
+- fix(ci): get the Sonar quality gate green on main (#1657)
+
 ## [2026.12.58] - 2026-12-28
 
 ### Refactoring
