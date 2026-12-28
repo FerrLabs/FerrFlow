@@ -273,11 +273,11 @@ importers:
         specifier: ^22.0.0
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
       '@fontsource/dm-mono':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/fraunces':
-        specifier: ^5.3.0
-        version: 5.3.2
+        specifier: ^6.0.0
+        version: 6.0.1
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -878,8 +878,14 @@ packages:
   '@fontsource/dm-mono@5.3.1':
     resolution: {integrity: sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg==}
 
+  '@fontsource/dm-mono@6.0.0':
+    resolution: {integrity: sha512-knmW0cowFabJA93RJrzMz5rxobl29d4GfeU96w6DgW8zLBSgFMhj+qe/+BXs7lhRq2GrVwQXBwp7LncI6LGOkg==}
+
   '@fontsource/fraunces@5.3.2':
     resolution: {integrity: sha512-l14CWHpshd4LpLBQKL9EqVq7i7MD3ku3VZHjmSuH5UVaGSA6jl1zEWoNroEuRslzJHOcoP8CIz8zOru+5oWReQ==}
+
+  '@fontsource/fraunces@6.0.1':
+    resolution: {integrity: sha512-+ZRKLvssH9g28GOEVo3OQC+pk25I+ipSUQSAUivgw3D0Gml0uX1EKq7ZbhNj8ETBLhiJLwD0z1h5MZAc3JSVoA==}
 
   '@fontsource/geist-sans@5.3.0':
     resolution: {integrity: sha512-AmG7cE1AvE4NHROPaOl1sN+a02cB5xy6pA/ZV76HXqWTCsJTV2SCBc9DTFHfJqnVOODm7HhXIYtUIb75NP5QXQ==}
@@ -4986,7 +4992,11 @@ snapshots:
 
   '@fontsource/dm-mono@5.3.1': {}
 
+  '@fontsource/dm-mono@6.0.0': {}
+
   '@fontsource/fraunces@5.3.2': {}
+
+  '@fontsource/fraunces@6.0.1': {}
 
   '@fontsource/geist-sans@5.3.0': {}
 
