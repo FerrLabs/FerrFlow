@@ -5,7 +5,7 @@ edition = "2024"
 license = "MPL-2.0"
 publish = false
 authors = ["FerrLabs"]
-rust-version = "1.95"
+rust-version.workspace = true
 
 [features]
 fuzzing = []
@@ -43,9 +43,9 @@ ferrlabs-api-version = { version = "1.0.0" }
 
 # The FerrFlow CLI core, linked as a library so `/validate`, `/preview` and
 # `/schema` answer with the exact same code the CLI runs — there is no second
-# implementation that can drift. `default-features = false` drops the `cli`
-# feature, so none of the git/process machinery comes along.
-ferrflow = { path = "..", default-features = false }
+# implementation that can drift. Its `cli` feature stays off, so none of the
+# git/process machinery comes along.
+ferrflow-core = { path = "../core" }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "test-util"] }

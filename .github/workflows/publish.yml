@@ -260,17 +260,17 @@ jobs:
         # downstream supply-chain scanners (grype, trivy, Xray, Anchore).
         #
         # cargo-cyclonedx 0.5.x has no package selector (`-p` is rejected)
-        # and writes one SBOM next to every workspace Cargo.toml. The root
-        # manifest is the `ferrflow` package, so `./sbom.json` is the file
-        # we keep; the `ferrflow-wasm` member's SBOM is left unused.
+        # and writes one SBOM next to every member's Cargo.toml. `cli/` is
+        # the `ferrflow` package, so `cli/sbom.json` is the file we keep;
+        # the other members' SBOMs are left unused.
         run: |
           set -euo pipefail
           cargo cyclonedx --format json --override-filename sbom
-          if [ ! -f sbom.json ]; then
-            echo "ERROR: cargo cyclonedx produced no root sbom.json" >&2
+          if [ ! -f cli/sbom.json ]; then
+            echo "ERROR: cargo cyclonedx produced no cli/sbom.json" >&2
             exit 1
           fi
-          mv sbom.json artifacts/sbom.cdx.json
+          mv cli/sbom.json artifacts/sbom.cdx.json
           echo "SBOM size: $(wc -c < artifacts/sbom.cdx.json) bytes"
 
       - name: Sign SBOM with cosign (keyless)
@@ -443,9 +443,35 @@ jobs:
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
       - uses: rust-lang/crates-io-auth-action@c6f97d42243bad5fab37ca0427f495c86d5b1a18 # v1.0.5
         id: crates-io-auth
-      - run: cargo publish
+      - name: Publish ferrflow-core, then ferrflow
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.crates-io-auth.outputs.token }}
+        run: |
+          set -euo pipefail
+          for crate in ferrflow-core ferrflow; do
+            version=$(cargo metadata --no-deps --format-version 1 \
+              | jq -r --arg crate "$crate" '.packages[] | select(.name == $crate) | .version')
+            if [ -z "$version" ]; then
+              if [ "$crate" = ferrflow-core ] && [ ! -e core/Cargo.toml ]; then
+                echo "This tag predates ferrflow-core, skipping it"
+                continue
+              fi
+              echo "::error::$crate is not a member of this workspace"
+              exit 1
+            fi
+            index="$RUNNER_TEMP/$crate.index"
+            status=$(curl -sSL --retry 5 -o "$index" -w '%{http_code}' "https://index.crates.io/fe/rr/$crate")
+            case "$status" in
+              200) ;;
+              404) : > "$index" ;;
+              *) echo "::error::crates.io index answered $status for $crate"; exit 1 ;;
+            esac
+            if jq -Rne --arg version "$version" 'any(inputs | fromjson?; .vers == $version)' "$index" > /dev/null; then
+              echo "$crate $version is already on crates.io, skipping"
+              continue
+            fi
+            cargo publish -p "$crate"
+          done
 
   publish-npm:
     name: Publish npm

@@ -2,7 +2,7 @@
 
 use libfuzzer_sys::fuzz_target;
 
-use ferrflow::config::{ConfigFileFormat, format_handler};
+use ferrflow_core::config::{ConfigFileFormat, format_handler};
 
 const FORMATS: &[ConfigFileFormat] = &[
     ConfigFileFormat::Json,

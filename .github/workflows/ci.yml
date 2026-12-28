@@ -50,11 +50,13 @@ jobs:
         run: cargo fmt --check
       - name: Clippy
         run: cargo clippy -- -D warnings
-      # The wasm package builds the library with default-features off, a
+      # The wasm package builds ferrflow-core with its `cli` feature off, a
       # configuration nothing else in CI compiles. Without this, a module
       # that reaches for a cli-gated dependency only fails at publish time.
       - name: Check the no-cli build surface
-        run: cargo check -p ferrflow-wasm
+        run: |
+          cargo check -p ferrflow-wasm
+          cargo check -p ferrflow --lib --no-default-features
       - name: Tests (nextest)
         run: cargo nextest run --no-fail-fast
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -1016,7 +1018,7 @@ jobs:
       - name: Build ferrflow
         run: cargo build --release
       # Git identity is configured by the binary itself (see
-      # ensure_bot_token in src/bot_token.rs) when FERRFLOW_BOT=true.
+      # ensure_bot_token in cli/src/bot_token.rs) when FERRFLOW_BOT=true.
       # Before the release, not after: `auto_stage_new_files` diffs the dirty
       # set around each hook, so anything already modified when ferrflow starts
       # is invisible to it. The hook reads this path and writes into

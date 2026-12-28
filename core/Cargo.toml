@@ -1,0 +1,39 @@
+[package]
+name = "ferrflow-core"
+version = "7.37.9"
+edition.workspace = true
+rust-version.workspace = true
+description = "Config, versioning, changelog and version-file logic shared by the FerrFlow CLI, API and wasm build"
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories = ["development-tools"]
+readme = "README.md"
+include = ["/src/**/*", "/schema/*.json", "/README.md", "/LICENSE"]
+
+[lints]
+workspace = true
+
+[features]
+cli = ["dep:clap", "dep:gix"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+json5.workspace = true
+toml_edit.workspace = true
+semver.workspace = true
+regex.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+glob-match.workspace = true
+tracing.workspace = true
+tempfile.workspace = true
+serde_ignored = "0.1.14"
+strsim = "0.11.1"
+clap = { workspace = true, optional = true }
+gix = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }

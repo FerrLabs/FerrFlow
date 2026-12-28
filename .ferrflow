@@ -12,7 +12,8 @@
       "path": ".",
       "changelog": "CHANGELOG.md",
       "sharedPaths": [
-        "src/"
+        "cli/src/",
+        "core/src/"
       ],
       "tagTemplate": "v{version}",
       "latestTag": "latest",
@@ -24,8 +25,17 @@
       },
       "versionedFiles": [
         {
-          "path": "Cargo.toml",
+          "path": "cli/Cargo.toml",
           "format": "toml"
+        },
+        {
+          "path": "core/Cargo.toml",
+          "format": "toml"
+        },
+        {
+          "path": "cli/Cargo.toml",
+          "format": "txt",
+          "selector": "(?m)^ferrflow-core = .*version = \"=([^\"]+)\""
         },
         {
           "path": "npm/package.json",

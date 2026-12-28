@@ -7,10 +7,10 @@ use axum::{
 
 use crate::error::{ApiError, code};
 
-const SCHEMA: &str = ferrflow::schema::BUNDLED_SCHEMA;
+const SCHEMA: &str = ferrflow_core::schema::BUNDLED_SCHEMA;
 
 fn current_major() -> u64 {
-    ferrflow::VERSION
+    ferrflow_core::VERSION
         .split('.')
         .next()
         .and_then(|s| s.parse().ok())
@@ -63,7 +63,7 @@ mod tests {
 
     #[test]
     fn current_major_matches_the_linked_library() {
-        let expected: u64 = ferrflow::VERSION
+        let expected: u64 = ferrflow_core::VERSION
             .split('.')
             .next()
             .unwrap()

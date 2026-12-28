@@ -5,7 +5,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const target = path.join(root, "docs", "site", "data");
 
-const schemaSource = path.join(root, "schema");
+const schemaSource = path.join(root, "core", "schema");
 const schemaTarget = path.join(target, "schema");
 
 fs.rmSync(schemaTarget, { recursive: true, force: true });

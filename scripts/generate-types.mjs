@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { compile } from 'json-schema-to-typescript';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const schema = JSON.parse(readFileSync(join(root, 'schema/ferrflow.json'), 'utf8'));
+const schema = JSON.parse(readFileSync(join(root, 'core/schema/ferrflow.json'), 'utf8'));
 
 for (const hook of Object.values(schema.$defs.hooks.properties)) {
   if (hook.type === 'string' && !hook.enum) {
