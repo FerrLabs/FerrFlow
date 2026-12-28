@@ -119,19 +119,25 @@ const checks = routes.length + UNKNOWN_DOCS.size * 2;
 async function worker() {
   const staticContext = await newContext({ javaScriptEnabled: false });
   const liveContext = await newContext();
-  for (let path = queue.shift(); path; path = queue.shift()) {
+  const drain = async () => {
+    const path = queue.shift();
+    if (!path) return;
     const found = await checkRoute(path, staticContext, liveContext);
     if (found.length) failures.push({ path, found });
-  }
+    await drain();
+  };
+  await drain();
 }
 
 async function checkClientNavigations() {
   const staticContext = await newContext({ javaScriptEnabled: false });
   const liveContext = await newContext();
-  for (const path of UNKNOWN_DOCS) {
-    const found = await checkClientNavigation(path, staticContext, liveContext);
-    if (found.length) failures.push({ path: `${KNOWN_DOCS_PAGE} -> ${path}`, found });
-  }
+  await Promise.all(
+    [...UNKNOWN_DOCS].map(async (path) => {
+      const found = await checkClientNavigation(path, staticContext, liveContext);
+      if (found.length) failures.push({ path: `${KNOWN_DOCS_PAGE} -> ${path}`, found });
+    }),
+  );
 }
 
 try {
