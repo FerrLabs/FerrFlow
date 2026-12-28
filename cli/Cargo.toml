@@ -1,6 +1,6 @@
 [package]
 name = "ferrflow"
-version = "7.37.9"
+version = "7.37.10"
 edition.workspace = true
 rust-version.workspace = true
 description = "Universal semantic versioning for monorepos and classic repos"
@@ -28,7 +28,7 @@ default = ["cli"]
 cli = ["ferrflow-core/cli", "dep:gix", "dep:gix-traverse", "dep:gix-diff", "dep:ureq", "dep:clap", "dep:clap_complete", "dep:colored", "dep:mimalloc", "dep:rayon", "dep:tracing-subscriber", "dep:serde_norway", "dep:libc", "dep:windows-sys"]
 
 [dependencies]
-ferrflow-core = { path = "../core", version = "=7.37.9" }
+ferrflow-core = { path = "../core", version = "=7.37.10" }
 serde.workspace = true
 serde_json.workspace = true
 json5.workspace = true

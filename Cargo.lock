@@ -995,7 +995,7 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "ferrflow"
-version = "7.37.9"
+version = "7.37.10"
 dependencies = [
  "anyhow",
  "base64",
@@ -1031,7 +1031,7 @@ dependencies = [
 
 [[package]]
 name = "ferrflow-api"
-version = "2026.12.1"
+version = "2026.12.2"
 dependencies = [
  "anyhow",
  "axum",
@@ -1056,7 +1056,7 @@ dependencies = [
 
 [[package]]
 name = "ferrflow-core"
-version = "7.37.9"
+version = "7.37.10"
 dependencies = [
  "anyhow",
  "chrono",
@@ -1078,7 +1078,7 @@ dependencies = [
 
 [[package]]
 name = "ferrflow-wasm"
-version = "7.37.9"
+version = "7.37.10"
 dependencies = [
  "ferrflow-core",
  "serde",

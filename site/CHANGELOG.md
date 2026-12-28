@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.58] - 2026-12-28
+
+### Refactoring
+
+- refactor: split the CLI into cli/ and core/ (#1645)
+
 ## [2026.12.55] - 2026-12-27
 
 ## [2026.12.50] - 2026-12-26
