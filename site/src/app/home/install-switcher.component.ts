@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { TabComponent, TabsComponent } from '@ferrlabs/ui-ng';
+import { ChangeDetectionStrategy, Component, inject, LOCALE_ID, signal } from '@angular/core';
+import { resolveLocale, TabComponent, TabsComponent, withLocaleBase } from '@ferrlabs/ui-ng';
+import { ACTION_MAJOR } from './action-version';
 import { CopyCommandComponent } from './copy-command.component';
 
 interface InstallMethod {
@@ -14,14 +15,16 @@ interface InstallMethod {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CopyCommandComponent, TabsComponent, TabComponent],
   templateUrl: './install-switcher.component.html',
-  styleUrl: './install-switcher.component.css',
+  styleUrls: ['./home-link.css', './install-switcher.component.css'],
 })
 export class InstallSwitcherComponent {
-  readonly actionMajor = input.required<string>();
-
   protected readonly tabsLabel = $localize`:@@install.tabsLabel:Install method`;
+  protected readonly installDocsHref = withLocaleBase(
+    resolveLocale(inject(LOCALE_ID)),
+    '/docs/installation/',
+  );
 
-  protected readonly methods = computed<readonly InstallMethod[]>(() => [
+  protected readonly methods: readonly InstallMethod[] = [
     { id: 'cargo', label: 'Cargo', command: 'cargo install ferrflow', prompt: true },
     { id: 'npm', label: 'npm', command: 'npm install -D ferrflow', prompt: true },
     {
@@ -33,10 +36,10 @@ export class InstallSwitcherComponent {
     {
       id: 'action',
       label: 'GitHub Actions',
-      command: `- uses: FerrLabs/FerrFlow@${this.actionMajor()}\n  env:\n    GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}`,
+      command: `- uses: FerrLabs/FerrFlow@${ACTION_MAJOR}\n  env:\n    GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}`,
       prompt: false,
     },
-  ]);
+  ];
 
   protected readonly selected = signal('cargo');
 

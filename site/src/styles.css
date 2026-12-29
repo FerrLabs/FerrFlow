@@ -127,8 +127,9 @@ samp {
   }
 }
 
-.section {
-  padding: 96px 0;
+flr-landing {
+  --flr-landing-accent: color-mix(in srgb, var(--color-accent) 72%, var(--color-ferrlabs-slate));
+  --font-display-weight: 600;
 }
 
 .mono {

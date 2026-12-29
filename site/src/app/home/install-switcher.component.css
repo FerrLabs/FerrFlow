@@ -1,6 +1,7 @@
 :host {
   display: block;
   min-width: 0;
+  scroll-margin-top: 96px;
 }
 flr-tabs {
   margin-bottom: 12px;
@@ -36,4 +37,12 @@ flr-tabs {
   outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
   border-radius: 999px;
+}
+.install-more {
+  margin-top: 12px;
+}
+@media (min-width: 901px) {
+  :host {
+    scroll-margin-top: 240px;
+  }
 }

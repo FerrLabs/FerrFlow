@@ -1,5 +1,5 @@
 <flr-tabs mode="panel" [ariaLabel]="tabsLabel">
-  @for (m of methods(); track m.id) {
+  @for (m of methods; track m.id) {
     <flr-tab
       [label]="m.label"
       [active]="selected() === m.id"
@@ -8,7 +8,7 @@
     />
   }
 </flr-tabs>
-@for (m of methods(); track m.id) {
+@for (m of methods; track m.id) {
   <div
     role="tabpanel"
     [id]="'install-panel-' + m.id"
@@ -18,3 +18,6 @@
     <flr-copy-command [command]="m.command" [prompt]="m.prompt" />
   </div>
 }
+<a class="home-link install-more" [href]="installDocsHref" i18n="@@home.install.all"
+  >See all install methods</a
+>
