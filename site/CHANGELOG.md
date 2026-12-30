@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.63] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-foundation to ^5.20.1 (#1675)
+
 ## [2026.12.62] - 2026-12-29
 
 ### Bug Fixes
