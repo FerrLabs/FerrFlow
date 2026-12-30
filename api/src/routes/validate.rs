@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 use axum::Json;
-use ferrflow::validate::{ValidationEntry, ValidationLevel, ValidationResult, validate_files};
+use ferrflow_core::validate::{ValidationEntry, ValidationLevel, ValidationResult, validate_files};
 use serde::Deserialize;
 
 use crate::engine;

@@ -4,6 +4,24 @@ All notable changes to `ferrflow` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [7.37.11] - 2026-12-28
+
+### Bug Fixes
+
+- fix(ci): get the Sonar quality gate green on main (#1657)
+
+## [7.37.10] - 2026-12-28
+
+### Refactoring
+
+- refactor: split the CLI into cli/ and core/ (#1645)
+
+## [7.37.9] - 2026-12-27
+
+### Bug Fixes
+
+- fix(deps): bump yanked ecdsa to 0.17.1 (#1642)
+
 ## [7.37.8] - 2026-12-08
 
 ### Bug Fixes

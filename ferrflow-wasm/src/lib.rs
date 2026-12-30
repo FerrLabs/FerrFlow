@@ -1,9 +1,9 @@
 use wasm_bindgen::prelude::*;
 
-use ferrflow::changelog::{self, GitLog};
-use ferrflow::config::{self, Config, ConfigFormatHandler};
-use ferrflow::conventional_commits;
-use ferrflow::versioning;
+use ferrflow_core::changelog::{self, GitLog};
+use ferrflow_core::config::{self, Config, ConfigFormatHandler};
+use ferrflow_core::conventional_commits;
+use ferrflow_core::versioning;
 
 #[wasm_bindgen]
 pub fn determine_bump(message: &str, formats_json: Option<String>) -> Result<String, JsError> {
@@ -24,19 +24,19 @@ pub fn compute_next_version(
     version_template: Option<String>,
 ) -> Result<String, JsError> {
     let bump_type = match bump {
-        "major" => ferrflow::conventional_commits::BumpType::Major,
-        "minor" => ferrflow::conventional_commits::BumpType::Minor,
-        "patch" => ferrflow::conventional_commits::BumpType::Patch,
-        _ => ferrflow::conventional_commits::BumpType::None,
+        "major" => ferrflow_core::conventional_commits::BumpType::Major,
+        "minor" => ferrflow_core::conventional_commits::BumpType::Minor,
+        "patch" => ferrflow_core::conventional_commits::BumpType::Patch,
+        _ => ferrflow_core::conventional_commits::BumpType::None,
     };
 
     let strategy_type = match strategy {
-        "calver" => ferrflow::config::VersioningStrategy::Calver,
-        "calver-short" => ferrflow::config::VersioningStrategy::CalverShort,
-        "calver-seq" => ferrflow::config::VersioningStrategy::CalverSeq,
-        "sequential" => ferrflow::config::VersioningStrategy::Sequential,
-        "zerover" => ferrflow::config::VersioningStrategy::Zerover,
-        _ => ferrflow::config::VersioningStrategy::Semver,
+        "calver" => ferrflow_core::config::VersioningStrategy::Calver,
+        "calver-short" => ferrflow_core::config::VersioningStrategy::CalverShort,
+        "calver-seq" => ferrflow_core::config::VersioningStrategy::CalverSeq,
+        "sequential" => ferrflow_core::config::VersioningStrategy::Sequential,
+        "zerover" => ferrflow_core::config::VersioningStrategy::Zerover,
+        _ => ferrflow_core::config::VersioningStrategy::Semver,
     };
 
     versioning::compute_next_version(

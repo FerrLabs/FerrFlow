@@ -2,9 +2,9 @@
 
 use libfuzzer_sys::fuzz_target;
 
-use ferrflow::changelog::{self, ChangelogRender, GitLog};
-use ferrflow::config::{ChangelogConfig, CommitFormats};
-use ferrflow::conventional_commits::determine_bump;
+use ferrflow_core::changelog::{self, ChangelogRender, GitLog};
+use ferrflow_core::config::{ChangelogConfig, CommitFormats};
+use ferrflow_core::conventional_commits::determine_bump;
 
 const VERSION: &str = "1.2.3";
 

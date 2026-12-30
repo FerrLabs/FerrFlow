@@ -22,7 +22,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}${{ startsWith(github.event.head_commit.message, 'chore(release):') && format('-{0}', github.sha) || '' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event.action == 'synchronize' }}
 
 permissions:
   contents: read
@@ -50,11 +50,13 @@ jobs:
         run: cargo fmt --check
       - name: Clippy
         run: cargo clippy -- -D warnings
-      # The wasm package builds the library with default-features off, a
+      # The wasm package builds ferrflow-core with its `cli` feature off, a
       # configuration nothing else in CI compiles. Without this, a module
       # that reaches for a cli-gated dependency only fails at publish time.
       - name: Check the no-cli build surface
-        run: cargo check -p ferrflow-wasm
+        run: |
+          cargo check -p ferrflow-wasm
+          cargo check -p ferrflow --lib --no-default-features
       - name: Tests (nextest)
         run: cargo nextest run --no-fail-fast
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -71,7 +73,7 @@ jobs:
   kani:
     name: Kani
     needs: changes
-    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@980ec377d9c8e859704bb6a6e3c7b43cac0b2287 # main
     if: needs.changes.outputs.cli == 'true' && (github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore(release):'))
 
   msrv:
@@ -210,7 +212,7 @@ jobs:
 
       - name: Generate fixtures
         if: steps.fixture-cache.outputs.cache-hit != 'true'
-        uses: FerrLabs/Fixtures@75b56d6636999f0220ff109eda66f665b56884a7 # v1.4.2 (packed repos)
+        uses: FerrLabs/Fixtures@19eef916e92132faf84877087678e6e3f9e15931 # v1.4.3 (packed repos)
         with:
           definitions: tests/fixtures/definitions
 
@@ -581,7 +583,7 @@ jobs:
           lookup-only: true
       - name: Generate benchmark fixtures
         if: steps.bench-cache.outputs.cache-hit != 'true'
-        uses: FerrLabs/Fixtures@75b56d6636999f0220ff109eda66f665b56884a7 # v1.4.2 (packed repos)
+        uses: FerrLabs/Fixtures@19eef916e92132faf84877087678e6e3f9e15931 # v1.4.3 (packed repos)
         with:
           definitions: benchmarks/fixtures/definitions
           generated-dir: bench-fixtures
@@ -856,7 +858,7 @@ jobs:
   coverage:
     name: Coverage
     needs: changes
-    if: needs.changes.outputs.cli == 'true'
+    if: github.event_name != 'pull_request' || needs.changes.outputs.cli == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -886,7 +888,7 @@ jobs:
   site-coverage:
     name: Site coverage
     needs: changes
-    if: needs.changes.outputs.site == 'true'
+    if: github.event_name != 'pull_request' || needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -915,7 +917,7 @@ jobs:
   sonarqube:
     needs: [version, coverage, site-coverage]
     if: ${{ !cancelled() && needs.version.result == 'success' && needs.coverage.result != 'failure' && needs.site-coverage.result != 'failure' }}
-    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@980ec377d9c8e859704bb6a6e3c7b43cac0b2287 # main
     with:
       runner: ubuntu-latest
       project-key: ferrflow
@@ -933,7 +935,7 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       pull-requests: read
-    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@980ec377d9c8e859704bb6a6e3c7b43cac0b2287 # main
     with:
       runner: ubuntu-latest
 
@@ -942,7 +944,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@980ec377d9c8e859704bb6a6e3c7b43cac0b2287 # main
     secrets: inherit
 
   all-passed:
@@ -972,7 +974,7 @@ jobs:
       - sonarqube
     if: always()
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@949fd6f33b1e34ca9626d4f5a51b4bc93399cd68 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@980ec377d9c8e859704bb6a6e3c7b43cac0b2287 # main
     with:
       needs: ${{ toJSON(needs) }}
       allow-skipped: ${{ format('test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site image-api image-site coverage site-coverage sonarqube{0}', github.event_name != 'pull_request' && ' title' || '') }}
@@ -1016,7 +1018,7 @@ jobs:
       - name: Build ferrflow
         run: cargo build --release
       # Git identity is configured by the binary itself (see
-      # ensure_bot_token in src/bot_token.rs) when FERRFLOW_BOT=true.
+      # ensure_bot_token in cli/src/bot_token.rs) when FERRFLOW_BOT=true.
       # Before the release, not after: `auto_stage_new_files` diffs the dirty
       # set around each hook, so anything already modified when ferrflow starts
       # is invisible to it. The hook reads this path and writes into

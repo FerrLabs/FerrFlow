@@ -995,7 +995,7 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "ferrflow"
-version = "7.37.8"
+version = "7.37.11"
 dependencies = [
  "anyhow",
  "base64",
@@ -1005,6 +1005,7 @@ dependencies = [
  "clap_complete",
  "colored",
  "criterion",
+ "ferrflow-core",
  "gix",
  "gix-diff",
  "gix-traverse",
@@ -1013,18 +1014,15 @@ dependencies = [
  "json5",
  "libc",
  "mimalloc",
- "proptest",
  "rayon",
  "regex",
  "semver",
  "serde",
- "serde_ignored",
  "serde_json",
  "serde_norway",
  "sha2",
- "strsim",
  "tempfile",
- "toml_edit 0.25.21+spec-1.1.0",
+ "toml_edit 0.25.22+spec-1.1.0",
  "tracing",
  "tracing-subscriber",
  "ureq",
@@ -1033,12 +1031,12 @@ dependencies = [
 
 [[package]]
 name = "ferrflow-api"
-version = "2026.12.1"
+version = "2026.12.2"
 dependencies = [
  "anyhow",
  "axum",
  "chrono",
- "ferrflow",
+ "ferrflow-core",
  "ferrlabs-api-version",
  "ferrlabs-archtest",
  "hex",
@@ -1057,10 +1055,32 @@ dependencies = [
 ]
 
 [[package]]
-name = "ferrflow-wasm"
-version = "7.37.8"
+name = "ferrflow-core"
+version = "7.37.11"
 dependencies = [
- "ferrflow",
+ "anyhow",
+ "chrono",
+ "clap",
+ "gix",
+ "glob-match",
+ "json5",
+ "proptest",
+ "regex",
+ "semver",
+ "serde",
+ "serde_ignored",
+ "serde_json",
+ "strsim",
+ "tempfile",
+ "toml_edit 0.25.22+spec-1.1.0",
+ "tracing",
+]
+
+[[package]]
+name = "ferrflow-wasm"
+version = "7.37.11"
+dependencies = [
+ "ferrflow-core",
  "serde",
  "serde_json",
  "wasm-bindgen",
@@ -1080,13 +1100,13 @@ dependencies = [
 
 [[package]]
 name = "ferrlabs-archtest"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "448b6d1c3c7ef10edad54c0387fb95b6418b1d959c5c12ec4910b67306a733fc"
+checksum = "a1497a85b1d344e45c06c00b0d9683defef530da1758a15da8b9f10720ae0828"
 dependencies = [
  "archunit",
  "proc-macro2",
- "syn 2.0.119",
+ "syn 3.0.10",
  "thiserror 2.0.21",
 ]
 
@@ -2400,9 +2420,9 @@ dependencies = [
 
 [[package]]
 name = "json5"
-version = "1.3.8"
+version = "1.3.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c1d229cedc4e210dd2e2a6cdc59e36ce28e7338fb69367d0d2566e26de7d599"
+checksum = "0d1672679379015593bb4adffc62d139851f65db627fafc8eb140efef83cfab6"
 dependencies = [
  "serde",
  "ucd-trie",
@@ -2439,9 +2459,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "libc"
-version = "0.2.191"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "libmimalloc-sys"
@@ -3882,9 +3902,9 @@ dependencies = [
 
 [[package]]
 name = "toml_edit"
-version = "0.25.21+spec-1.1.0"
+version = "0.25.22+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
+checksum = "6b9e2f174230a9e221833335599d494f42b5888d57ba05bad4ea1eea52708a79"
 dependencies = [
  "indexmap",
  "serde_core",
@@ -4138,9 +4158,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
 name = "ureq"
-version = "3.6.0"
+version = "3.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4"
+checksum = "b019e091c7f0b7d69ff216293c10bfaffc2073516b55ee4bb38e897fbed17559"
 dependencies = [
  "base64",
  "cookie_store",
@@ -4158,9 +4178,9 @@ dependencies = [
 
 [[package]]
 name = "ureq-proto"
-version = "0.7.2"
+version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57"
+checksum = "c52bf72dd94070b2931265ffa590a5a6db92a6878e1795ce0c5591196edb0704"
 dependencies = [
  "base64",
  "http",

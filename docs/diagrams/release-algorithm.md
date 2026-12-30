@@ -93,7 +93,8 @@ flowchart LR
     D --> LOCK["lockfiles"]
 ```
 
-18 modules under `src/formats/`, each owning one file shape and each carrying its own tests. A
+15 modules under `core/src/formats/`, each owning one file shape and each carrying its own tests (lockfile refresh
+and dependents, which only the CLI runs, are in `cli/src/formats/`). A
 format writer edits **in place** rather than reserialising — reformatting a user's manifest is a
 bug, not a side effect, so the writers splice the version and leave everything else byte-identical.
 
