@@ -1,7 +1,7 @@
 # Homepage samples
 
 The terminal output on the homepage is real FerrFlow output, pasted into
-`src/app/home/home.content.ts`. `release-sample.sh` rebuilds the invented monorepo it comes from
+`src/app/home/home.samples.ts`. `release-sample.sh` rebuilds the invented monorepo it comes from
 (`engine`, `gateway`, `console`) and prints each command with its output:
 
 ```bash

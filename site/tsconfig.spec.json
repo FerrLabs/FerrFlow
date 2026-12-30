@@ -2,7 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist/out-tsc-spec",
-    "types": ["node"],
+    "types": ["node", "@angular/localize"],
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
