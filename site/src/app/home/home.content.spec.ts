@@ -75,7 +75,9 @@ describe('homeContent', () => {
     const missing = hrefs(homeContent('en', SPEED))
       .filter((href) => href.startsWith('/docs/'))
       .map((href) => href.slice('/docs/'.length).replace(/\/$/, ''))
-      .filter((slug) => !existsSync(new URL(`../../content/docs-en/${slug}.md`, import.meta.url)));
+      .filter(
+        (slug) => !existsSync(new URL(`../../../../docs/site/docs-en/${slug}.md`, import.meta.url)),
+      );
     assert.deepEqual(missing, []);
   });
 
