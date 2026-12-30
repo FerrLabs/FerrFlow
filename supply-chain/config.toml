@@ -463,7 +463,7 @@ version = "1.5.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.libmimalloc-sys]]
-version = "0.1.49"
+version = "3.7.3"
 criteria = "safe-to-deploy"
 
 [[exemptions.linux-raw-sys]]
@@ -491,7 +491,7 @@ version = "0.9.11"
 criteria = "safe-to-deploy"
 
 [[exemptions.mimalloc]]
-version = "0.1.52"
+version = "3.7.3"
 criteria = "safe-to-deploy"
 
 [[exemptions.mime]]
