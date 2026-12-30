@@ -1,0 +1,86 @@
+[package]
+name = "ferrflow"
+version = "7.37.11"
+edition.workspace = true
+rust-version.workspace = true
+description = "Universal semantic versioning for monorepos and classic repos"
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories = ["command-line-utilities", "development-tools"]
+readme = "../README.md"
+include = ["/src/**/*", "/LICENSE", "/CHANGELOG.md"]
+
+[[bin]]
+name = "ferrflow"
+path = "src/main.rs"
+
+[lib]
+name = "ferrflow"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[features]
+default = ["cli"]
+cli = ["ferrflow-core/cli", "dep:gix", "dep:gix-traverse", "dep:gix-diff", "dep:ureq", "dep:clap", "dep:clap_complete", "dep:colored", "dep:mimalloc", "dep:rayon", "dep:tracing-subscriber", "dep:serde_norway", "dep:libc", "dep:windows-sys"]
+
+[dependencies]
+ferrflow-core = { path = "../core", version = "=7.37.11" }
+serde.workspace = true
+serde_json.workspace = true
+json5.workspace = true
+toml_edit.workspace = true
+semver.workspace = true
+base64 = "0.23"
+regex.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+glob-match.workspace = true
+
+# CLI-only dependencies
+clap = { workspace = true, features = ["env"], optional = true }
+clap_complete = { version = "4", optional = true }
+colored = { version = "3", optional = true }
+gix = { workspace = true, optional = true }
+gix-traverse = { version = "0.65", optional = true }
+gix-diff = { version = "0.71", default-features = false, features = ["sha1"], optional = true }
+ureq = { version = "3", features = ["json"], optional = true }
+# YAML source configs for `ferrflow migrate` (cli-only). Maintained serde_yaml fork.
+serde_norway = { version = "0.9", optional = true }
+sha2 = "0.11.0"
+hex = "0.4.3"
+# mimalloc: faster allocator for the CLI hot paths (TagIndex::build,
+# revwalk, regex captures). Typical 5-15% wall-time win on alloc-heavy
+# workloads — see #507. CLI-only (no value for the wasm build).
+mimalloc = { version = "0.1", default-features = false, optional = true }
+# rayon: data-parallel per-package planning compute (#476). CLI-only —
+# the wasm build does no git/monorepo scanning, so it must not pull rayon.
+rayon = { version = "1", optional = true }
+# tracing: structured logging foundation (#513). The macro facade is
+# always compiled (it no-ops without an installed subscriber) so shared
+# code reachable from the wasm build can emit events. Only the subscriber
+# — human (custom message-only) + JSON fmt layers plus EnvFilter
+# (RUST_LOG / verbose) — is CLI-only; the wasm build installs none.
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "fmt", "env-filter", "json"], optional = true }
+# tempfile is used at runtime by the TS config loader to drop the
+# generated wrapper script in a directory we own (security: writing into
+# the user's config directory is a symlink TOCTOU). Tests also use it.
+tempfile.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101", optional = true, features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Threading"] }
+
+[dev-dependencies]
+cargo-husky = { version = "1", default-features = false, features = ["user-hooks"] }
+criterion = { version = "0.8", features = ["html_reports"] }
+
+[[bench]]
+name = "ferrflow_benchmarks"
+harness = false

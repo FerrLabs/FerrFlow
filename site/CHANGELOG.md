@@ -1,5 +1,47 @@
 # Changelog
 
+## [2026.12.65] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.7.1 (#1678)
+
+## [2026.12.64] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.6.1 (#1677)
+
+## [2026.12.63] - 2026-12-30
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-foundation to ^5.20.1 (#1675)
+
+## [2026.12.62] - 2026-12-29
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.6.0 (#1674)
+
+## [2026.12.60] - 2026-12-28
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.5.0 (#1660)
+
+## [2026.12.59] - 2026-12-28
+
+### Bug Fixes
+
+- fix(ci): get the Sonar quality gate green on main (#1657)
+
+## [2026.12.58] - 2026-12-28
+
+### Refactoring
+
+- refactor: split the CLI into cli/ and core/ (#1645)
+
 ## [2026.12.55] - 2026-12-27
 
 ## [2026.12.50] - 2026-12-26

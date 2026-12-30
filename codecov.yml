@@ -11,4 +11,4 @@ ignore:
   - ".github/**"
   - "benchmarks/**"
   - "npm/**"
-  - "schema/**"
+  - "core/schema/**"

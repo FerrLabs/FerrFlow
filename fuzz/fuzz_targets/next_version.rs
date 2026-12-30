@@ -2,9 +2,9 @@
 
 use libfuzzer_sys::fuzz_target;
 
-use ferrflow::config::VersioningStrategy;
-use ferrflow::conventional_commits::BumpType;
-use ferrflow::versioning::compute_next_version;
+use ferrflow_core::config::VersioningStrategy;
+use ferrflow_core::conventional_commits::BumpType;
+use ferrflow_core::versioning::compute_next_version;
 
 const BUMPS: &[BumpType] = &[
     BumpType::Major,

@@ -1,9 +1,9 @@
 use std::collections::BTreeMap;
 
-use ferrflow::changelog::{self, ChangelogRender, GitLog};
-use ferrflow::config::{self, CommitFormats, Config, ConfigFileFormat};
-use ferrflow::conventional_commits::{self, BumpType};
-use ferrflow::versioning;
+use ferrflow_core::changelog::{self, ChangelogRender, GitLog};
+use ferrflow_core::config::{self, CommitFormats, Config, ConfigFileFormat};
+use ferrflow_core::conventional_commits::{self, BumpType};
+use ferrflow_core::versioning;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize)]
