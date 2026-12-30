@@ -35,7 +35,7 @@ version = "1.9.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.archunit]]
-version = "0.0.9"
+version = "1.0.0"
 criteria = "safe-to-run"
 
 [[exemptions.arrayvec]]
@@ -275,7 +275,7 @@ version = "1.0.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.ferrlabs-archtest]]
-version = "0.1.1"
+version = "0.1.2"
 criteria = "safe-to-run"
 
 [[exemptions.ff]]
