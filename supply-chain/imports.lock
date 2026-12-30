@@ -517,8 +517,8 @@ when = "2026-11-15"
 trusted-publisher = "github:BurntSushi/jiff"
 
 [[publisher.libc]]
-version = "0.2.191"
-when = "2026-10-16"
+version = "0.2.192"
+when = "2026-12-20"
 trusted-publisher = "github:rust-lang/libc"
 
 [[publisher.lock_api]]
@@ -816,15 +816,15 @@ user-login = "Manishearth"
 user-name = "Manish Goregaokar"
 
 [[publisher.ureq]]
-version = "3.6.0"
-when = "2026-12-05"
+version = "3.6.1"
+when = "2026-12-26"
 user-id = 5441
 user-login = "algesten"
 user-name = "Martin Algesten"
 
 [[publisher.ureq-proto]]
-version = "0.7.2"
-when = "2026-12-05"
+version = "0.7.3"
+when = "2026-12-26"
 user-id = 5441
 user-login = "algesten"
 user-name = "Martin Algesten"
