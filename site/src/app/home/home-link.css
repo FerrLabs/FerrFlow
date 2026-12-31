@@ -1,0 +1,22 @@
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--flr-landing-mark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.home-link:hover {
+  text-decoration-thickness: 2px;
+}
+.home-link:focus-visible {
+  outline: 2px solid var(--flr-landing-mark);
+  outline-offset: 3px;
+  border-radius: var(--radius-control);
+}

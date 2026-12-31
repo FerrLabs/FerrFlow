@@ -1,0 +1,46 @@
+<div class="speed">
+  <figure class="race" [attr.aria-label]="label()">
+    <div class="race-rows" aria-hidden="true">
+      <div class="race-row">
+        <span class="race-label">ferrflow</span>
+        <span class="race-time">{{ ferrflowReadout() }}</span>
+        <span class="race-track"
+          ><span class="race-bar is-accent" [style.transform]="ferrflowBar()"></span
+        ></span>
+      </div>
+      <div class="race-row">
+        <span class="race-label">{{ benchmark().competitor }}</span>
+        <span class="race-time">{{ competitorReadout() }}</span>
+        <span class="race-track"
+          ><span class="race-bar" [style.transform]="competitorBar()"></span
+        ></span>
+      </div>
+    </div>
+    <figcaption class="race-caption" [class.is-hidden]="!state().finished">
+      <span class="race-verdict" aria-hidden="true" i18n="@@home.speed.verdict"
+        >{{ speedup() }}× faster, shown in real time. Same repository, same commits.</span
+      >
+      <button type="button" class="race-replay" (click)="replay()" i18n="@@home.speed.replay">
+        Replay
+      </button>
+    </figcaption>
+  </figure>
+  <div class="speed-notes">
+    <p class="speed-note" i18n="@@home.speed.note">
+      Median of {{ runs() }} hyperfine runs of ferrflow release --dry-run with the native binary, on
+      a repository of {{ benchmark().packages }} packages and {{ benchmark().commits }} commits.
+    </p>
+    <ul class="speed-links">
+      <li>
+        <a class="home-link" [href]="performanceHref" i18n="@@home.speed.benchmarks"
+          >See the benchmarks</a
+        >
+      </li>
+      <li>
+        <a class="home-link" [href]="whyHref" i18n="@@home.speed.compare"
+          >Compare with semantic-release, release-please and Changesets</a
+        >
+      </li>
+    </ul>
+  </div>
+</div>

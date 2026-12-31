@@ -23,7 +23,7 @@
   overflow-wrap: anywhere;
 }
 .cmd-prompt {
-  color: var(--color-primary-800);
+  color: var(--paper-ink-3);
 }
 .cmd-copy {
   flex: none;

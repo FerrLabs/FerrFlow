@@ -1,43 +1,41 @@
 export const START_DELAY_MS = 300;
-export const CHAR_DELAY_MS = 40;
-export const RACE_DELAY_MS = 350;
 
 export interface RaceTimings {
   readonly ferrflowMs: number;
-  readonly competitorMs: number | undefined;
+  readonly competitorMs: number;
 }
 
 export interface RaceState {
-  readonly typed: string;
-  readonly resultShown: boolean;
+  readonly ferrflowDone: boolean;
   readonly competitorMs: number;
   readonly finished: boolean;
 }
 
 export const IDLE_STATE: RaceState = {
-  typed: '',
-  resultShown: false,
+  ferrflowDone: false,
   competitorMs: 0,
   finished: false,
 };
 
+export function finalState(timings: RaceTimings): RaceState {
+  return { ferrflowDone: true, competitorMs: timings.competitorMs, finished: true };
+}
+
 export class RaceSequence {
-  private readonly command: string;
   private readonly timings: RaceTimings;
   private readonly emit: (state: RaceState) => void;
   private state: RaceState = IDLE_STATE;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private frame: number | undefined;
 
-  constructor(command: string, timings: RaceTimings, emit: (state: RaceState) => void) {
-    this.command = command;
+  constructor(timings: RaceTimings, emit: (state: RaceState) => void) {
     this.timings = timings;
     this.emit = emit;
   }
 
   start(): void {
     this.reset();
-    this.timer = setTimeout(() => this.type(1), START_DELAY_MS);
+    this.timer = setTimeout(() => this.race(), START_DELAY_MS);
   }
 
   reset(): void {
@@ -47,35 +45,17 @@ export class RaceSequence {
 
   showFinal(): void {
     this.cancel();
-    this.update({
-      typed: this.command,
-      resultShown: true,
-      competitorMs: this.timings.competitorMs ?? 0,
-      finished: true,
-    });
+    this.update(finalState(this.timings));
   }
 
   destroy(): void {
     this.cancel();
   }
 
-  private type(length: number): void {
-    this.update({ ...this.state, typed: this.command.slice(0, length) });
-    if (length < this.command.length) {
-      this.timer = setTimeout(() => this.type(length + 1), CHAR_DELAY_MS);
-    } else {
-      this.timer = setTimeout(() => this.race(), RACE_DELAY_MS);
-    }
-  }
-
   private race(): void {
     const { ferrflowMs, competitorMs } = this.timings;
     const startedAt = Date.now();
-    this.timer = setTimeout(
-      () => this.update({ ...this.state, resultShown: true, finished: competitorMs === undefined }),
-      ferrflowMs,
-    );
-    if (competitorMs === undefined) return;
+    this.timer = setTimeout(() => this.update({ ...this.state, ferrflowDone: true }), ferrflowMs);
     const tick = (): void => {
       const elapsed = Math.min(Date.now() - startedAt, competitorMs);
       const finished = elapsed >= competitorMs;

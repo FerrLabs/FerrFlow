@@ -1,0 +1,8 @@
+<flr-site-shell [title]="title" [description]="description">
+  <flr-landing [content]="content">
+    @if (speed; as benchmark) {
+    <flr-speed-race landing-proof [benchmark]="benchmark" [runs]="runs" />
+    }
+    <flr-install-switcher landing-steps id="install" />
+  </flr-landing>
+</flr-site-shell>
