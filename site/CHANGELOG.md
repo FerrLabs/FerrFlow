@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.69] - 2026-12-31
+
+### Features
+
+- feat(site): rebuild the homepage around real CLI output (#1673)
+
 ## [2026.12.68] - 2026-12-30
 
 ### Bug Fixes
