@@ -224,7 +224,7 @@ importers:
         specifier: ^5.20.1
         version: 5.20.1(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^2.10.0
+        specifier: ^2.10.1
         version: 2.10.1(acd2c423f43ad519133d0e50fc959cd8)
       chart.js:
         specifier: ^4.5.1
