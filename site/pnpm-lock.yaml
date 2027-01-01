@@ -224,8 +224,8 @@ importers:
         specifier: ^5.20.1
         version: 5.20.1(tailwindcss@4.3.5)
       '@ferrlabs/ui-ng':
-        specifier: ^2.8.4
-        version: 2.8.4(2cdab8679115c0a57e1aa6ab13d70ee5)
+        specifier: ^2.10.0
+        version: 2.10.1(acd2c423f43ad519133d0e50fc959cd8)
       chart.js:
         specifier: ^4.5.1
         version: 4.6.4
@@ -856,19 +856,28 @@ packages:
     peerDependencies:
       tailwindcss: ^4.0.0
 
-  '@ferrlabs/ui-ng@2.8.4':
-    resolution: {integrity: sha512-4GdPABK+HVXMFjxSHiHYXgO93A5T0ETvV8ZH5aOJcKV6eVsZ4rVoxOi/GIVOUfEnRFivjcr1Rt5Z9ZuvhfU54w==}
+  '@ferrlabs/ui-ng@2.10.1':
+    resolution: {integrity: sha512-Cb0j5SpZJ7cnScxTkR1iNhl0ph7V3CiFHVZQPkcFqaD28n3bizE+HfPzMPZbaun63sHfMnGstXhoQAyXoppx/Q==}
     peerDependencies:
+      '@analogjs/router': ^3.0.0
       '@angular/cdk': ^22.0.0
       '@angular/common': ^22.0.0
       '@angular/core': ^22.0.0
       '@angular/forms': ^22.0.0
+      '@angular/localize': ^22.0.0
       '@angular/platform-browser': ^22.0.0
+      '@angular/router': ^22.0.0
       '@ferrlabs/ui-foundation': ^5.20.1
       marked: ^18.0.0
       marked-highlight: ^2.2.0
       prismjs: ^1.29.0
     peerDependenciesMeta:
+      '@analogjs/router':
+        optional: true
+      '@angular/localize':
+        optional: true
+      '@angular/router':
+        optional: true
       '@ferrlabs/ui-foundation':
         optional: true
       marked:
@@ -4977,7 +4986,7 @@ snapshots:
       '@fontsource/geist-sans': 6.0.1
       tailwindcss: 4.3.5
 
-  '@ferrlabs/ui-ng@2.8.4(2cdab8679115c0a57e1aa6ab13d70ee5)':
+  '@ferrlabs/ui-ng@2.10.1(acd2c423f43ad519133d0e50fc959cd8)':
     dependencies:
       '@angular/cdk': 22.2.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -4986,6 +4995,9 @@ snapshots:
       '@angular/platform-browser': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       tslib: 2.9.1
     optionalDependencies:
+      '@analogjs/router': 3.2.1(04630f455530c49b522ebce8327adff6)
+      '@angular/localize': 22.3.4(@angular/compiler-cli@22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3))(@angular/compiler@22.3.4)
+      '@angular/router': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@ferrlabs/ui-foundation': 5.20.1(tailwindcss@4.3.5)
       marked: 18.4.4
       marked-highlight: 2.2.4(marked@18.4.4)
