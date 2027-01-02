@@ -48,7 +48,7 @@ import { SiteShellComponent } from '@ferrlabs/ui-ng';
       color: var(--paper-ink-2);
     }
     .legal-draft strong {
-      color: var(--color-primary-800);
+      color: var(--accent);
       font-family: var(--font-display);
       font-style: italic;
       font-size: 14px;

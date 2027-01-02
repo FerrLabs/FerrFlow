@@ -5,7 +5,7 @@
   --perf-tool-standard-version: var(--paper-ink-3);
   --perf-tool-other: var(--paper-rule-strong);
   --perf-startup: var(--paper-rule);
-  --perf-label: var(--color-primary-800);
+  --perf-label: var(--accent);
   --perf-axis: var(--paper-ink-2);
   --perf-grid: var(--paper-rule);
 

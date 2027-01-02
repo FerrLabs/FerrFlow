@@ -21,6 +21,7 @@
   --color-primary-800: #9e3f1a;
   --color-primary-900: #6b270e;
   --color-primary-950: #2d1b0e;
+  --color-on-accent: #000000;
 
   --color-paper: #faf8f4;
   --color-paper-2: #f3efe7;
@@ -35,7 +36,6 @@
 
 :root {
   --accent: var(--color-primary-600);
-  --accent-strong: var(--color-primary-700);
   --accent-soft: #fff1e6;
 
   --paper: var(--color-paper);
@@ -128,7 +128,7 @@ samp {
 }
 
 flr-landing {
-  --flr-landing-accent: color-mix(in srgb, var(--color-accent) 72%, var(--color-ferrlabs-slate));
+  --flr-landing-mark: var(--color-accent);
   --font-display-weight: 600;
 }
 
@@ -218,11 +218,11 @@ h3 {
 }
 .legal-prose .placeholder {
   background: var(--accent-soft);
-  border-bottom: 1px dashed var(--accent-strong);
+  border-bottom: 1px dashed var(--accent);
   padding: 0 4px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--color-primary-900);
+  color: var(--accent);
   border-radius: 2px;
 }
 .legal-prose table {

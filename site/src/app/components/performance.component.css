@@ -27,7 +27,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 a:focus-visible {
-  outline: 2px solid var(--accent-strong);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -113,7 +113,7 @@ thead th {
   font-size: 13px;
 }
 thead th.is-ours {
-  color: var(--color-primary-800);
+  color: var(--accent);
 }
 tbody th.fix-label {
   text-align: left;
@@ -142,7 +142,7 @@ tbody td.is-ours {
   color: var(--paper-ink);
 }
 td.is-ours .lat {
-  color: var(--color-primary-800);
+  color: var(--accent);
 }
 .cta {
   margin-top: 12px;
