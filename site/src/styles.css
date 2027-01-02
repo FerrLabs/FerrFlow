@@ -21,6 +21,7 @@
   --color-primary-800: #9e3f1a;
   --color-primary-900: #6b270e;
   --color-primary-950: #2d1b0e;
+  --color-on-accent: #000000;
 
   --color-paper: #faf8f4;
   --color-paper-2: #f3efe7;
@@ -128,7 +129,6 @@ samp {
 }
 
 flr-landing {
-  --flr-landing-accent: color-mix(in srgb, var(--color-accent) 72%, var(--color-ferrlabs-slate));
   --font-display-weight: 600;
 }
 
