@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { keysWithDashes } from './i18n-dashes.mjs';
 import { extractUsedIds, sortedDifference } from './i18n-ids.mjs';
+import { findTemplateI18nAttributes } from './i18n-template-attributes.mjs';
 
 const SCRIPT_DIR = fileURLToPath(new URL('.', import.meta.url));
 const SITE_ROOT = join(SCRIPT_DIR, '..');
@@ -42,8 +43,19 @@ if (dashed.length) {
   );
 }
 
+const templateAttributes = await findTemplateI18nAttributes(SRC_DIR);
+if (templateAttributes.length) {
+  hadError = true;
+  console.error(
+    `  x ${templateAttributes.length} template i18n attribute(s). They keep the first language after a language switch, move the text to a $localize class field:`,
+  );
+  for (const found of templateAttributes) console.error(`      - ${found}`);
+} else {
+  console.log('  ok no template i18n attribute');
+}
+
 if (hadError) {
-  console.error('\n[i18n] FAIL - fix src/i18n/fr.json before merging.');
+  console.error('\n[i18n] FAIL - fix the errors above before merging.');
   process.exit(1);
 }
 console.log('\n[i18n] OK');
