@@ -4,6 +4,12 @@ All notable changes to `ferrflow` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [7.37.12] - 2027-01-02
+
+### Bug Fixes
+
+- fix(deps): update rust crate mimalloc to v3 (#1640)
+
 ## [7.37.11] - 2026-12-28
 
 ### Bug Fixes
