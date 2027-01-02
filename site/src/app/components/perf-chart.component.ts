@@ -13,6 +13,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { SegmentedComponent } from '@ferrlabs/ui-ng';
 import { Chart, registerables, type ChartDataset, type Plugin } from 'chart.js';
+import { CODE, END_CODE, richText } from '../i18n/rich-text';
 import { chartTopPadding, formatMs, isNarrowChart } from './perf-series';
 
 export interface PerfChartConfig {
@@ -43,6 +44,17 @@ export class PerfChartComponent {
 
   private readonly platformId = inject(PLATFORM_ID);
   private chart: Chart | null = null;
+
+  protected readonly commandLabel = $localize`:@@perf.chart.commandLabel:Command`;
+  protected readonly caption = $localize`:@@perf.chart.ariaLabel:Grouped bar chart of median latency per fixture per tool, linear scale`;
+  protected readonly note = computed(() => {
+    const runs = this.config().runs;
+    return richText(
+      this.isSplit()
+        ? $localize`:@@perf.chart.noteSplit:Median of ${runs}:INTERPOLATION: hyperfine runs, linear scale, cold cache, FerrFlow pinned to ${CODE}:START_TAG_CODE:--jobs 1${END_CODE}:CLOSE_TAG_CODE:, lower is better. The pale segment at the foot of each bar is that tool's startup (process spawn, runtime boot, module loading) measured against a one-package one-commit floor fixture; the coloured segment above it is the work. The total is what you wait for; the split is where it goes.`
+        : $localize`:@@perf.chart.note:Median of ${runs}:INTERPOLATION: hyperfine runs, linear scale, cold cache, FerrFlow pinned to ${CODE}:START_TAG_CODE:--jobs 1${END_CODE}:CLOSE_TAG_CODE:, lower is better`,
+    );
+  });
 
   protected readonly activeCmd = signal('');
   protected readonly commandOptions = computed(() =>
@@ -81,7 +93,7 @@ export class PerfChartComponent {
     }
   }
 
-  protected isSplit(): boolean {
+  private isSplit(): boolean {
     return Object.values(this.config().startup).some((byCmd) =>
       Object.values(byCmd).some((byTool) => Object.keys(byTool).length > 0),
     );

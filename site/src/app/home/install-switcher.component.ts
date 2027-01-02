@@ -19,6 +19,7 @@ interface InstallMethod {
 })
 export class InstallSwitcherComponent {
   protected readonly tabsLabel = $localize`:@@install.tabsLabel:Install method`;
+  protected readonly allMethodsLabel = $localize`:@@home.install.all:See all install methods`;
   protected readonly installDocsHref = withLocaleBase(
     resolveLocale(inject(LOCALE_ID)),
     '/docs/installation/',

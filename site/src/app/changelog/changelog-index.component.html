@@ -1,12 +1,10 @@
 <flr-site-shell [title]="metaTitle" [description]="metaDesc">
   <section class="cl-hero">
     <div class="container">
-      <h1 class="page-title" i18n="@@changelog.title">Changelog</h1>
+      <h1 class="page-title">{{ heading }}</h1>
       <div class="cl-intro">
-        <p class="cl-sub" i18n="@@changelog.intro">
-          Every feature, fix and improvement to FerrFlow, the versioning CLI and the site around it.
-        </p>
-        <a [href]="rssHref" class="cl-rss" i18n="@@changelog.rss">RSS feed</a>
+        <p class="cl-sub">{{ intro }}</p>
+        <a [href]="rssHref" class="cl-rss">{{ rssLabel }}</a>
       </div>
     </div>
   </section>

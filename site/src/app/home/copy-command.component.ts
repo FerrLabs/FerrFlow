@@ -30,6 +30,10 @@ export class CopyCommandComponent {
     copied: $localize`:@@copy.done:Copied`,
     failed: $localize`:@@copy.failed:Copy failed`,
   };
+  protected readonly announcements = {
+    copied: $localize`:@@copy.announce:Command copied to the clipboard`,
+    failed: $localize`:@@copy.failedAnnounce:Could not copy the command, select it instead`,
+  };
   private readonly document = inject(DOCUMENT);
   private resetTimer: ReturnType<typeof setTimeout> | undefined;
 

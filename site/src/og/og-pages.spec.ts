@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import {
   cardTitle,
   imagePathFor,
+  pageImageUrl,
   planImages,
   readPageMeta,
   withImage,
@@ -178,5 +179,27 @@ describe('planImages', () => {
     const { imageByPage, jobs } = planImages([{ path: '/', meta: meta('Home') }]);
     assert.equal(imageByPage.get('/'), '/og/index.png');
     assert.equal(jobs.length, 1);
+  });
+});
+
+describe('pageImageUrl', () => {
+  it('points to the card of the canonical page', () => {
+    assert.equal(
+      pageImageUrl('https://ferrflow.com/fr/docs/quickstart/', false),
+      'https://ferrflow.com/og/fr/docs/quickstart.png',
+    );
+  });
+
+  it('points to the index card for the home page', () => {
+    assert.equal(pageImageUrl('https://ferrflow.com/', false), 'https://ferrflow.com/og/index.png');
+  });
+
+  it('keeps the site card on the not found page, whatever its canonical', () => {
+    assert.equal(pageImageUrl('https://ferrflow.com/nope/', true), 'https://ferrflow.com/og.png');
+  });
+
+  it('keeps the site card without a canonical or with one on another origin', () => {
+    assert.equal(pageImageUrl(undefined, false), 'https://ferrflow.com/og.png');
+    assert.equal(pageImageUrl('https://example.test/docs/', false), 'https://ferrflow.com/og.png');
   });
 });

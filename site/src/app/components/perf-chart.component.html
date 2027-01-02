@@ -4,8 +4,7 @@
     [options]="commandOptions()"
     [value]="activeCmd()"
     (valueChange)="selectCmd($event)"
-    i18n-aria-label="@@perf.chart.commandLabel"
-    aria-label="Command"
+    [aria-label]="commandLabel"
   />
 }
 <div class="perf-legend">
@@ -16,22 +15,15 @@
   }
 </div>
 <figure class="perf-canvas-wrap" aria-labelledby="perf-chart-caption">
-  <figcaption id="perf-chart-caption" class="sr-only" i18n="@@perf.chart.ariaLabel">
-    Grouped bar chart of median latency per fixture per tool, linear scale
-  </figcaption>
+  <figcaption id="perf-chart-caption" class="sr-only">{{ caption }}</figcaption>
   <canvas #canvas></canvas>
 </figure>
-@if (isSplit()) {
-  <p class="perf-chart-note" i18n="@@perf.chart.noteSplit">
-    Median of {{ config().runs }} hyperfine runs, linear scale, cold cache, FerrFlow pinned to
-    <code>--jobs 1</code>, lower is better. The pale segment at the foot of each bar is that tool's
-    startup (process spawn, runtime boot, module loading) measured against a one-package one-commit
-    floor fixture; the coloured segment above it is the work. The total is what you wait for; the
-    split is where it goes.
-  </p>
-} @else {
-  <p class="perf-chart-note" i18n="@@perf.chart.note">
-    Median of {{ config().runs }} hyperfine runs, linear scale, cold cache, FerrFlow pinned to
-    <code>--jobs 1</code>, lower is better
-  </p>
-}
+<p class="perf-chart-note">
+  @for (segment of note(); track $index) {
+    @if (segment.tag === 'code') {
+      <code>{{ segment.text }}</code>
+    } @else {
+      <ng-container>{{ segment.text }}</ng-container>
+    }
+  }
+</p>
