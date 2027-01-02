@@ -17,29 +17,18 @@
       </div>
     </div>
     <figcaption class="race-caption" [class.is-hidden]="!state().finished">
-      <span class="race-verdict" aria-hidden="true" i18n="@@home.speed.verdict"
-        >{{ speedup() }}× faster, shown in real time. Same repository, same commits.</span
-      >
-      <button type="button" class="race-replay" (click)="replay()" i18n="@@home.speed.replay">
-        Replay
-      </button>
+      <span class="race-verdict" aria-hidden="true">{{ verdict() }}</span>
+      <button type="button" class="race-replay" (click)="replay()">{{ replayLabel }}</button>
     </figcaption>
   </figure>
   <div class="speed-notes">
-    <p class="speed-note" i18n="@@home.speed.note">
-      Median of {{ runs() }} hyperfine runs of ferrflow release --dry-run with the native binary, on
-      a repository of {{ benchmark().packages }} packages and {{ benchmark().commits }} commits.
-    </p>
+    <p class="speed-note">{{ note() }}</p>
     <ul class="speed-links">
       <li>
-        <a class="home-link" [href]="performanceHref" i18n="@@home.speed.benchmarks"
-          >See the benchmarks</a
-        >
+        <a class="home-link" [href]="performanceHref">{{ benchmarksLabel }}</a>
       </li>
       <li>
-        <a class="home-link" [href]="whyHref" i18n="@@home.speed.compare"
-          >Compare with semantic-release, release-please and Changesets</a
-        >
+        <a class="home-link" [href]="whyHref">{{ compareLabel }}</a>
       </li>
     </ul>
   </div>

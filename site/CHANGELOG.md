@@ -1,5 +1,25 @@
 # Changelog
 
+## [2027.1.9] - 2027-01-02
+
+### Bug Fixes
+
+- fix(site): hide the language switch announcement from view (#1704)
+
+### Refactoring
+
+- refactor(site): turn the home facts band into a measurements section (#1702)
+
+## [2027.1.8] - 2027-01-02
+
+### Bug Fixes
+
+- fix(deps): update dependency @ferrlabs/ui-ng to ^2.12.1 (#1703)
+
+## [2027.1.7] - 2027-01-02
+
+## [2027.1.6] - 2027-01-02
+
 ## [2027.1.5] - 2027-01-02
 
 ### Bug Fixes

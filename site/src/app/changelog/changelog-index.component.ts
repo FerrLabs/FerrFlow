@@ -34,6 +34,9 @@ export class ChangelogIndexComponent {
 
   protected readonly metaTitle = $localize`:@@changelog.metaTitle:Changelog, FerrFlow`;
   protected readonly metaDesc = $localize`:@@changelog.metaDesc:Every feature, fix and improvement to FerrFlow, the versioning CLI and the site around it.`;
+  protected readonly heading = $localize`:@@changelog.title:Changelog`;
+  protected readonly intro = $localize`:@@changelog.intro:Every feature, fix and improvement to FerrFlow, the versioning CLI and the site around it.`;
+  protected readonly rssLabel = $localize`:@@changelog.rss:RSS feed`;
   protected readonly rssHref = withLocaleBase(this.locale, '/changelog/rss.xml');
 
   private readonly files = injectContentFiles<ChangelogAttributes>(

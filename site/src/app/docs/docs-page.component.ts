@@ -19,11 +19,7 @@ const VERSIONED_SLUG_PREFIX = /^\/?(?:[a-z]{2}\/)?(?:v\d+\/)?docs\//;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SiteShellComponent, DocsLayoutComponent],
   template: `
-    <flr-site-shell
-      [title]="metaTitle()"
-      [description]="description()"
-      [canonical]="canonical()"
-    >
+    <flr-site-shell [title]="metaTitle()" [description]="description()" [canonical]="canonical()">
       <flr-docs-layout
         [nav]="nav()"
         [versions]="DOC_VERSIONS"

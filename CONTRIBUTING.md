@@ -64,6 +64,13 @@ nothing to fetch.
 `pnpm check:build` checks the built site in Chromium. `ci:local` installs it; before running
 `check:build` on its own, run `pnpm exec playwright install chromium` once.
 
+Translated text of the site lives in `$localize` calls in class fields, with its French in
+`site/src/i18n/fr.json`. Do not use template `i18n` attributes: switching language recreates the
+page without loading it again, and Angular resolves those attributes once, so they would keep the
+first language. `pnpm check:i18n` rejects them. For a sentence with markup, mark it up in the
+`$localize` call with the tags of `site/src/app/i18n/rich-text.ts` and render the segments in the
+template, as `site/src/app/components/performance.content.ts` does.
+
 ### Fuzzing
 
 The parsers read files and commit messages that come from someone else's

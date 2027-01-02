@@ -33,6 +33,7 @@ const NAMED_ENTITIES: Record<string, string> = {
 
 const TITLE_DECORATIONS =
   /^FerrFlow: |(?: \| (?:FerrFlow Changelog|Changelog FerrFlow)|: FerrFlow(?: Docs)?)$/g;
+const DEFAULT_IMAGE_PATH = '/og.png';
 const NOT_FOUND = /^\/(?:(?:fr|en)\/)?404\/$/;
 const OG_IMAGE_TAGS = [
   /(<meta property="og:image" content=")[^"]*(")/,
@@ -79,6 +80,11 @@ export function imagePathFor(pagePath: string): string {
 
 export function imageUrl(imagePath: string): string {
   return `${SITE}${imagePath}`;
+}
+
+export function pageImageUrl(canonical: string | undefined, notFound: boolean): string {
+  if (notFound || !canonical?.startsWith(`${SITE}/`)) return imageUrl(DEFAULT_IMAGE_PATH);
+  return imageUrl(imagePathFor(canonical.slice(SITE.length)));
 }
 
 export function withImage(html: string, imagePath: string): string {

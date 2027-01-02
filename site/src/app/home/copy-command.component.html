@@ -14,10 +14,10 @@
   <span class="sr-only" aria-live="polite">
     @switch (status()) {
       @case ('copied') {
-        <span i18n="@@copy.announce">Command copied to the clipboard</span>
+        <span>{{ announcements.copied }}</span>
       }
       @case ('failed') {
-        <span i18n="@@copy.failedAnnounce">Could not copy the command, select it instead</span>
+        <span>{{ announcements.failed }}</span>
       }
     }
   </span>

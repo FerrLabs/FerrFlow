@@ -8,17 +8,17 @@ import { resolveLocale, SiteShellComponent, withLocaleBase } from '@ferrlabs/ui-
   template: `
     <flr-site-shell [title]="title" [description]="description">
       <section class="error-page">
-        <h1 i18n="@@notfound.heading">Page not found</h1>
-        <p class="lede" i18n="@@notfound.lede">
-          The route you tried doesn't exist on ferrflow.com.
-        </p>
+        <h1>{{ heading }}</h1>
+        <p class="lede">{{ lede }}</p>
         <ul class="links">
-          <li><a [href]="homeHref" i18n="@@notfound.back">Back to ferrflow.com</a></li>
-          <li><a [href]="docsHref" i18n="@@notfound.docs">Read the docs</a></li>
           <li>
-            <a href="https://github.com/FerrLabs/FerrFlow/releases" i18n="@@notfound.releases"
-              >Latest releases</a
-            >
+            <a [href]="homeHref">{{ backLabel }}</a>
+          </li>
+          <li>
+            <a [href]="docsHref">{{ docsLabel }}</a>
+          </li>
+          <li>
+            <a href="https://github.com/FerrLabs/FerrFlow/releases">{{ releasesLabel }}</a>
           </li>
         </ul>
       </section>
@@ -64,6 +64,11 @@ export default class NotFoundPage {
 
   protected readonly homeHref = withLocaleBase(this.locale, '/');
   protected readonly docsHref = withLocaleBase(this.locale, '/docs/introduction/');
+  protected readonly heading = $localize`:@@notfound.heading:Page not found`;
+  protected readonly lede = $localize`:@@notfound.lede:The route you tried doesn't exist on ferrflow.com.`;
+  protected readonly backLabel = $localize`:@@notfound.back:Back to ferrflow.com`;
+  protected readonly docsLabel = $localize`:@@notfound.docs:Read the docs`;
+  protected readonly releasesLabel = $localize`:@@notfound.releases:Latest releases`;
   protected readonly title = $localize`:@@notfound.metaTitle:404: FerrFlow`;
   protected readonly description = $localize`:@@notfound.metaDescription:This page doesn't exist.`;
 }

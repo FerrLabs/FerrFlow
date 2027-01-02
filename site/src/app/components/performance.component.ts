@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import {
   benchmarks,
@@ -8,6 +9,7 @@ import {
 import { BannerComponent } from '@ferrlabs/ui-ng';
 import { PerfChartComponent, type PerfChartConfig } from './perf-chart.component';
 import { buildSeries } from './perf-series';
+import { performanceContent } from './performance.content';
 
 const KNOWN_TOOLS = [
   'commit-and-tag-version',
@@ -145,7 +147,7 @@ interface SrTableRow {
 @Component({
   selector: 'flr-performance',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BannerComponent, PerfChartComponent],
+  imports: [BannerComponent, NgTemplateOutlet, PerfChartComponent],
   templateUrl: './performance.component.html',
   styleUrl: './performance.component.css',
 })
@@ -265,6 +267,16 @@ export class PerformanceComponent {
   });
 
   protected readonly hasInstallSizes = computed(() => this.installRows().length > 0);
+
+  protected readonly text = performanceContent({
+    updated: this.updated,
+    version: this.versionLabel,
+    binarySize: this.binarySize,
+    command: this.defaultCmdLabel(),
+    warmup: this.warmup(),
+    runs: this.runs(),
+    cores: this.runnerCores(),
+  });
 
   protected fixtureShort(fixture: string): string {
     return FIXTURE_SHORT[fixture] ?? fixture;

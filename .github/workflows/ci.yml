@@ -748,6 +748,9 @@ jobs:
       - name: Install dependencies
         working-directory: site
         run: pnpm install --frozen-lockfile
+      - name: Check formatting
+        working-directory: site
+        run: pnpm format:check
       - name: Typecheck
         working-directory: site
         run: pnpm typecheck
@@ -768,6 +771,18 @@ jobs:
       - name: Check the built site
         working-directory: site
         run: pnpm check:build
+
+  locale-parity:
+    name: Check site language switch
+    needs: changes
+    if: needs.changes.outputs.site == 'true' && (github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore(release):'))
+    permissions:
+      contents: read
+    uses: FerrLabs/.github/.github/workflows/reusable-locale-parity.yml@bf6ccfa536e55595cb8aff190f296802379e430c # main
+    with:
+      package: '@ferrflow/site'
+      working-directory: site
+      output-directory: site/dist/analog/public
 
   image-api:
     name: API image
@@ -821,6 +836,7 @@ jobs:
       - benchmark-aggregate
       - check-api
       - check-site
+      - locale-parity
       - image-api
       - image-site
     if: always()
@@ -964,6 +980,7 @@ jobs:
       - benchmark-aggregate
       - check-api
       - check-site
+      - locale-parity
       - image-api
       - image-site
       - title
@@ -977,7 +994,7 @@ jobs:
     uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
     with:
       needs: ${{ toJSON(needs) }}
-      allow-skipped: ${{ format('test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site image-api image-site coverage site-coverage sonarqube{0}', github.event_name != 'pull_request' && ' title' || '') }}
+      allow-skipped: ${{ format('test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site locale-parity image-api image-site coverage site-coverage sonarqube{0}', github.event_name != 'pull_request' && ' title' || '') }}
       must-run: ${{ github.event_name == 'pull_request' && 'title' || '' }}
 
   release:
