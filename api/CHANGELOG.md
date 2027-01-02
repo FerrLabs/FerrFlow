@@ -1,5 +1,11 @@
 # Changelog
 
+## [2027.1.1] - 2027-01-02
+
+### Bug Fixes
+
+- fix(api): handle SIGTERM so graceful shutdown runs in Kubernetes (#1696)
+
 ## [2026.12.2] - 2026-12-28
 
 ### Refactoring

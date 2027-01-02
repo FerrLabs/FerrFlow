@@ -4,6 +4,12 @@ All notable changes to `ferrflow` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [7.38.1] - 2027-01-02
+
+### Bug Fixes
+
+- fix(api): handle SIGTERM so graceful shutdown runs in Kubernetes (#1696)
+
 ## [7.38.0] - 2027-01-02
 
 ### Features
