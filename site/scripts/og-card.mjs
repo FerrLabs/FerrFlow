@@ -28,14 +28,17 @@ const font = async (family, name, weight) => ({
   ),
 });
 
-const FONTS = await [
+async function loadFonts([next, ...rest]) {
+  if (!next) return [];
+  const loaded = await font(...next);
+  return [loaded, ...(await loadFonts(rest))];
+}
+
+const FONTS = await loadFonts([
   ['Fraunces', 'fraunces', 400],
   ['Fraunces', 'fraunces', 700],
   ['DM Mono', 'dm-mono', 400],
-].reduce(
-  async (loaded, [family, name, weight]) => [...(await loaded), await font(family, name, weight)],
-  Promise.resolve([]),
-);
+]);
 
 const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <line x1="6" y1="16" x2="14" y2="16" stroke="${ACCENT}" stroke-width="1.5" />
