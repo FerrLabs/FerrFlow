@@ -4,6 +4,12 @@ All notable changes to `ferrflow` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [7.38.0] - 2027-01-02
+
+### Features
+
+- feat(site): switch language without a page load (#1700)
+
 ## [7.37.12] - 2027-01-02
 
 ### Bug Fixes
