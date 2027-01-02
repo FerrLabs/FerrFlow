@@ -1,0 +1,34 @@
+<h2 class="measures-title">{{ title }}</h2>
+
+@if (speed(); as benchmark) {
+  <flr-speed-race [benchmark]="benchmark" [runs]="runs()" />
+}
+
+@if (sizeRows(); as rows) {
+  <div class="sizes">
+    <table class="sizes-table">
+      <caption>
+        {{
+          sizeCaption
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ toolHeading }}</th>
+          <th scope="col">{{ sourceHeading }}</th>
+          <th scope="col" class="sizes-number">{{ sizeHeading }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row.tool) {
+          <tr>
+            <th scope="row">{{ row.tool }}</th>
+            <td>{{ row.source }}</td>
+            <td class="sizes-number">{{ row.size }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p class="sizes-note">{{ sizeNote }}</p>
+  </div>
+}
