@@ -20,15 +20,15 @@
         @if (p.attributes.prLink || p.attributes.docsLink) {
           <p class="post__links">
             @if (docsHref(); as docs) {
-              <a [href]="docs" class="post__link" i18n="@@changelog.readDocs">Read the docs</a>
+              <a [href]="docs" class="post__link">{{ readDocsLabel }}</a>
             }
             @if (p.attributes.prLink; as pr) {
-              <a [href]="pr" class="post__link" i18n="@@changelog.seePR">See the pull request</a>
+              <a [href]="pr" class="post__link">{{ pullRequestLabel }}</a>
             }
           </p>
         }
         <nav class="post__nav">
-          <a [href]="backHref" class="post__link" i18n="@@changelog.back">Back to changelog</a>
+          <a [href]="backHref" class="post__link">{{ backLabel }}</a>
         </nav>
       </div>
     </article>

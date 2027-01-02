@@ -42,6 +42,9 @@ export class SpeedRaceComponent {
 
   protected readonly performanceHref = withLocaleBase(this.locale, '/performance/');
   protected readonly whyHref = withLocaleBase(this.locale, '/why/');
+  protected readonly replayLabel = $localize`:@@home.speed.replay:Replay`;
+  protected readonly benchmarksLabel = $localize`:@@home.speed.benchmarks:See the benchmarks`;
+  protected readonly compareLabel = $localize`:@@home.speed.compare:Compare with semantic-release, release-please and Changesets`;
 
   protected readonly state = computed(() => this.live() ?? finalState(this.benchmark()));
   protected readonly ferrflowReadout = computed(() =>
@@ -60,6 +63,14 @@ export class SpeedRaceComponent {
   protected readonly speedup = computed(() => {
     const { ferrflowMs, competitorMs } = this.benchmark();
     return speedup(ferrflowMs, competitorMs);
+  });
+  protected readonly verdict = computed(
+    () =>
+      $localize`:@@home.speed.verdict:${this.speedup()}:INTERPOLATION:× faster, shown in real time. Same repository, same commits.`,
+  );
+  protected readonly note = computed(() => {
+    const { packages, commits } = this.benchmark();
+    return $localize`:@@home.speed.note:Median of ${this.runs()}:INTERPOLATION: hyperfine runs of ferrflow release --dry-run with the native binary, on a repository of ${packages}:INTERPOLATION_1: packages and ${commits}:INTERPOLATION_2: commits.`;
   });
   protected readonly label = computed(() => {
     const { packages, ferrflowMs, competitor, competitorMs } = this.benchmark();

@@ -34,6 +34,9 @@ export class ChangelogPostComponent {
     return docsLink ? localizeHref(docsLink, this.locale) : undefined;
   });
 
+  protected readonly readDocsLabel = $localize`:@@changelog.readDocs:Read the docs`;
+  protected readonly pullRequestLabel = $localize`:@@changelog.seePR:See the pull request`;
+  protected readonly backLabel = $localize`:@@changelog.back:Back to changelog`;
   protected readonly backHref = withLocaleBase(this.locale, '/changelog/');
 
   protected metaTitle(title: string): string {
