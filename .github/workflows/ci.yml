@@ -73,7 +73,7 @@ jobs:
   kani:
     name: Kani
     needs: changes
-    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-kani.yml@8278733c8f430cc834ae98e01e136bf35630ae1a # main
     if: needs.changes.outputs.cli == 'true' && (github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore(release):'))
 
   msrv:
@@ -778,7 +778,7 @@ jobs:
     if: needs.changes.outputs.site == 'true' && (github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore(release):'))
     permissions:
       contents: read
-    uses: FerrLabs/.github/.github/workflows/reusable-locale-parity.yml@bf6ccfa536e55595cb8aff190f296802379e430c # main
+    uses: FerrLabs/.github/.github/workflows/reusable-locale-parity.yml@8278733c8f430cc834ae98e01e136bf35630ae1a # main
     with:
       package: '@ferrflow/site'
       working-directory: site
@@ -933,7 +933,7 @@ jobs:
   sonarqube:
     needs: [version, coverage, site-coverage]
     if: ${{ !cancelled() && needs.version.result == 'success' && needs.coverage.result != 'failure' && needs.site-coverage.result != 'failure' }}
-    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-sonarqube-scan.yml@8278733c8f430cc834ae98e01e136bf35630ae1a # main
     with:
       runner: ubuntu-latest
       project-key: ferrflow
@@ -951,7 +951,7 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       pull-requests: read
-    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@8278733c8f430cc834ae98e01e136bf35630ae1a # main
     with:
       runner: ubuntu-latest
 
@@ -960,7 +960,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@8278733c8f430cc834ae98e01e136bf35630ae1a # main
     secrets: inherit
 
   all-passed:
@@ -991,7 +991,7 @@ jobs:
       - sonarqube
     if: always()
     permissions: {}
-    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@a224b12c0a5390e1cb998af248c8fa3db6058db9 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@8278733c8f430cc834ae98e01e136bf35630ae1a # main
     with:
       needs: ${{ toJSON(needs) }}
       allow-skipped: ${{ format('test kani msrv security build fixture-generate fixture-monorepo fixture-single fixture-config fixture-advanced benchmark-aggregate check-api check-site locale-parity image-api image-site coverage site-coverage sonarqube{0}', github.event_name != 'pull_request' && ' title' || '') }}
