@@ -1,5 +1,11 @@
 # Changelog
 
+## [2027.1.5] - 2027-01-02
+
+### Bug Fixes
+
+- fix(site): load OG card fonts without awaiting a reduce chain (#1695)
+
 ## [2027.1.3] - 2027-01-02
 
 ### Bug Fixes
