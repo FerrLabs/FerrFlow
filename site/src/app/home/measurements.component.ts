@@ -23,6 +23,13 @@ export class MeasurementsComponent {
   readonly runs = input.required<number>();
   readonly sizes = input<readonly SizeRow[]>();
 
+  protected readonly title = $localize`:@@home.measures.title:Measured against other release tools`;
+  protected readonly sizeCaption = $localize`:@@home.measures.size.caption:Disk size after install`;
+  protected readonly toolHeading = $localize`:@@perf.install.thTool:Tool`;
+  protected readonly sourceHeading = $localize`:@@home.measures.size.source:Installed as`;
+  protected readonly sizeHeading = $localize`:@@home.measures.size.size:Size`;
+  protected readonly sizeNote = $localize`:@@home.measures.size.note:release-please cannot be timed offline, because it needs the GitHub API. Its install size is the comparison we can publish.`;
+
   private readonly locale = resolveLocale(inject(LOCALE_ID));
   private readonly sources: Readonly<Record<InstallSource, string>> = {
     binary: $localize`:@@home.measures.size.binary:native binary`,

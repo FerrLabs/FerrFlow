@@ -1,4 +1,4 @@
-<h2 class="measures-title" i18n="@@home.measures.title">Measured against other release tools</h2>
+<h2 class="measures-title">{{ title }}</h2>
 
 @if (speed(); as benchmark) {
   <flr-speed-race [benchmark]="benchmark" [runs]="runs()" />
@@ -7,14 +7,12 @@
 @if (sizeRows(); as rows) {
   <div class="sizes">
     <table class="sizes-table">
-      <caption i18n="@@home.measures.size.caption">
-        Disk size after install
-      </caption>
+      <caption>{{ sizeCaption }}</caption>
       <thead>
         <tr>
-          <th scope="col" i18n="@@perf.install.thTool">Tool</th>
-          <th scope="col" i18n="@@home.measures.size.source">Installed as</th>
-          <th scope="col" class="sizes-number" i18n="@@home.measures.size.size">Size</th>
+          <th scope="col">{{ toolHeading }}</th>
+          <th scope="col">{{ sourceHeading }}</th>
+          <th scope="col" class="sizes-number">{{ sizeHeading }}</th>
         </tr>
       </thead>
       <tbody>
@@ -27,9 +25,6 @@
         }
       </tbody>
     </table>
-    <p class="sizes-note" i18n="@@home.measures.size.note">
-      release-please cannot be timed offline, because it needs the GitHub API. Its install size is
-      the comparison we can publish.
-    </p>
+    <p class="sizes-note">{{ sizeNote }}</p>
   </div>
 }
