@@ -1,20 +1,11 @@
-import {
-  ApplicationConfig,
-  ErrorHandler,
-  LOCALE_ID,
-  inject,
-  provideZonelessChangeDetection,
-} from '@angular/core';
-import { loadTranslations } from '@angular/localize';
+import { ApplicationConfig, ErrorHandler, provideZonelessChangeDetection } from '@angular/core';
+import { LocationStrategy, TrailingSlashPathLocationStrategy } from '@angular/common';
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { provideClientHydration, withI18nSupport } from '@angular/platform-browser';
-import { ROUTES, Route } from '@angular/router';
+import { provideClientHydration } from '@angular/platform-browser';
+import { Route } from '@angular/router';
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
-import { provideFileRouter, withExtraRoutes } from '@analogjs/router';
-import { provideI18n } from '@analogjs/router/i18n';
-import { injectLocale } from '@analogjs/router/tokens';
-import { provideSiteChrome } from '@ferrlabs/ui-ng';
-import { DEFAULT_LOCALE, LOCALES, PREFIXED_LOCALES } from './i18n/locales';
+import { createRoutes, Files, provideFileRouter, withExtraRoutes } from '@analogjs/router';
+import { siteLocaleRoutes } from '@ferrlabs/ui-ng/site-locale';
 import { ferrflowChrome } from './site-chrome';
 import { TelemetryErrorHandler } from '@ferrlabs/telemetry/angular';
 
@@ -23,37 +14,25 @@ const changelogPostRoute: Route = {
   loadComponent: () => import('./pages/changelog/[slug].page'),
 };
 
-const localePaths: ReadonlySet<string | undefined> = new Set(PREFIXED_LOCALES);
+const pageRoutes = [
+  changelogPostRoute,
+  ...createRoutes(import.meta.glob('/src/app/pages/**/*.page.ts') as Files),
+];
 
-const isLocaleRoute = (route: Route): boolean => localePaths.has(route.path);
-
-const localizedRoutes: Route[] = PREFIXED_LOCALES.map((locale) => ({
-  path: locale,
-  loadChildren: () => {
-    const siteRoutes = inject(ROUTES)
-      .flat()
-      .filter((route) => !isLocaleRoute(route));
-    return [changelogPostRoute, ...siteRoutes.filter((route) => route !== changelogPostRoute)];
-  },
-}));
+const localeTrees = siteLocaleRoutes({
+  chrome: ferrflowChrome,
+  translations: { fr: () => import('../i18n/fr.json').then((file) => file.default) },
+  children: pageRoutes,
+});
 
 export const appConfig: ApplicationConfig = {
   providers: [
     { provide: ErrorHandler, useClass: TelemetryErrorHandler },
     provideZonelessChangeDetection(),
-    provideFileRouter(withExtraRoutes([...localizedRoutes, changelogPostRoute])),
-    provideClientHydration(withI18nSupport()),
+    { provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy },
+    provideFileRouter(withExtraRoutes(localeTrees)),
+    provideClientHydration(),
     provideHttpClient(withFetch()),
     provideContent(withMarkdownRenderer()),
-    provideI18n({
-      defaultLocale: DEFAULT_LOCALE,
-      locales: [...LOCALES],
-      loader: async (locale) => {
-        loadTranslations((await import(`../i18n/${locale}.json`)).default);
-        return {};
-      },
-    }),
-    { provide: LOCALE_ID, useFactory: () => injectLocale() ?? 'en' },
-    provideSiteChrome(ferrflowChrome),
   ],
 };
