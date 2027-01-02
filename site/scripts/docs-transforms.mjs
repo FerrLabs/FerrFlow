@@ -124,7 +124,10 @@ export function addTitleHeadings(dir) {
       return total;
     }
     const head = markdown.slice(0, markdown.length - body.length);
-    writeFileSync(full, `${head.trimEnd()}\n\n# ${attributes.title}\n\n${body.replace(/^(\r?\n)+/, '')}`);
+    writeFileSync(
+      full,
+      `${head.trimEnd()}\n\n# ${attributes.title}\n\n${body.replace(/^(\r?\n)+/, '')}`,
+    );
     return total + 1;
   }, 0);
 }
