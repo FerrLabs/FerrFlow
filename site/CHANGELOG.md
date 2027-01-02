@@ -1,5 +1,15 @@
 # Changelog
 
+## [2027.1.9] - 2027-01-02
+
+### Bug Fixes
+
+- fix(site): hide the language switch announcement from view (#1704)
+
+### Refactoring
+
+- refactor(site): turn the home facts band into a measurements section (#1702)
+
 ## [2027.1.8] - 2027-01-02
 
 ### Bug Fixes
