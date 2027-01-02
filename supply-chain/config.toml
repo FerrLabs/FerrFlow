@@ -118,10 +118,6 @@ criteria = "safe-to-deploy"
 version = "0.10.2"
 criteria = "safe-to-deploy"
 
-[[exemptions.chrono]]
-version = "0.4.45"
-criteria = "safe-to-deploy"
-
 [[exemptions.clru]]
 version = "0.6.3"
 criteria = "safe-to-deploy"
@@ -364,10 +360,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.hyper-rustls]]
 version = "0.27.10"
-criteria = "safe-to-deploy"
-
-[[exemptions.hyper-util]]
-version = "0.1.21"
 criteria = "safe-to-deploy"
 
 [[exemptions.iana-time-zone]]
@@ -627,10 +619,6 @@ version = "0.9.5"
 criteria = "safe-to-deploy"
 notes = 'Only compiled for target_os = "redox", which FerrFlow neither builds nor ships, and the 0.5.18 to 0.9.5 diff adds a Deref from the packed StdFsCallMeta to &[u64] that can create a misaligned reference, so no audit is proposed.'
 
-[[exemptions.reqwest]]
-version = "0.13.5"
-criteria = "safe-to-deploy"
-
 [[exemptions.rfc6979]]
 version = "0.6.0"
 criteria = "safe-to-deploy"
@@ -793,10 +781,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.tinystr]]
 version = "0.8.4"
-criteria = "safe-to-deploy"
-
-[[exemptions.tokio]]
-version = "1.54.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.tokio-macros]]
