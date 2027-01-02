@@ -274,10 +274,10 @@ importers:
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
       '@fontsource/dm-mono':
         specifier: ^6.0.0
-        version: 6.0.0
+        version: 6.0.1
       '@fontsource/fraunces':
         specifier: ^6.0.0
-        version: 6.0.1
+        version: 6.0.3
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -887,11 +887,11 @@ packages:
       prismjs:
         optional: true
 
-  '@fontsource/dm-mono@6.0.0':
-    resolution: {integrity: sha512-knmW0cowFabJA93RJrzMz5rxobl29d4GfeU96w6DgW8zLBSgFMhj+qe/+BXs7lhRq2GrVwQXBwp7LncI6LGOkg==}
+  '@fontsource/dm-mono@6.0.1':
+    resolution: {integrity: sha512-/SwJg0LIV6BjGQEPbS5H3VZy7VLaPrJvr3JoKurLGuiWYP++oSvyAIX2/eJ9Luv19ymgrAygi5X2PFY1Xlq1Pw==}
 
-  '@fontsource/fraunces@6.0.1':
-    resolution: {integrity: sha512-+ZRKLvssH9g28GOEVo3OQC+pk25I+ipSUQSAUivgw3D0Gml0uX1EKq7ZbhNj8ETBLhiJLwD0z1h5MZAc3JSVoA==}
+  '@fontsource/fraunces@6.0.3':
+    resolution: {integrity: sha512-Re+M970mxcC72LDI9Ptv+v42wF0q77mSiZIetBMco/j4JOOovz30Z/0iVaXohaPB/Wt5l7+dUkT7gpVbhDZP7A==}
 
   '@fontsource/geist-sans@6.0.1':
     resolution: {integrity: sha512-YkQHpLBwA9ZMkLikY2Hjr6EZtdeXD2flkac911w2PPRc0Ht/qXdHGvQN1TPfQBaw0oIPwF8VbpNP+G0EuIZQ7Q==}
@@ -4981,8 +4981,8 @@ snapshots:
 
   '@ferrlabs/ui-foundation@5.20.1(tailwindcss@4.3.5)':
     dependencies:
-      '@fontsource/dm-mono': 6.0.0
-      '@fontsource/fraunces': 6.0.1
+      '@fontsource/dm-mono': 6.0.1
+      '@fontsource/fraunces': 6.0.3
       '@fontsource/geist-sans': 6.0.1
       tailwindcss: 4.3.5
 
@@ -5003,9 +5003,9 @@ snapshots:
       marked-highlight: 2.2.4(marked@18.4.5)
       prismjs: 1.30.0
 
-  '@fontsource/dm-mono@6.0.0': {}
+  '@fontsource/dm-mono@6.0.1': {}
 
-  '@fontsource/fraunces@6.0.1': {}
+  '@fontsource/fraunces@6.0.3': {}
 
   '@fontsource/geist-sans@6.0.1': {}
 
