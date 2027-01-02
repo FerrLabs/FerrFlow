@@ -17,14 +17,16 @@ async fn main() -> Result<()> {
     }
 
     let app = build_router(state, &config.allowed_origins);
+    let shutdown = shutdown_signal().context("installing signal handlers")?;
     let bind = format!("0.0.0.0:{}", config.port);
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
         .with_context(|| format!("binding {bind}"))?;
 
+    let bind = listener.local_addr().context("reading the bound address")?;
     tracing::info!(%bind, version = env!("CARGO_PKG_VERSION"), "starting FerrFlow API");
     axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal())
+        .with_graceful_shutdown(shutdown)
         .await
         .context("serving")
 }
@@ -38,6 +40,22 @@ fn init_tracing() {
         .init();
 }
 
-async fn shutdown_signal() {
-    let _ = tokio::signal::ctrl_c().await;
+#[cfg(unix)]
+fn shutdown_signal() -> std::io::Result<impl Future<Output = ()>> {
+    use tokio::signal::unix::{SignalKind, signal};
+    let mut interrupt = signal(SignalKind::interrupt())?;
+    let mut terminate = signal(SignalKind::terminate())?;
+    Ok(async move {
+        tokio::select! {
+            _ = interrupt.recv() => {}
+            _ = terminate.recv() => {}
+        }
+    })
+}
+
+#[cfg(not(unix))]
+fn shutdown_signal() -> std::io::Result<impl Future<Output = ()>> {
+    Ok(async {
+        let _ = tokio::signal::ctrl_c().await;
+    })
 }
