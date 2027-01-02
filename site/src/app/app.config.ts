@@ -6,6 +6,7 @@ import { Route } from '@angular/router';
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { createRoutes, Files, provideFileRouter, withExtraRoutes } from '@analogjs/router';
 import { siteLocaleRoutes } from '@ferrlabs/ui-ng/site-locale';
+import { providePageImage } from './og/page-image';
 import { ferrflowChrome } from './site-chrome';
 import { TelemetryErrorHandler } from '@ferrlabs/telemetry/angular';
 
@@ -32,6 +33,7 @@ export const appConfig: ApplicationConfig = {
     { provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy },
     provideFileRouter(withExtraRoutes(localeTrees)),
     provideClientHydration(),
+    providePageImage(),
     provideHttpClient(withFetch()),
     provideContent(withMarkdownRenderer()),
   ],
