@@ -1,10 +1,4 @@
-import {
-  withLocaleBase,
-  type LandingContent,
-  type LandingFact,
-  type SiteLocale,
-} from '@ferrlabs/ui-ng';
-import { benchmarks } from '../data/benchmarks';
+import { withLocaleBase, type LandingContent, type SiteLocale } from '@ferrlabs/ui-ng';
 import { VERSION_FORMAT_COUNT } from '../data/version-formats';
 import {
   RELEASE_SAMPLE,
@@ -13,35 +7,8 @@ import {
   COMMIT_SAMPLE,
   WORKFLOW_SAMPLE,
 } from './home.samples';
-import type { SpeedBenchmark } from './speed-selection';
 
-function speedFact(speed: SpeedBenchmark | undefined, number: Intl.NumberFormat): LandingFact[] {
-  if (!speed) return [];
-  const { packages, commits } = speed;
-  return [
-    {
-      value: `${number.format(speed.ferrflowMs)} ms`,
-      label: $localize`:@@home.proof.speed:for a release dry run on ${packages}:PACKAGES: packages and ${commits}:COMMITS: commits, with the native binary`,
-    },
-  ];
-}
-
-function footprintFact(number: Intl.NumberFormat): LandingFact[] {
-  const ours = benchmarks.install_sizes['ferrflow']?.binary;
-  const theirs = benchmarks.install_sizes['release-please']?.npm;
-  if (!ours || !theirs) return [];
-  const theirsMb = number.format(Number.parseFloat(theirs));
-  return [
-    {
-      value: `${number.format(Number.parseFloat(ours))} MB`,
-      label: $localize`:@@home.proof.footprint:on disk for the native binary. release-please takes ${theirsMb}:SIZE: MB through npm`,
-    },
-  ];
-}
-
-export function homeContent(locale: SiteLocale, speed: SpeedBenchmark | undefined): LandingContent {
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
-
+export function homeContent(locale: SiteLocale): LandingContent {
   return {
     hero: {
       title: $localize`:@@home.hero.title:Version and release a monorepo from its commit history`,
@@ -60,21 +27,7 @@ export function homeContent(locale: SiteLocale, speed: SpeedBenchmark | undefine
         lines: RELEASE_SAMPLE,
       },
     },
-    proof: {
-      label: $localize`:@@home.proof.label:FerrFlow in numbers`,
-      facts: [
-        ...speedFact(speed, number),
-        ...footprintFact(number),
-        {
-          value: `${VERSION_FORMAT_COUNT}`,
-          label: $localize`:@@home.proof.formats:version file formats, from Cargo.toml and package.json to pom.xml and Chart.yaml`,
-        },
-        {
-          value: '0',
-          label: $localize`:@@home.proof.plugins:plugins to install. Changelog, tags and releases are built into a single binary`,
-        },
-      ],
-    },
+    proof: null,
     features: {
       title: $localize`:@@home.features.title:What FerrFlow does`,
       items: [
