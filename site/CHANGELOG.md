@@ -1,5 +1,11 @@
 # Changelog
 
+## [2027.1.11] - 2027-01-02
+
+### Bug Fixes
+
+- fix(site): use the logo orange for buttons and accents (#1705)
+
 ## [2027.1.10] - 2027-01-02
 
 ## [2027.1.9] - 2027-01-02
